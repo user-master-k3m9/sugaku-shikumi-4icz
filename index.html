@@ -1,0 +1,1397 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>しくみでわかる 公式</title><meta name="theme-color" content="#7a3b6e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="しくみ公式">
+<style>:root{--p:#7a3b6e;--pl:#f3e6f0;--bg:#faf7f9;--tx:#2b2230;--muted:#776b74;--line:#e3d6df;--ok:#2f9e63;--ng:#d0453a;--mid:#e09a1a;--surface:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:17px;line-height:1.75;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{padding:0 16px 24px;max-width:720px;margin:0 auto}
+.hd{background:var(--p);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;text-align:center}.hd h1{margin:0;font-size:24px}.hd .sub{margin:2px 0 0;opacity:.9;font-size:14px}.hd.sm{padding-bottom:12px}.hd.sm h1{font-size:20px}
+.home{display:grid;gap:16px;padding-top:18px}
+.stage{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px}.stage p{margin:0;color:var(--muted);font-size:14px}.stage b{font-size:20px;color:var(--p)}
+.bar{height:12px;background:var(--pl);border-radius:8px;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p);border-radius:8px}
+.cnt{font-size:14px;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.big{display:block;width:100%;background:var(--p);color:#fff;border:0;border-radius:18px;padding:20px 16px;font-size:22px;font-weight:700;box-shadow:0 4px 0 #5a2a51;margin:18px 0 8px}.big:active{transform:translateY(3px);box-shadow:0 1px 0 #5a2a51}.big small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:4px}
+.today{text-align:center;margin:0;color:var(--muted)}
+.ghost{background:#fff;border:2px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;font-size:15px}.ghost.danger{color:var(--ng);border-color:#f0c9c5}.ghost.sm{font-size:13px;min-height:36px;margin:6px 0}
+.btn{background:var(--p);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 18px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}.tabs button{flex:1;background:none;border:0;padding:8px 0 6px;font-size:12px;color:var(--muted);display:grid;justify-items:center}.tabs button span{font-size:22px;line-height:1.2}.tabs button.on{color:var(--p);font-weight:700}
+.lesson{max-width:720px;margin:0 auto;padding:0 16px 30px}
+.lhd{display:flex;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 0 4px}.lhd h2{margin:0;font-size:21px;color:var(--p);line-height:1.4}.crumb{margin:0;font-size:13px;color:var(--muted)}
+.back{background:#fff;border:2px solid var(--line);border-radius:50%;width:42px;height:42px;flex:none;font-size:18px}
+.dots{display:flex;gap:6px;margin:8px 0 12px}.dots i{flex:1;height:6px;border-radius:4px;background:var(--line)}.dots i.past{background:#c9a4bf}.dots i.on{background:var(--p)}
+.lead{font-weight:700;font-size:18px;margin:8px 0}
+.step{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;position:relative;opacity:.75}.step.now{opacity:1;border-color:var(--p);box-shadow:0 2px 10px rgba(122,59,110,.12)}.step p{margin:0 0 0 34px}
+.sn{position:absolute;left:12px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+.fig{display:block;width:100%;max-width:420px;height:auto;margin:10px auto 2px}
+.fcard{background:var(--pl);border:3px solid var(--p);border-radius:18px;padding:14px 16px;margin:12px 0;text-align:center}.fcard .lab{margin:0;font-size:14px;color:var(--p);font-weight:700}.fcard.hide{background:#fff;border-style:dashed}.hint{margin:6px 0 0;color:var(--muted);font-size:15px}
+.fml{font-size:22px;font-weight:700;line-height:2.1;margin:6px 0;word-break:break-word}.fml.s{font-size:16px;line-height:1.9;margin:0;text-align:left}
+.memo{margin:4px 0 0;font-size:16px;text-align:left;background:#fff;border-radius:10px;padding:8px 10px}
+.fr{white-space:nowrap;display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}.fr .nu{border-bottom:1.5px solid currentColor;padding:0 3px}.fr .de{padding:0 3px}
+.sq{white-space:nowrap}.sqi{border-top:1.5px solid currentColor;padding:0 2px}
+sup,sub{font-size:.68em;line-height:0}
+.qbox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}.qt{font-size:19px;font-weight:700;margin:0 0 10px}
+.ch{display:grid;gap:10px}.c{background:#fff;border:2px solid var(--line);border-radius:14px;min-height:56px;padding:8px 14px;font-size:18px;text-align:left}.c.right{background:#e3f5ea;border-color:var(--ok);font-weight:700}.c.wrong{background:#fbe6e4;border-color:var(--ng)}.c.dim{opacity:.5}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px}.fb.ok{background:#e3f5ea}.fb.ng{background:#fbe6e4}.fb b{font-size:19px}.fb p{margin:4px 0 0}
+.end{text-align:center}.big2{font-size:28px;font-weight:700;margin:14px 0 0}.lab2{font-weight:700;margin:14px 0 6px}
+.grade{display:flex;gap:8px}.grade button{flex:1;min-height:54px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:17px;font-weight:700}.grade .ok{color:var(--ok)}.grade .mid{color:var(--mid)}.grade .ng{color:var(--ng)}.grade .on.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.grade .on.mid{background:var(--mid);color:#fff;border-color:var(--mid)}.grade .on.ng{background:var(--ng);color:#fff;border-color:var(--ng)}
+.nextday{color:var(--muted);font-size:14px;margin:6px 0 0}
+.howre{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px}.howre summary{font-weight:700;color:var(--p)}
+.extra{margin-top:28px;border-top:2px dashed var(--line);padding-top:14px}.extra h3{font-size:16px;margin:16px 0 6px;color:var(--p)}.navrow{display:flex;gap:8px}.navrow button{flex:1;font-size:14px;padding:0 6px}
+#q{width:100%;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;margin:14px 0 4px;background:#fff}
+.legend{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.grp{margin:8px 0}.gh{width:100%;display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}.gh b{font-size:18px;color:var(--p);min-width:44px}.gh span{color:var(--muted);font-size:14px}.gh .gn{margin-left:auto;font-weight:700;color:var(--tx)}
+.row{width:100%;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;text-align:left}.rt{display:grid;flex:1;min-width:0}.rt small{color:var(--muted);font-size:13.5px;line-height:1.8}
+.mk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;background:#f1eef0;color:#aaa}.mk.ok{background:var(--ok);color:#fff}.mk.mid{background:var(--mid);color:#fff}.mk.ng{background:var(--ng);color:#fff}
+.due{font-size:12px;background:var(--p);color:#fff;border-radius:8px;padding:1px 8px;flex:none}
+.seg{display:flex;gap:6px;margin:14px 0}.seg button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700}.seg button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.sg{color:#fff;background:var(--p);display:inline-block;padding:2px 14px;border-radius:10px;margin:18px 0 6px}
+.sum{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}.sum tr{border-bottom:1px solid var(--line);cursor:pointer}.sum th{text-align:left;vertical-align:top;padding:10px;width:34%;font-size:14.5px;color:var(--p)}.sum td{padding:10px}.sum small{color:var(--muted)}
+.note{color:var(--muted);font-size:14px}
+.stats{display:flex;gap:8px;margin:14px 0}.stats div{flex:1;background:#fff;border:2px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px;font-size:13px}.stats b{display:block;font-size:26px;color:var(--p)}
+.days{width:100%;background:#fff;border-collapse:collapse;font-size:14px}.days td{border-bottom:1px solid var(--line);padding:6px 8px}
+.ver{text-align:center;color:var(--muted);font-size:12px}
+</style></head><body><div id="app"></div>
+<script>const VER = "1"; const DEFURL = "https://user-master-k3m9.github.io/sugaku-shikumi-4icz/";
+/* ---------- 記録を守る（2026-11-19：記録が消えた事故のあと） ----------
+   1. iPhoneに「このアプリの保存データを消さないで」と頼む（navigator.storage.persist）
+   2. 記録（localStorage）の控えを IndexedDB に自動で取る（30秒ごと・閉じるとき・答えるたび）。日ごとの控えも7日分残す
+   3. 起動したときに記録が空で、控えに記録があれば、自動で控えから戻す
+   4. しばらくファイルに書き出していなければ、ホームに「記録をファイルに保存」を出す（iPhoneの外＝iCloud Drive などに残すのが一番確実） */
+const RecGuard = (() => {
+  let C = null, db = null, dirty = true, tm = null;
+  const open = () => new Promise(res => { try { const r = indexedDB.open(C.name + "-guard", 1); r.onupgradeneeded = () => r.result.createObjectStore("bk"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } });
+  const get = k => new Promise(res => { try { const t = db.transaction("bk").objectStore("bk").get(k); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); } catch (e) { res(null); } });
+  const put = (k, v) => new Promise(res => { try { const t = db.transaction("bk", "readwrite"); t.objectStore("bk").put(v, k); t.oncomplete = () => res(true); t.onerror = () => res(false); } catch (e) { res(false); } });
+  const snap = () => { const data = {}; C.keys.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) data[k] = v; } catch (e) {} }); return data; };
+  const solvedIn = data => { try { return C.count(JSON.parse(data[C.main] || "null")); } catch (e) { return 0; } };
+  const day = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  async function mirror() {
+    if (!db || !dirty) return; dirty = false;
+    const data = snap(), n = solvedIn(data); if (!n) return;   // 空の記録で控えを上書きしない
+    const v = { t: Date.now(), n, data }; await put("last", v);
+    const ds = (await get("days")) || {}; ds[day()] = v; Object.keys(ds).sort().slice(0, -7).forEach(k => delete ds[k]); await put("days", ds);
+  }
+  async function init(cfg) {
+    C = cfg;
+    try { const st = document.createElement("style"); st.textContent = ".guard{margin:12px 16px;padding:14px 16px;border-radius:14px;background:#fff4e5;border:2px solid #f0a040;color:#5a3500}.guard b{font-size:1.05em}.guard p{margin:6px 0 10px;font-size:.92em;line-height:1.6}@media (prefers-color-scheme:dark){.guard{background:#3a2a12;color:#ffe2b8;border-color:#c07a20}}"; document.head.appendChild(st); } catch (e) {}
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist(); }); } catch (e) {}
+    db = await open(); if (!db) return;
+    const now = snap(), b = await get("last");
+    if (b && b.n > 0 && solvedIn(now) === 0) {   // 記録が空なのに控えがある → 控えから戻す
+      try { C.keys.forEach(k => { if (k in b.data) localStorage.setItem(k, b.data[k]); }); } catch (e) { return; }
+      alert(new Date(b.t).toLocaleString("ja-JP") + " の控えから、解いた記録（" + b.n + "問ぶん）を戻しました。"); location.reload(); return;
+    }
+    dirty = true; mirror();
+    tm = setInterval(mirror, 30000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { dirty = true; mirror(); } });
+    window.addEventListener("pagehide", () => { dirty = true; mirror(); });
+  }
+  const touch = () => { dirty = true; };
+  /* ファイルへの書き出し：iPhoneでは共有シート（「"ファイル"に保存」で iCloud Drive へ）、だめならダウンロード */
+  function saveFile(obj, fname) {
+    const json = JSON.stringify(obj), done = () => { try { localStorage.setItem(C.name + "-lastexport", String(Date.now())); } catch (e) {} if (C.onExport) C.onExport(); };
+    try {
+      const f = new File([json], fname, { type: "application/json" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: fname }).then(done).catch(() => {}); return; }
+    } catch (e) {}
+    const ua = document.createElement("a"); ua.href = URL.createObjectURL(new Blob([json], { type: "application/json" })); ua.download = fname; document.body.appendChild(ua); ua.click(); setTimeout(() => { URL.revokeObjectURL(ua.href); ua.remove(); }, 1000); done();
+  }
+  function lastExport() { try { return +localStorage.getItem(C.name + "-lastexport") || 0; } catch (e) { return 0; } }
+  function banner(n) {   // ホームの上に出す（解いた問題があって、3日以上ファイルに保存していないとき）
+    if (!C || !n) return "";
+    try { if (typeof CloudSync !== "undefined" && CloudSync.ok()) return ""; } catch (e) {}   // 自動保存（cloud.js）が動いていれば出さない
+    const le = lastExport(), days = le ? Math.floor((Date.now() - le) / 864e5) : null;
+    if (le && days < 3) return "";
+    return `<section class="guard"><b>記録をファイルに保存しましょう</b><p>解いた記録（${n}問ぶん）はこのiPhoneの中にしかありません。${le ? "前に保存してから" + days + "日たちました。" : "まだ一度もファイルに保存していません。"}押すと共有の画面が出るので、「"ファイル"に保存」→ iCloud Drive を選んでください。消えたときは、ホームのいちばん下の「記録を読み込む」で戻せます。</p><button type="button" class="btn" data-act="lgexport">記録をファイルに保存</button></section>`;
+  }
+  const cleared = () => { if (db) put("last", null); };   // 自分で「記録をリセット」したときは控えから戻さない
+  return { init, touch, saveFile, banner, lastExport, cleared };
+})();
+
+/* ---------- 復習の予定（エビングハウスの忘却曲線）：3つの学習アプリで共通の部品 ----------
+   問題ごとに ○（できた）・△（あいまい）・×（まちがい）の評価を持ち、次に出す日を決める。
+   ○を重ねるほど間隔をのばす：翌日 → 3日後 → 1週間後 → 2週間後 → 1か月後 → 2か月後。
+   △と×は翌日にもう一度（×は最初の段階からやり直し、△は段階を進めない）。
+   同じ日に評価を付け直したときは、その日の最初の評価の前の段階から計算し直す（一覧で△に直したとき用）。
+   hold（SRS.init(保存名, {hold:true})）：復習が残っている間は「復習の日」を進めない。
+   前の復習を全部済ませるまで次の日の分は出さず、たまらない（済ませた翌日に次の1日分が出る）。
+   予定日は「復習の日」で数えるので、休んだ日の分だけ予定全体が後ろにずれる。SRS.scope(ids) で今ある問題に限る。
+   SRS.init(保存名) / SRS.set(id, "ok"|"mid"|"ng") / SRS.grade(id) / SRS.isDue(id) / SRS.dueIds(ids) / SRS.seed(id, ok) */
+const SRS = (() => {
+  let GAP = [1, 3, 7, 14, 30, 60];   // SRS.init(保存名, {gap:[…]}) でアプリごとに変えられる
+  let KEY = null, D = {}, HOLD = false, C = null, SCOPE = null;
+  const css = `
+.review{margin:14px 0;padding:14px 16px;border:2px solid var(--maru,#cf3b2a);border-radius:16px;background:var(--card,#fff)}
+.review .rvhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.review .rvhead b{font-size:18px}
+.review .rvhead small{color:var(--muted,#666);font-size:12px}
+.review .rvnum{margin:8px 0 10px;font-size:15px}
+.review .rvnum strong{font-size:26px;color:var(--maru,#cf3b2a);margin-right:2px}
+.review .rvnote{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted,#666)}
+.review .btn{width:100%}
+.selfmark{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 4px;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff)}
+.selfmark>span{font-size:13px;font-weight:700;margin-right:2px}
+.selfmark small{flex-basis:100%;color:var(--muted,#666);font-size:12px}
+.smk{border:1.5px solid var(--line,#ccc);background:var(--card,#fff);color:var(--ink,#222);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px}
+.smk.ok.on{background:var(--maru,#cf3b2a);border-color:var(--maru,#cf3b2a);color:#fff}
+.smk.mid.on{background:var(--sankaku,#d08a12);border-color:var(--sankaku,#d08a12);color:#fff}
+.smk.ng.on{background:var(--batsu,#46566a);border-color:var(--batsu,#46566a);color:#fff}`;
+  const day = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const addDays = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return day(d.getTime()); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); if (C) localStorage.setItem(KEY + "-clock", JSON.stringify(C)); } catch (e) {} };
+  /* 復習の日：hold のときは、前の復習が残っている間は進めない（C.v＝復習の日、C.r＝最後に見た本当の日） */
+  const pending = () => Object.keys(D).some(id => (!SCOPE || SCOPE.has(id)) && D[id].due <= C.v);
+  function vt() {
+    const real = day(Date.now());
+    if (!HOLD) return real;
+    if (!C || !(C.v > 0) || !(C.r > 0) || C.r > real) { C = { v: real, r: real }; save(); return real; }
+    if (C.r < real) { while (C.r < real) { C.r = addDays(C.r, 1); if (!pending()) C.v = addDays(C.v, 1); } save(); }
+    return C.v;
+  }
+  function set(id, g) {
+    const now = Date.now(), today = day(now), vd = vt();
+    const r = D[id] || { st: 0 };
+    if (r.t === undefined || day(r.t) !== today) r.base = r.st || 0;   // その日の最初の評価の前の段階
+    const b = r.base || 0;
+    if (g === "ok") { r.st = Math.min(b + 1, GAP.length); r.due = addDays(vd, GAP[r.st - 1]); }
+    else if (g === "mid") { r.st = b; r.due = addDays(vd, 1); }
+    else { r.st = 0; r.due = addDays(vd, 1); }
+    r.g = g; r.t = now; D[id] = r; save();
+  }
+  return {
+    GAP,
+    init(key, opt) { KEY = key; HOLD = !!(opt && opt.hold); if (opt && opt.gap) GAP = opt.gap; try { C = HOLD ? JSON.parse(localStorage.getItem(KEY + "-clock") || "null") : null; } catch (e) { C = null; } try { const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); } catch (e) {} try { D = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { D = {}; } },
+    set,
+    scope(ids) { SCOPE = new Set(ids); },
+    /* 復習の日（hold でなければ今日）。今日の復習の続きを保存する名前に使う */
+    vday: () => vt(),
+    /* 本当の日より遅れている日数（前の復習が残っていて止まっている日数） */
+    held: () => Math.round((day(Date.now()) - vt()) / 864e5),
+    has: id => !!D[id],
+    grade: id => (D[id] && D[id].g) || "",
+    stage: id => (D[id] && D[id].st) || 0,
+    /* 今日（または前から）予定日になっている問題 */
+    isDue: id => !!(D[id] && D[id].due <= vt()),
+    dueIds(ids) { const t = vt(); return ids.filter(id => D[id] && D[id].due <= t).sort((a, b) => ({ ng: 0, mid: 1, ok: 2 }[D[a].g] - { ng: 0, mid: 1, ok: 2 }[D[b].g]) || D[a].due - D[b].due); },
+    /* 明日・1週間以内に予定がある問題の数 */
+    /* 次に出す予定日（hold の「復習の日」で数える） */
+    due: id => D[id] ? D[id].due : 0,
+    upcoming(ids) { const t = vt(), t1 = addDays(t, 1), t7 = addDays(t, 7); let a = 0, w = 0; ids.forEach(id => { const r = D[id]; if (!r || r.due <= t) return; if (r.due <= t1) a++; if (r.due <= t7) w++; }); return { tomorrow: a, week: w }; },
+    /* 今日つけた評価か */
+    today: id => !!(D[id] && day(D[id].t) === day(Date.now())),
+    /* この部品を入れる前の記録（○×だけ）から予定を作る：×は今日、○は3日後 */
+    seed(id, ok) { if (D[id]) return; const t = vt(); D[id] = ok ? { st: 1, g: "ok", due: addDays(t, 3), t: 0 } : { st: 0, g: "ng", due: t, t: 0 }; },
+    seedRaw(id, r) { if (!D[id]) D[id] = r; },
+    /* 次に出す日の説明（「明日」「3日後」など） */
+    nextLabel(id) { const r = D[id]; if (!r) return ""; const n = Math.round((r.due - vt()) / 864e5); return n <= 0 ? "今日" : n === 1 ? "明日" : n === 7 ? "1週間後" : n === 14 ? "2週間後" : n === 30 ? "1か月後" : n === 60 ? "2か月後" : n + "日後"; },
+    flush: save,
+    clear() { D = {}; if (C) C = { v: day(Date.now()), r: day(Date.now()) }; save(); },
+    /* 指定した問題の予定だけ消す（分野ごと・1問ごとのリセット） */
+    del(ids) { ids.forEach(id => { delete D[id]; }); save(); },
+    dump: () => D
+  };
+})();
+
+/* ---------- 自分メモ（問題ごとのメモと画像）：3つの学習アプリで共通の部品 ----------
+   使い方：MyNote.init("保存名")。問題の画面に MyNote.slot(問題ID) を入れるだけ。
+   画面を描き直すたびに、空の枠を自動で見つけて中身を入れる（MutationObserver）。
+   保存：文字と画像は IndexedDB（この端末だけ）。メモのある問題の一覧だけ localStorage にも持つ（ホームの件数表示用）。 */
+const MyNote = (() => {
+  let DBN = "", IDXK = "", dbp = null, idx = {};
+  /* 2026-11-25 不具合修正：メモを書いて0.5秒以内に「要復習」「大丈夫」などを押すと画面が描き直され、
+     新しい枠が保存前の古い中身（空）を読み込んで「消えた」ように見え、書き足すと本当に消えていた。
+     → live＝問題ごとの最新の中身（枠をまたいで共有）、pend＝まだ保存していない枠。ボタンに触れた瞬間・画面を離れる時にすぐ保存する。 */
+  const live = {}, pend = new Map();
+  function flush() { pend.forEach((f, el) => { try { f(); } catch (e) {} }); }
+  const MAXW = 1600, QUAL = 0.85;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const css = `
+.mynote{border:2px dashed var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.mynote.has{border-style:solid;border-color:var(--acc)}
+.mynote .mn-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.mynote .mn-h small{font-weight:400;color:var(--muted);font-size:12px}
+.mynote textarea{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.7;background:var(--paper);color:var(--ink)}
+.mynote .mn-imgs{display:flex;flex-wrap:wrap;gap:8px}
+.mynote .mn-im{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.mynote .mn-im img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.mynote .mn-im button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;line-height:26px;padding:0;cursor:pointer}
+.mynote .mn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mynote .mn-add{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.mynote .mn-add input{display:none}
+.mynote .mn-st{font-size:12px;color:var(--muted)}
+.mn-zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;cursor:zoom-out}
+.mn-zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.mn-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mn-tools label{cursor:pointer}
+.mn-tools input{display:none}`;
+
+  function db() {
+    if (!dbp) dbp = new Promise((ok, ng) => {
+      const r = indexedDB.open(DBN, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("notes");
+      r.onsuccess = () => ok(r.result); r.onerror = () => ng(r.error);
+    });
+    return dbp;
+  }
+  async function tx(mode, fn) {
+    const d = await db();
+    return new Promise((ok, ng) => { const t = d.transaction("notes", mode); const s = t.objectStore("notes"); const p = Promise.resolve(fn(s)); t.oncomplete = () => p.then(ok, ng); t.onerror = () => ng(t.error); t.onabort = () => ng(t.error); });
+  }
+  const req = r => new Promise((ok, ng) => { r.onsuccess = () => ok(r.result); r.onerror = () => ng(r.error); });
+  const get = id => tx("readonly", s => req(s.get(id)));
+  const put = (id, v) => tx("readwrite", s => { s.put(v, id); });
+  const del = id => tx("readwrite", s => { s.delete(id); });
+  /* 2つの読み出しを同時に出す（await をはさむと、途中で取引が閉じるブラウザがある） */
+  const all = () => tx("readonly", s => Promise.all([req(s.getAllKeys()), req(s.getAll())]).then(([ks, vs]) => ks.map((k, i) => [k, vs[i]])));
+
+  const saveIdx = () => { try { localStorage.setItem(IDXK, JSON.stringify(idx)); } catch (e) {} };
+  function setIdx(id, v) { const has = !!(v && ((v.text || "").trim() || (v.imgs || []).length)); if (has) idx[id] = 1; else delete idx[id]; saveIdx(); return has; }
+
+  /* 画像を縮小して JPEG の Blob にする（長い辺を最大1600px） */
+  function shrink(file) {
+    return new Promise((ok, ng) => {
+      const url = URL.createObjectURL(file); const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, MAXW / Math.max(im.naturalWidth, im.naturalHeight));
+        const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(b => b ? ok(b) : ng(new Error("画像を変換できませんでした")), "image/jpeg", QUAL);
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); ng(new Error("この画像は読み込めませんでした")); };
+      im.src = url;
+    });
+  }
+
+  function zoom(src) {
+    const z = document.createElement("div"); z.className = "mn-zoom"; z.innerHTML = `<img src="${src}" alt="メモの画像（拡大）">`;
+    z.addEventListener("click", () => z.remove()); document.body.appendChild(z);
+  }
+
+  async function mount(el) {
+    if (el.dataset.mnOn) return; el.dataset.mnOn = "1";
+    const id = el.dataset.q; let v = live[id];
+    if (!v) {
+      let d = null; try { d = await get(id); } catch (e) {}
+      v = live[id] || (live[id] = Object.assign({ text: "", imgs: [], ts: 0 }, d || {}));   // 読み込み中に別の枠が作っていればそちらを使う
+    }
+    const urls = [];
+    const draw = () => {
+      urls.forEach(u => URL.revokeObjectURL(u)); urls.length = 0;
+      el.classList.toggle("has", !!((v.text || "").trim() || v.imgs.length));
+      el.innerHTML = `<div class="mn-h"><span>自分メモ</span><small>${v.ts ? "保存：" + new Date(v.ts).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "この端末にだけ保存されます"}</small></div>
+        <textarea placeholder="覚えたいこと・まちがえた理由・教科書のページなどを書けます" aria-label="この問題の自分メモ">${esc(v.text || "")}</textarea>
+        <div class="mn-imgs">${v.imgs.map((b, i) => { const u = URL.createObjectURL(b); urls.push(u); return `<div class="mn-im"><img src="${u}" alt="メモの画像${i + 1}" data-i="${i}"><button type="button" aria-label="この画像を消す" data-del="${i}">×</button></div>`; }).join("")}</div>
+        <div class="mn-row"><label class="mn-add">＋ 画像を追加<input type="file" accept="image/*" multiple></label><span class="mn-st" aria-live="polite"></span></div>`;
+      const ta = el.querySelector("textarea"), st = el.querySelector(".mn-st");
+      /* メモの入力中に、アプリの答えのキー（1〜4・O・X・Enter など）が反応しないようにする */
+      ta.addEventListener("keydown", e => e.stopPropagation());
+      let tm = null;
+      const now = () => { if (tm) { clearTimeout(tm); v.text = ta.value; save(); } };
+      ta.addEventListener("input", () => { v.text = ta.value; st.textContent = "保存中…"; clearTimeout(tm); tm = setTimeout(save, 500); pend.set(el, now); });
+      ta.addEventListener("compositionend", () => { v.text = ta.value; });
+      ta.addEventListener("blur", now);
+      async function save() { tm = null; pend.delete(el); v.text = ta.value; v.ts = Date.now(); try { if (setIdx(id, v)) await put(id, v); else await del(id); st.textContent = "保存しました"; el.classList.toggle("has", !!idx[id]); } catch (e) { st.textContent = "保存できませんでした（空き容量を確認してください）"; } }
+      el.querySelector("input[type=file]").addEventListener("change", async e => {
+        const fs = Array.from(e.target.files || []); if (!fs.length) return; st.textContent = "画像を保存中…";
+        try { for (const f of fs) v.imgs.push(await shrink(f)); v.text = ta.value; v.ts = Date.now(); setIdx(id, v); await put(id, v); draw(); el.querySelector(".mn-st").textContent = fs.length + "枚の画像を保存しました"; }
+        catch (err) { st.textContent = err.message || "画像を保存できませんでした"; }
+      });
+      el.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm("この画像を消しますか？")) return;
+        v.imgs.splice(+b.dataset.del, 1); v.text = ta.value; v.ts = Date.now();
+        try { if (setIdx(id, v)) await put(id, v); else await del(id); } catch (e) {} draw();
+      }));
+      el.querySelectorAll(".mn-im img").forEach(im => im.addEventListener("click", () => zoom(im.src)));
+    };
+    draw();
+  }
+
+  function scan(root) { (root || document).querySelectorAll(".mynote:not([data-mn-on])").forEach(mount); }
+
+  /* ---- 書き出し・読み込み（機種変更やブラウザのデータ消去に備える） ---- */
+  const b64 = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+  async function exportAll() {
+    const rows = await all(); const out = [];
+    for (const [k, v] of rows) out.push({ id: k, text: v.text || "", ts: v.ts || 0, imgs: await Promise.all((v.imgs || []).map(b64)) });
+    const blob = new Blob([JSON.stringify({ app: DBN, v: 1, notes: out })], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = DBN + "-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    return out.length;
+  }
+  async function importFile(file) {
+    const j = JSON.parse(await file.text()); if (!j || !Array.isArray(j.notes)) throw new Error("メモのファイルではありません");
+    let n = 0;
+    for (const r of j.notes) {
+      const imgs = await Promise.all((r.imgs || []).map(u => fetch(u).then(x => x.blob())));
+      const cur = await get(r.id);
+      /* すでにメモがあるときは、新しい方を残す */
+      if (cur && (cur.ts || 0) > (r.ts || 0)) continue;
+      const v = { text: r.text || "", imgs, ts: r.ts || Date.now() };
+      if (setIdx(r.id, v)) { await put(r.id, v); live[r.id] = v; n++; }
+    }
+    return n;
+  }
+  /* ホームに置く道具（件数・書き出し・読み込み）。onChange で画面を描き直す */
+  function tools(onChange) {
+    const wrap = document.createElement("div"); wrap.className = "mn-tools";
+    wrap.innerHTML = `<button type="button" class="btn sub" data-mn="exp">メモを書き出す（保存用ファイル）</button><label class="btn sub">メモを読み込む<input type="file" accept="application/json,.json"></label><span class="mn-st mini"></span>`;
+    const st = wrap.querySelector(".mn-st");
+    wrap.querySelector("[data-mn=exp]").addEventListener("click", async () => { try { const n = await exportAll(); st.textContent = n + "問分のメモを書き出しました"; } catch (e) { st.textContent = "書き出せませんでした"; } });
+    wrap.querySelector("input").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; try { const n = await importFile(f); st.textContent = n + "問分のメモを読み込みました"; if (onChange) setTimeout(onChange, 800); } catch (err) { st.textContent = err.message || "読み込めませんでした"; } });
+    return wrap;
+  }
+
+  return {
+    init(name) {
+      DBN = name; IDXK = name + "-idx";
+      try { idx = JSON.parse(localStorage.getItem(IDXK) || "{}") || {}; } catch (e) { idx = {}; }
+      const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+      /* ブラウザに「消さないで」と頼む（ホーム画面のアプリでは通常そのまま残る） */
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+      new MutationObserver(() => scan()).observe(document.body, { childList: true, subtree: true });
+      ["pointerdown", "touchstart", "mousedown"].forEach(t => document.addEventListener(t, e => { if (!(e.target.closest && e.target.closest(".mynote textarea"))) flush(); }, true));
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+      window.addEventListener("pagehide", flush);
+      /* 記録の一覧を IndexedDB から作り直す（localStorage が消えた場合の保険） */
+      all().then(rows => { idx = {}; rows.forEach(([k, v]) => setIdx(k, v)); }).catch(() => {});
+      scan();
+    },
+    slot: id => `<div class="mynote" data-q="${esc(id)}"></div>`,
+    ids: () => Object.keys(idx),
+    has: id => !!idx[id],
+    count: () => Object.keys(idx).length,
+    tools
+  };
+})();
+
+/* 解説を自分で編集：Edit.init("保存キー")、Edit.box(問題id, 元の解説HTML, "見出しの後ろに出す名前") */
+const Edit = (() => {
+  let K = "quiz-edits", ED = {};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(ED)); } catch (e) {} };
+  const plain = h => { const d = document.createElement("div"); d.innerHTML = String(h || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|tr)>/gi, "\n"); return d.textContent.replace(/\n{3,}/g, "\n\n").trim(); };
+  const ORIG = {};
+  const view = id => ED[id] != null ? `<div class="body edxmine">${esc(ED[id]).replace(/\n/g, "<br>")}</div><p class="edxtag">（自分で編集した解説）</p>` : `<div class="body">${ORIG[id] || ""}</div>`;
+  const inner = id => view(id) + `<button type="button" class="ghost edxb" data-edx="open">✎ 解説を編集</button>`;
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".edx{display:grid;gap:8px}.edxb{justify-self:start;min-height:38px;font-size:13px;padding:0 14px;border-radius:9px;cursor:pointer}.edxtag{margin:0;font-size:12.5px;color:var(--muted,#777)}.edx textarea{width:100%;box-sizing:border-box;font-size:16px;line-height:1.7;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--surface,#fff);color:inherit}.edx .r{display:flex;flex-wrap:wrap;gap:8px}.edx .r button{min-height:40px;padding:0 16px;border-radius:9px;cursor:pointer}";
+    document.head.appendChild(st);
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("[data-edx]"); if (!b) return;
+      const w = b.closest(".edx"), act = b.dataset.edx;
+      if (act === "export") { const n = Object.keys(ED).length; if (!n) { alert("編集した解説はまだありません"); return; } const blob = new Blob([JSON.stringify({ app: K, date: new Date().toISOString(), edits: ED }, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "編集した解説.json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); return; }
+      if (!w) return; const id = w.dataset.id;
+      if (act === "open") { w.innerHTML = `<textarea rows="8">${esc(ED[id] != null ? ED[id] : plain(ORIG[id]))}</textarea><div class="r"><button type="button" class="btn" data-edx="save">保存</button><button type="button" class="ghost" data-edx="cancel">やめる</button>${ED[id] != null ? `<button type="button" class="ghost" data-edx="reset">元の解説に戻す</button>` : ""}</div><p class="edxtag">この端末にだけ保存されます。ホームのいちばん下で書き出し・読み込みができます。</p>`; w.querySelector("textarea").focus(); }
+      else if (act === "save") { const v = w.querySelector("textarea").value; if (v.trim() === plain(ORIG[id]).trim() || !v.trim()) delete ED[id]; else ED[id] = v; save(); w.innerHTML = inner(id); }
+      else if (act === "cancel") w.innerHTML = inner(id);
+      else if (act === "reset") { if (confirm("この問題の解説を元に戻します。自分で編集した内容は消えます。\n\n本当に戻しますか？")) { delete ED[id]; save(); w.innerHTML = inner(id); } }
+    });
+    document.addEventListener("change", e => {
+      if (!e.target || e.target.dataset.edx !== "import" || !e.target.files[0]) return;
+      const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result), x = d.edits || d; let n = 0; Object.keys(x).forEach(k => { if (typeof x[k] === "string") { ED[k] = x[k]; n++; } }); save(); alert(n + "問の解説を読み込みました"); } catch (err) { alert("読み込めませんでした"); } e.target.value = ""; }; r.readAsText(e.target.files[0]);
+    });
+  } catch (e) {}
+  return {
+    init(key) { K = key; try { ED = JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (e) { ED = {}; } },
+    box(id, html) { ORIG[id] = html; return `<div class="edx" data-id="${esc(id)}">${inner(id)}</div>`; },
+    count() { return Object.keys(ED).length; },
+    tools() { return `<p><b>自分で編集した解説（${Object.keys(ED).length}問）</b></p><div class="r"><button type="button" class="ghost" data-edx="export">書き出す（ファイル）</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer">読み込む<input type="file" data-edx="import" accept=".json,application/json" hidden></label></div>`; }
+  };
+})();
+
+/* 共有ボタン（ホームのいちばん下）：Share.html("アプリ名", "既定のアドレス", "注意書き") */
+const Share = (() => {
+  let T = "", U = "";
+  const url = () => { try { if (/^https?:/.test(location.href)) return location.origin + location.pathname; } catch (e) {} return U; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const copy = u => { try { navigator.clipboard.writeText(u).then(() => alert("アドレスをコピーしました"), () => prompt("このアドレスをコピーしてください", u)); } catch (e) { prompt("このアドレスをコピーしてください", u); } };
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".shx{margin:22px 0 10px;padding:14px;border:1px solid var(--line,#ccc);border-radius:12px;display:grid;gap:10px}.shx h2{font-size:17px;margin:0}.shx p{margin:0;font-size:14px;line-height:1.7}.shx .u{word-break:break-all;font-weight:700}.shx .r{display:flex;flex-wrap:wrap;gap:8px}.shx button{min-height:44px;padding:0 18px;font-size:15px;border-radius:10px;cursor:pointer}";
+    document.head.appendChild(st);
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("[data-shx]"); if (!b) return;
+      const u = url();
+      if (b.dataset.shx === "share" && navigator.share) navigator.share({ title: T, url: u }).catch(() => {});
+      else copy(u);
+    });
+  } catch (e) {}
+  return {
+    html(title, def, note) {
+      T = title; U = def;
+      return `<section class="shx"><h2>共有・バックアップ</h2><p>アドレス：<span class="u">${esc(url())}</span></p>
+      <div class="r"><button type="button" class="btn" data-shx="share">共有する</button><button type="button" class="ghost" data-shx="copy">アドレスをコピー</button></div>${note ? `<p>${esc(note)}</p>` : ""}${typeof CloudSync !== "undefined" ? CloudSync.slot() : ""}${typeof Edit !== "undefined" ? Edit.tools() : ""}</section>`;
+    }
+  };
+})();
+
+/* ---------- 記録の自動保存（iPhoneの外＝GitHub の非公開の保管場所 study-records）2026-12-07 ----------
+   使い方：CloudSync.init({ app:"derm4", prefixes:["derm4-"], notes:"derm4-notes", count: data => 解いた数 })
+           ホームのいちばん下などに CloudSync.slot() を置くと、設定と状態の欄が出る。
+   ・鍵（GitHub の合言葉＝fine-grained token、study-records だけ読み書きできるもの）を1回入れると、
+     記録が変わったら数分ごと・アプリを閉じる時に自動で送る。
+   ・保管場所：<app>/latest.json（最新）、<app>/days/日付.json（日ごと：その日いちばん多く解いた時点）、
+     メモは <app>/notes.json と画像 <app>/img/<ハッシュ>.jpg。
+   ・この端末の記録が空で保管場所に記録があれば、戻すか聞く。
+   ・記録が空のときは送らない（空で上書きしない）。鍵は記録の書き出しや控えには入らない。 */
+const CloudSync = (() => {
+  const REPO = "user-master-k3m9/study-records", API = "https://api.github.com/repos/" + REPO + "/contents/";
+  const TK = "cloudsync-token";
+  let C = null, busy = false, lastSig = null, timer = null, msg = "";
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
+  const tok = () => ls.get(TK) || "";
+  const stK = () => "cloudsync-st-" + C.app;
+  const st = () => { try { return JSON.parse(ls.get(stK()) || "{}") || {}; } catch (e) { return {}; } };
+  const setSt = o => ls.set(stK(), JSON.stringify(Object.assign(st(), o)));
+  const day = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const b64bytes = u => { let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); };
+  const b64str = s => b64bytes(new TextEncoder().encode(s));
+
+  /* この端末の記録（prefixes で始まる localStorage） */
+  function snap() {
+    const data = {};
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && !k.startsWith("cloudsync-") && C.prefixes.some(p => k.startsWith(p))) data[k] = localStorage.getItem(k); } } catch (e) {}
+    return data;
+  }
+  const solved = data => { try { return C.count(data) || 0; } catch (e) { return 0; } };
+
+  /* GitHub とのやりとり */
+  async function gh(method, path, body, raw) {
+    const h = { Authorization: "Bearer " + tok(), Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json" };
+    if (body) h["Content-Type"] = "application/json";
+    return fetch(API + path.split("/").map(encodeURIComponent).join("/"), { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+  }
+  async function meta(path) { const r = await gh("GET", path); if (r.status === 404) return null; if (!r.ok) throw new Error("GET " + r.status); return r.json(); }
+  async function readJSON(path) { const r = await gh("GET", path, null, true); if (r.status === 404) return null; if (!r.ok) throw new Error("GET " + r.status); return r.json(); }
+  async function put(path, b64, sha) {
+    let r = await gh("PUT", path, { message: C.app + " " + new Date().toLocaleString("ja-JP"), content: b64, sha: sha || undefined });
+    if (r.status === 409 || r.status === 422) { const m = await meta(path); r = await gh("PUT", path, { message: C.app + " " + new Date().toLocaleString("ja-JP"), content: b64, sha: m ? m.sha : undefined }); }
+    if (!r.ok) throw new Error("PUT " + r.status);
+    return (await r.json()).content.sha;
+  }
+
+  /* メモ（MyNote の IndexedDB：store "notes"、値 {text, imgs:[Blob], ts}） */
+  function notesDB() { return new Promise(res => { if (!C.notes) return res(null); try { const r = indexedDB.open(C.notes, 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("notes")) r.result.createObjectStore("notes"); }; r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); }
+  async function notesAll() {
+    const d = await notesDB(); if (!d) return [];
+    return new Promise(res => { try { const s = d.transaction("notes").objectStore("notes"); const a = s.getAllKeys(), b = s.getAll(); let n = 0; const fin = () => { if (++n === 2) res(a.result.map((k, i) => [k, b.result[i]])); }; a.onsuccess = fin; b.onsuccess = fin; a.onerror = b.onerror = () => res([]); } catch (e) { res([]); } });
+  }
+  async function hashBlob(bl) { const u = new Uint8Array(await bl.arrayBuffer()); const h = new Uint8Array(await crypto.subtle.digest("SHA-256", u)); return { u, h: Array.from(h.slice(0, 12)).map(x => x.toString(16).padStart(2, "0")).join("") }; }
+  async function pushNotes() {
+    const rows = await notesAll(); if (!rows.length) return;
+    const sig = rows.map(([k, v]) => k + ":" + ((v && v.ts) || 0) + ":" + ((v && v.imgs) || []).length).join("|");
+    if (st().nsig === sig) return;
+    const upK = "cloudsync-img-" + C.app; let up; try { up = JSON.parse(ls.get(upK) || "{}") || {}; } catch (e) { up = {}; }
+    const out = [];
+    for (const [k, v] of rows) {
+      const hs = [];
+      for (const bl of (v && v.imgs) || []) {
+        try { const { u, h } = await hashBlob(bl); if (!up[h]) { const m = await meta(C.app + "/img/" + h + ".jpg"); if (!m) await put(C.app + "/img/" + h + ".jpg", b64bytes(u)); up[h] = 1; ls.set(upK, JSON.stringify(up)); } hs.push(h); } catch (e) {}
+      }
+      out.push({ id: k, text: (v && v.text) || "", ts: (v && v.ts) || 0, imgs: hs });
+    }
+    const m = await meta(C.app + "/notes.json");
+    await put(C.app + "/notes.json", b64str(JSON.stringify({ app: C.notes, t: Date.now(), notes: out })), m && m.sha);
+    setSt({ nsig: sig });
+  }
+  async function pullNotes() {
+    const j = await readJSON(C.app + "/notes.json"); if (!j || !Array.isArray(j.notes)) return 0;
+    const d = await notesDB(); if (!d) return 0;
+    let n = 0;
+    for (const r of j.notes) {
+      const imgs = [];
+      for (const h of r.imgs || []) { try { const x = await gh("GET", C.app + "/img/" + h + ".jpg", null, true); if (x.ok) imgs.push(new Blob([await x.arrayBuffer()], { type: "image/jpeg" })); } catch (e) {} }
+      const cur = await new Promise(res => { try { const g = d.transaction("notes").objectStore("notes").get(r.id); g.onsuccess = () => res(g.result); g.onerror = () => res(null); } catch (e) { res(null); } });
+      if (cur && (cur.ts || 0) >= (r.ts || 0)) continue;
+      await new Promise(res => { try { const t = d.transaction("notes", "readwrite"); t.objectStore("notes").put({ text: r.text || "", imgs, ts: r.ts || Date.now() }, r.id); t.oncomplete = res; t.onerror = res; } catch (e) { res(); } });
+      n++;
+    }
+    return n;
+  }
+
+  /* 送る */
+  async function push(force) {
+    if (!C || !tok() || busy || !navigator.onLine) return;
+    const data = snap(), n = solved(data); if (!n) return;   // 空の記録は送らない
+    let extra = null; if (C.dump) { try { extra = await C.dump(); } catch (e) {} }   // localStorage の外の記録（アプリが渡す）
+    const body = JSON.stringify(data) + (extra ? JSON.stringify(extra) : "");
+    if (!force && body === lastSig) { try { await pushNotes(); } catch (e) {} return; }
+    busy = true;
+    try {
+      const doc = b64str(JSON.stringify({ app: C.app, t: Date.now(), n, data, extra }));
+      const s = st();
+      let sha = s.sha;
+      if (!sha) { const m = await meta(C.app + "/latest.json"); sha = m && m.sha; }
+      sha = await put(C.app + "/latest.json", doc, sha);
+      const dk = C.app + "/days/" + day() + ".json";
+      let dsha = s.dday === day() ? s.dsha : null, dn = s.dday === day() ? s.dn || 0 : 0;
+      if (s.dday !== day()) { const m = await meta(dk); dsha = m && m.sha; if (m) { const j = await readJSON(dk); dn = (j && j.n) || 0; } }
+      if (n >= dn) { dsha = await put(dk, doc, dsha); dn = n; }   // 日ごとの控えは、その日いちばん多く解いた時点を残す
+      lastSig = body; setSt({ sha, dday: day(), dsha, dn, ok: Date.now(), n, err: "" }); msg = "";
+      try { await pushNotes(); } catch (e) {}
+    } catch (e) {
+      const em = String(e.message || e); setSt({ err: em, sha: null });
+      msg = /401|403/.test(em) ? "鍵が使えません（期限切れ・入力ちがい・study-records を選んでいない）" : "送れませんでした（電波など）。あとで自動でもう一度送ります";
+    }
+    busy = false; draw();
+  }
+
+  /* 戻す */
+  async function pull(ask) {
+    const j = await readJSON(C.app + "/latest.json");
+    if (!j || !j.data || !j.n) { msg = "保管場所にまだ記録がありません"; draw(); return false; }
+    if (ask && !confirm("保管場所に " + new Date(j.t).toLocaleString("ja-JP") + " の記録（" + j.n + "問ぶん）があります。この端末に戻しますか？")) return false;
+    try { Object.keys(snap()).forEach(k => { if (!(k in j.data)) ls.del(k); }); Object.keys(j.data).forEach(k => ls.set(k, j.data[k])); } catch (e) { return false; }
+    try { await pullNotes(); } catch (e) {}
+    if (C.load && j.extra) { try { await C.load(j.extra); } catch (e) {} }
+    lastSig = null; setSt({ ok: Date.now(), n: j.n });
+    alert("記録（" + j.n + "問ぶん）を戻しました。"); location.reload(); return true;
+  }
+
+  /* 設定と状態の欄 */
+  const css = ".cloudsync{margin:12px 0;padding:14px 16px;border-radius:14px;border:2px solid var(--line,#ddd);background:var(--card,var(--surface,transparent));color:inherit;font-size:14px;line-height:1.6}.cloudsync.on{border-color:#2e8b57}.cloudsync.warn{border-color:#f0a040}.cloudsync b{font-size:15px}.cloudsync p{margin:6px 0}.cloudsync input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;margin:6px 0;background:var(--paper,transparent);color:inherit}.cloudsync .cs-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.cloudsync button{font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--acc,#7a3b6e);background:transparent;color:var(--acc,#7a3b6e);font-weight:700;cursor:pointer}.cloudsync button.main{background:var(--acc,#7a3b6e);color:#fff}.cloudsync small{color:var(--muted,#777)}.cloudsync ol{margin:4px 0 4px 1.2em;padding:0}";
+  function html() {
+    const s = st(), t = tok();
+    if (!t) return `<b>☁️ 記録の自動保存：まだ設定していません</b>
+<p>鍵を1回入れると、解いた記録とメモが自動でiPhoneの外（GitHub の非公開の保管場所）に保存されます。iPhoneを替えても、記録が消えても戻せます。</p>
+<input type="password" autocomplete="off" placeholder="鍵（github_pat_ で始まる長い文字）を貼り付け" data-cs="tk">
+<div class="cs-row"><button type="button" class="main" data-cs="save">鍵を入れて始める</button></div>${msg ? `<p><small>${esc(msg)}</small></p>` : ""}`;
+    const ago = s.ok ? new Date(s.ok).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+    return `<b>☁️ 記録の自動保存：オン</b>
+<p>${s.ok ? `最後に保存：${ago}（${s.n || 0}問ぶん）` : "まだ送っていません（1問解くと送ります）"}${msg ? `<br><small>${esc(msg)}</small>` : ""}</p>
+<div class="cs-row"><button type="button" data-cs="now">今すぐ保存</button><button type="button" data-cs="pull">保管場所から戻す</button><button type="button" data-cs="off">鍵を外す</button></div>`;
+  }
+  function draw() { document.querySelectorAll(".cloudsync").forEach(el => { el.className = "cloudsync" + (tok() ? (msg && st().err ? " warn" : " on") : " warn"); el.innerHTML = html(); el.setAttribute("data-cs-on", "1"); }); }
+  async function onClick(e) {
+    const b = e.target.closest && e.target.closest("[data-cs]"); if (!b || b.tagName === "INPUT") return;
+    e.preventDefault(); e.stopPropagation();
+    const a = b.getAttribute("data-cs"), box = b.closest(".cloudsync");
+    if (a === "save") {
+      const v = (box.querySelector("[data-cs=tk]").value || "").trim(); if (!v) return;
+      ls.set(TK, v); msg = "確認しています…"; draw();
+      try { const r = await gh("GET", ""); if (!r.ok) throw new Error(r.status); } catch (err) { ls.del(TK); msg = "この鍵では保管場所に入れませんでした。作り方の手順を確かめてください"; draw(); return; }
+      msg = ""; setSt({ sha: null });
+      const here = solved(snap());
+      if (!here) { const j = await readJSON(C.app + "/latest.json").catch(() => null); if (j && j.n) { await pull(true); return; } }
+      await push(true); if (!st().ok) { msg = "鍵を入れました。1問解くと保存が始まります"; draw(); }
+    } else if (a === "now") { msg = "保存しています…"; draw(); await push(true); if (!msg) { msg = "保存しました"; draw(); } }
+    else if (a === "pull") { await pull(true); }
+    else if (a === "off") { if (confirm("この端末から鍵を外します（保管場所の記録は消えません）。")) { ls.del(TK); msg = ""; draw(); } }
+  }
+
+  async function init(cfg) {
+    C = cfg;
+    try { const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); } catch (e) {}
+    document.addEventListener("click", onClick, true);
+    new MutationObserver(() => { if (document.querySelector(".cloudsync:not([data-cs-on])")) draw(); }).observe(document.body, { childList: true, subtree: true });
+    draw();
+    timer = setInterval(() => push(), 3 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") push(); });
+    window.addEventListener("pagehide", () => push());
+    window.addEventListener("online", () => push());
+    if (!tok()) return;
+    /* 起動時：この端末が空で保管場所に記録があれば聞く（端末内の控えから戻す RecGuard を先に待つ） */
+    setTimeout(async () => {
+      if (!solved(snap())) { try { await pull(true); } catch (e) {} return; }
+      push();
+    }, 2500);
+  }
+  /* 3日以内に保存できていれば true（RecGuard の「ファイルに保存しましょう」を出さない） */
+  const ok = () => { try { return !!(C && tok() && st().ok && Date.now() - st().ok < 3 * 864e5); } catch (e) { return false; } };
+  const slot = () => `<div class="cloudsync"></div>`;
+  /* よくある形の「解いた数」：main の res（または t）の数＋extra の保存があれば1ずつ */
+  const countOf = (main, extra) => d => { let n = 0; try { const s = JSON.parse(d[main] || "null"); if (s && s.res) n += Object.keys(s.res).length; else if (s && s.t) n += Object.keys(s.t).length; else if (s) n += 1; } catch (e) {} (extra || []).forEach(k => { if (d[k]) n += 1; }); return n; };
+  return { init, slot, ok, push, countOf };
+})();
+
+/* 図（SVG）。FIG.名前 で文字列を返す。色：紫=主役、橙・青・緑=くらべる所 */
+const FIG = (() => {
+  const P = "#7a3b6e", O = "#f08c1a", B = "#3b7dc4", G = "#2f9e63", K = "#333", L = "#f3e6f0", LB = "#e3eefa", LO = "#fdebd3", LG = "#dcf2e5";
+  const S = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" class="fig" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">${s}</svg>`;
+  const T = (x, y, t, c = K, sz = 15, a = "middle", w = "normal") => `<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
+  const R = (x, y, w, h, f = L, s = P, sw = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+  const Pg = (pts, f = L, s = P, sw = 2, ex = "") => `<polygon points="${pts}" fill="${f}" stroke="${s}" stroke-width="${sw}" ${ex}/>`;
+  const Ln = (x1, y1, x2, y2, c = K, sw = 2, ex = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}" ${ex}/>`;
+  const D = 'stroke-dasharray="5 4"';
+  const Ci = (x, y, r, f = L, s = P, sw = 2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+  const Pa = (d, f = "none", s = P, sw = 2, ex = "") => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${sw}" ${ex}/>`;
+  const grid = (x, y, nx, ny, u, f = L) => { let s = ""; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) s += R(x + i * u, y + j * u, u, u, f, P, 1.5); return s; };
+  const axes = (ox, oy, w, h) => Ln(10, oy, w - 10, oy, "#888", 1.5) + Ln(ox, h - 10, ox, 10, "#888", 1.5) + T(w - 14, oy - 6, "x", "#888", 13) + T(ox + 10, 20, "y", "#888", 13);
+  const f = {};
+
+  /* ---------- 小学校 ---------- */
+  f.addcount = S(320, 90, [0, 1, 2].map(i => Ci(30 + i * 34, 45, 13, LO, O)).join("") + T(135, 52, "＋", K, 22) + [0, 1].map(i => Ci(170 + i * 34, 45, 13, LB, B)).join("") + T(255, 52, "→ 5こ", K, 18));
+  f.mul = S(320, 140, (() => { let s = ""; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += Ci(40 + c * 36, 30 + r * 36, 12, LO, O); return s + T(110, 132, "1れつ4こ が 3れつ", K, 14) + T(260, 75, "4×3＝12", P, 18, "middle", "bold"); })());
+  f.div = S(320, 120, [0, 1, 2].map(i => R(20 + i * 100, 20, 90, 60, LB, B)).join("") + [0, 1, 2].map(i => [0, 1, 2, 3].map(j => Ci(38 + i * 100 + j * 18, 50, 7, LO, O)).join("")).join("") + T(160, 108, "12こ を 3人で分ける → 1人4こ", K, 14));
+  f.divrem = S(320, 120, [0, 1, 2].map(i => R(10 + i * 80, 20, 72, 56, LB, B)).join("") + [0, 1, 2].map(i => [0, 1, 2, 3].map(j => Ci(24 + i * 80 + j * 15, 48, 6, LO, O)).join("")).join("") + Ci(265, 48, 6, LO, O) + Ci(285, 48, 6, LO, O) + T(275, 30, "あまり", O, 12) + T(160, 106, "14 ＝ 3 × 4 ＋ 2", P, 17, "middle", "bold"));
+  f.rect = S(320, 170, grid(30, 20, 5, 3, 30) + T(105, 130, "よこ 5cm", B, 15) + T(195, 70, "たて 3cm", O, 15, "start") + T(160, 160, "1cm²のマスが 3×5＝15こ", P, 15, "middle", "bold"));
+  f.square = S(320, 170, grid(90, 15, 4, 4, 28) + T(146, 150, "1辺 4cm", P, 15) + T(160, 166, "4×4＝16cm²", P, 14, "middle", "bold"));
+  f.tri1 = S(320, 170, R(50, 20, 200, 110, LB, B, 1.5) + Pg("50,130 250,130 160,20", L) + Ln(160, 20, 160, 130, O, 2, D) + T(150, 155, "底辺", K, 14) + T(168, 85, "高さ", O, 14, "start"));
+  f.tri2 = S(320, 170, R(50, 20, 200, 110, "#fff", B, 1.5) + Pg("50,130 160,130 160,20", L) + Pg("160,130 250,130 160,20", L) + Pg("50,130 160,20 50,20", LO, O, 1.5) + Pg("250,130 160,20 250,20", LO, O, 1.5) + T(160, 158, "三角形(紫) と 外の部分(橙) は同じ大きさ", K, 13));
+  f.para1 = S(320, 150, Pg("80,30 280,30 230,120 30,120", L) + Ln(80, 30, 80, 120, O, 2, D) + T(130, 140, "底辺", K, 14) + T(86, 82, "高さ", O, 14, "start"));
+  f.para2 = S(320, 150, Pg("80,30 230,30 230,120 80,120", L) + Pg("230,30 280,30 230,120", LO, O) + Pg("30,120 80,30 80,120", "#fff", "#bbb", 1.5, D) + T(160, 145, "左の三角を右へ動かすと 長方形", K, 13));
+  f.trap = S(320, 160, Pg("80,30 170,30 220,120 20,120", L) + T(125, 22, "上底", B, 13) + T(120, 140, "下底", O, 13) + Ln(80, 30, 80, 120, K, 1.5, D) + T(84, 80, "高さ", K, 13, "start"));
+  f.trap2 = S(340, 150, Pg("60,30 130,30 170,110 20,110", L) + Pg("170,110 130,30 280,30 240,110", LO, O) + T(95, 24, "上底", B, 12) + T(205, 24, "下底", O, 12) + T(95, 128, "下底", O, 12) + T(205, 128, "上底", B, 12) + T(170, 146, "2つで 平行四辺形：底辺＝上底＋下底", K, 13));
+  f.rhom = S(320, 170, R(60, 20, 200, 120, LB, B, 1.5) + Pg("160,20 260,80 160,140 60,80", L) + Ln(60, 80, 260, 80, O, 2, D) + Ln(160, 20, 160, 140, G, 2, D) + T(210, 74, "対角線", O, 12) + T(166, 124, "対角線", G, 12, "start") + T(160, 162, "長方形のちょうど半分", K, 13));
+  f.circum = S(340, 150, Ci(70, 65, 45) + Ln(25, 65, 115, 65, O, 2.5) + T(70, 58, "直径", O, 12) + Ln(140, 110, 330, 110, P, 3) + [0, 1, 2].map(i => Ln(140 + i * 60, 120, 200 + i * 60, 120, O, 3)).join("") + T(240, 100, "まわり（円周）", P, 13) + T(240, 140, "直径 3つと少し（3.14倍）", O, 13));
+  f.circarea = S(340, 160, (() => { let s = Ci(70, 70, 50); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += Ln(70, 70, 70 + 50 * Math.cos(a), 70 + 50 * Math.sin(a), P, 1); } let x = 150; for (let i = 0; i < 8; i++) { s += i % 2 ? Pg(`${x},30 ${x + 40},30 ${x + 20},100`, LO, O, 1.2) : Pg(`${x},100 ${x + 40},100 ${x + 20},30`, L, P, 1.2); x += 20; } return s + T(240, 118, "← 半径 × 3.14（円周の半分）→", K, 12) + T(240, 140, "たて＝半径の 長方形 になる", P, 13); })());
+  f.cuboid = S(320, 170, (() => { let s = ""; for (let z = 2; z >= 0; z--) for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) { const X = 40 + x * 36 + z * 16, Y = 90 - y * 30 - z * 12; s += Pg(`${X},${Y} ${X + 36},${Y} ${X + 36},${Y + 30} ${X},${Y + 30}`, L, P, 1); } return s + T(110, 150, "たて3×よこ4×高さ2＝24こ", P, 14, "middle", "bold"); })());
+  f.prism = S(320, 170, Pg("60,130 160,130 110,95", LO, O) + Pg("60,40 160,40 110,5", LO, O, 1.5) + Ln(60, 130, 60, 40, P) + Ln(160, 130, 160, 40, P) + Ln(110, 95, 110, 5, P, 1.5, D) + T(110, 155, "底面積 × 高さ", P, 14, "middle", "bold") + T(175, 90, "高さ", K, 13, "start") + Ci(250, 40, 30, LO, O) + Ln(220, 40, 220, 130, P) + Ln(280, 40, 280, 130, P) + Pa("M220,130 A30,10 0 0 0 280,130", "none", O));
+  f.hajiki = S(320, 170, Ci(160, 85, 75, "#fff") + Ln(85, 85, 235, 85, P) + Ln(160, 85, 160, 160, P) + T(160, 60, "き（きょり）", O, 16, "middle", "bold") + T(128, 112, "は", B, 16, "middle", "bold") + T(128, 128, "（はやさ）", B, 11) + T(192, 112, "じ", G, 16, "middle", "bold") + T(192, 128, "（じかん）", G, 11) + T(272, 65, "横線＝÷", K, 12, "start") + T(260, 125, "たて線＝×", K, 12, "start"));
+  f.speed = S(340, 110, Ln(20, 60, 320, 60, "#999") + [0, 1, 2].map(i => Ln(20 + i * 100, 52, 20 + i * 100, 68, P) + T(70 + i * 100, 48, "60km", O, 13)).join("") + T(70, 85, "1時間", G, 13) + T(170, 85, "2時間", G, 13) + T(270, 85, "3時間", G, 13) + T(170, 105, "時速60km × 3時間 ＝ 180km", P, 14, "middle", "bold"));
+  f.ratio = S(340, 120, R(20, 30, 300, 30, LB, B) + R(20, 30, 90, 30, LO, O) + T(170, 22, "もとにする量（全部＝1）", B, 13) + T(65, 82, "くらべる量", O, 13) + T(170, 110, "0.3（3割）＝ 全部の 0.3倍 ぶん", K, 13));
+  f.average = S(340, 150, (() => { const h = [40, 80, 60]; let s = ""; h.forEach((v, i) => { s += R(30 + i * 50, 120 - v, 40, v, LO, O, 1.5); }); s += T(80, 140, "4・8・6", K, 13); s += T(185, 80, "→", K, 22); [60, 60, 60].forEach((v, i) => { s += R(210 + i * 40, 120 - v, 34, v, L, P, 1.5); }); return s + Ln(205, 60, 330, 60, G, 2, D) + T(270, 140, "ならすと 6・6・6", P, 13); })());
+  f.angle180 = S(340, 160, Pg("40,130 200,130 120,30", L) + Pa("M60,130 A20,20 0 0 0 55,118", "none", O, 3) + Pa("M182,130 A20,20 0 0 1 187,117", "none", B, 3) + Pa("M112,42 A15,15 0 0 0 129,42", "none", G, 3) + Ln(220, 130, 330, 130, K, 2) + Pa("M275,130 L235,130 A40,40 0 0 1 252,100 Z", LO, O, 1.5) + Pa("M275,130 L252,100 A40,40 0 0 1 298,100 Z", LG, G, 1.5) + Pa("M275,130 L298,100 A40,40 0 0 1 315,130 Z", LB, B, 1.5) + T(190, 152, "3つの角を集めると 一直線＝180°", K, 12));
+  f.polygon = S(320, 175, Pg("100,20 200,20 250,90 150,145 50,90", L) + Ln(100, 20, 250, 90, O, 1.5, D) + Ln(100, 20, 150, 145, O, 1.5, D) + T(160, 82, "③", K, 14) + T(110, 95, "②", K, 14) + T(175, 50, "①", K, 14) + T(160, 168, "5角形 ＝ 三角形 3つ", P, 13));
+  f.propo = S(320, 180, axes(40, 160, 320, 180) + Ln(40, 160, 280, 40, P, 3) + [1, 2, 3, 4].map(i => Ci(40 + i * 60, 160 - i * 30, 4, P, P)).join("") + T(215, 112, "y＝2x", P, 15, "start", "bold") + T(100, 175, "x 1ふえると y 2ふえる", K, 12));
+  f.inv = S(320, 180, axes(40, 160, 320, 180) + Pa("M60,20 Q75,120 300,150", "none", P, 3) + T(220, 120, "y＝12÷x", P, 15, "start", "bold") + T(180, 40, "x 2倍 → y 半分", K, 12, "start"));
+  f.fracmul = S(320, 160, R(40, 20, 240, 120, "#fff", P) + R(40, 20, 160, 120, LB, B, 1) + R(40, 20, 160, 60, LO, O, 1) + Ln(120, 20, 120, 140, "#aaa", 1) + Ln(200, 20, 200, 140, "#aaa", 1) + Ln(40, 80, 280, 80, "#aaa", 1) + T(160, 155, "2/3 × 1/2 ＝ 2/6（6マスのうち2マス）", K, 12));
+  f.fracdiv = S(340, 110, R(20, 30, 300, 30, LB, B) + Ln(120, 30, 120, 60, B) + Ln(220, 30, 220, 60, B) + R(20, 30, 50, 30, LO, O, 1) + R(120, 30, 50, 30, LO, O, 1) + R(220, 30, 50, 30, LO, O, 1) + T(170, 85, "1 の中に 1/6 は 6こ → 1÷(1/6)＝6", K, 13) + T(170, 22, "わる数をひっくり返してかける", P, 13));
+  f.unit = S(340, 120, R(20, 30, 140, 50, LB, B) + T(90, 60, "6㎡ に 18人", B, 14) + T(185, 62, "→", K, 20) + R(210, 30, 60, 50, LO, O) + T(240, 60, "1㎡", O, 14) + T(300, 60, "3人", O, 16, "middle", "bold") + T(170, 110, "1つぶんにそろえて くらべる", K, 13));
+  f.hiri = S(340, 110, [0, 1].map(i => R(20 + i * 40, 30, 36, 36, LO, O)).join("") + [0, 1, 2].map(i => R(120 + i * 40, 30, 36, 36, LB, B)).join("") + T(170, 90, "赤2：青3 ＝ 4：6（両方2倍しても同じ）", K, 13));
+
+  /* ---------- 中学校 ---------- */
+  f.numline = S(340, 90, Ln(20, 45, 320, 45, K) + [-3, -2, -1, 0, 1, 2, 3].map(n => Ln(170 + n * 45, 40, 170 + n * 45, 50, K) + T(170 + n * 45, 70, n, n < 0 ? B : n > 0 ? O : K, 14)).join("") + Pa("M170,30 Q192,10 215,30 Q237,10 260,30", "none", O, 2) + T(260, 20, "＋", O, 12) + Pa("M170,30 Q147,10 125,30 Q102,10 80,30", "none", B, 2) + T(80, 20, "－", B, 12));
+  f.sector = S(320, 170, Pa("M160,140 L60,140 A100,100 0 0 1 210,53 Z", L, P) + Pa("M142,140 A18,18 0 0 1 169,124.4", "none", O, 2.5) + T(146, 120, "a°", O, 14) + T(110, 160, "半径 r", K, 13) + T(240, 120, "中心角 a°", O, 13) + T(160, 25, "円全体(360°)の a/360", P, 13));
+  f.cone = S(340, 180, Pg("60,140 180,140 120,30", LO, O) + Pa("M60,140 A60,14 0 0 0 180,140", "none", O) + R(200, 50, 110, 90, LB, B) + T(120, 174, "すい体", O, 13) + T(255, 174, "柱体", B, 13) + T(255, 100, "水を3ばい", K, 13) + T(255, 118, "でいっぱい", K, 13));
+  f.sphere = S(320, 170, Ci(160, 85, 65, L) + Pa("M95,85 A65,18 0 0 0 225,85", "none", P, 1.5) + Pa("M95,85 A65,18 0 0 1 225,85", "none", P, 1, D) + Ln(160, 85, 225, 85, O, 2.5) + T(192, 78, "r", O, 15));
+  f.extangle = S(320, 160, Pg("80,120 220,120 150,40", L) + Ln(220, 120, 300, 120, K) + Pa("M250,120 A30,30 0 0 0 238,99", "none", O, 3) + T(262, 104, "外角", O, 13, "start") + T(160, 150, "外角は となり以外の内角2つの和", K, 13));
+  f.parallel = S(320, 160, Ln(20, 50, 300, 50, K) + Ln(20, 120, 300, 120, K) + Ln(90, 150, 230, 20, P, 2) + T(164, 68, "a", O, 15) + T(140, 114, "b", B, 15) + T(160, 145, "平行なら 錯角 a＝b", K, 13));
+  f.linear = S(320, 180, axes(60, 150, 320, 180) + Ln(30, 165, 290, 35, P, 3) + Ci(60, 150, 4, O, O) + T(66, 145, "b（切片）", O, 12, "start") + Ln(140, 110, 200, 110, B, 2) + Ln(200, 110, 200, 80, G, 2) + T(170, 126, "1", B, 12) + T(212, 100, "a", G, 13, "start") + T(250, 40, "y＝ax＋b", P, 14, "start", "bold"));
+  f.expand = S(320, 170, R(40, 20, 160, 100, L) + R(200, 20, 60, 100, LO, O) + R(40, 120, 160, 30, LB, B) + R(200, 120, 60, 30, LG, G) + T(120, 15, "a", K, 13) + T(230, 15, "b", K, 13) + T(30, 75, "c", K, 13) + T(30, 140, "d", K, 13) + T(120, 75, "ac", P, 14) + T(230, 75, "bc", O, 14) + T(120, 140, "ad", B, 14) + T(230, 140, "bd", G, 14));
+  f.sq = S(320, 175, R(60, 15, 110, 110, L) + R(170, 15, 40, 110, LO, O) + R(60, 125, 110, 40, LO, O) + R(170, 125, 40, 40, LG, G) + T(115, 75, "a²", P, 16) + T(190, 75, "ab", O, 14) + T(115, 150, "ab", O, 14) + T(190, 150, "b²", G, 14) + T(115, 11, "a", K, 12) + T(190, 11, "b", K, 12) + T(260, 95, "(a+b)²", K, 14));
+  f.sqd = S(320, 175, R(60, 15, 150, 150, L) + R(170, 15, 40, 150, LO, O, 1.5) + R(60, 125, 150, 40, LO, O, 1.5) + R(170, 125, 40, 40, LG, G) + T(115, 75, "(a−b)²", P, 14) + T(135, 11, "a", K, 12) + T(190, 11, "b", O, 12) + T(260, 95, "a²から帯2本", K, 12) + T(260, 112, "取りすぎた b²", K, 12) + T(260, 129, "を返す", K, 12));
+  f.diffsq = S(360, 170, R(20, 20, 120, 120, L) + R(100, 100, 40, 40, "#fff", "#aaa", 1.5) + T(70, 80, "a²−b²", P, 14) + T(165, 85, "→", K, 20) + R(190, 60, 120, 80, L) + R(310, 60, 0, 0) + T(250, 105, "(a+b)(a−b)", P, 13) + T(250, 54, "a＋b", K, 12) + T(316, 105, "a−b", K, 12, "start"));
+  f.sqrt = S(320, 160, R(110, 20, 100, 100, L) + T(160, 75, "面積 2", P, 16) + T(160, 140, "1辺 ＝ √2 ≒ 1.414", K, 14));
+  f.parab = S(320, 180, axes(160, 160, 320, 180) + Pa("M60,20 Q160,300 260,20", "none", P, 3) + T(175, 45, "y＝ax²", P, 14, "start", "bold") + T(160, 176, "0のとき 0（一番下）", K, 11));
+  f.pyth = S(340, 230, Pg("110,140 190,140 110,80", "#fff", K) + R(110, 140, 80, 80, LB, B) + Pg("50,80 110,80 110,140 50,140", LO, O) + Pg("110,80 190,140 250,60 170,0", L, P) + T(150, 185, "b²", B, 14) + T(80, 115, "a²", O, 14) + T(185, 75, "c²", P, 16, "middle", "bold") + T(285, 200, "a²＋b²＝c²", K, 14, "middle", "bold"));
+  f.similar = S(340, 160, Pg("30,130 90,130 30,90", LO, O) + Pg("130,130 250,130 130,50", L, P) + T(60, 150, "1", K, 13) + T(190, 150, "2", K, 13) + T(290, 80, "長さ 2倍", K, 13) + T(290, 100, "面積 4倍", P, 13) + T(290, 120, "体積 8倍", B, 13));
+  f.inscribed = S(320, 200, Ci(160, 95, 75, "#fff") + Ln(100, 140, 220, 140, K) + Pg("100,140 220,140 160,20", "none", O, 2) + Pg("100,140 220,140 160,95", "none", P, 2) + T(160, 40, "x", O, 14) + T(160, 125, "2x", P, 14) + T(160, 194, "中心角は 円周角の 2倍", K, 12));
+
+  /* ---------- 高校 ---------- */
+  f.trig = S(320, 180, Pg("40,150 250,150 250,40", L) + R(238, 138, 12, 12, "none", K, 1) + Pa("M85,150 A45,45 0 0 0 80,130", "none", O, 3) + T(95, 142, "θ", O, 15) + T(145, 168, "となり b", B, 13) + T(262, 100, "むかい a", G, 13, "start") + T(135, 85, "ななめ c", P, 13));
+  f.unitc = S(320, 200, axes(160, 110, 320, 200) + Ci(160, 110, 80, "none", P) + Ln(160, 110, 229, 70, P, 2.5) + Ln(229, 70, 229, 110, G, 2, D) + Ln(160, 113, 229, 113, B, 3) + T(195, 128, "cosθ", B, 12) + T(236, 95, "sinθ", G, 12, "start") + T(190, 82, "1", P, 13) + T(192, 106, "θ", O, 13));
+  f.cosine = S(320, 170, Pg("40,140 260,140 110,40", L) + Ln(110, 40, 110, 140, O, 1.5, D) + T(150, 160, "a", K, 14) + T(65, 85, "b", K, 14) + T(195, 85, "c", K, 14) + T(160, 25, "A", K, 14) + T(28, 150, "B", K, 13) + T(270, 150, "C", K, 13));
+  f.vertex = S(320, 180, axes(80, 160, 320, 180) + Pa("M120,20 Q200,220 280,20", "none", P, 3) + Ci(200, 120, 5, O, O) + T(210, 142, "頂点 (p, q)", O, 13, "start") + Ln(200, 160, 200, 120, O, 1, D));
+  f.vec = S(320, 170, Ln(40, 140, 200, 140, B, 3) + Pg("200,140 190,134 190,146", B, B) + Ln(200, 140, 260, 50, G, 3) + Pg("260,50 249,56 257,62", G, G) + Ln(40, 140, 260, 50, P, 3, D) + T(120, 160, "a", B, 15, "middle", "bold") + T(245, 105, "b", G, 15, "middle", "bold") + T(140, 80, "a＋b", P, 15, "middle", "bold"));
+  f.dot = S(320, 160, Ln(40, 130, 280, 130, B, 3) + Ln(40, 130, 170, 40, G, 3) + Ln(170, 40, 170, 130, "#999", 1.5, D) + Pa("M80,130 A40,40 0 0 0 73,107", "none", O, 2) + T(92, 118, "θ", O, 14) + T(105, 150, "影の長さ |b|cosθ", K, 12) + T(250, 150, "a", B, 14) + T(110, 75, "b", G, 14));
+  f.stair = S(320, 170, (() => { let s = ""; const u = 20, x0 = 40, y0 = 150; for (let i = 1; i <= 5; i++) { for (let j = 0; j < i; j++) s += R(x0 + (i - 1) * u, y0 - (j + 1) * u, u, u, L, P, 1); for (let j = i; j < 6; j++) s += R(x0 + (i - 1) * u, y0 - (j + 1) * u, u, u, LO, O, 1); } return s + T(90, 165, "1＋2＋3＋4＋5", P, 12) + T(230, 60, "同じ階段を", K, 13) + T(230, 80, "さかさに重ねると", K, 13) + T(230, 100, "5×6 の長方形", K, 13) + T(230, 128, "n×(n＋1)÷2", P, 14, "middle", "bold"); })());
+  f.tangent = S(320, 180, axes(40, 160, 320, 180) + Pa("M50,150 Q150,150 280,30", "none", P, 3) + Ln(63, 179, 299, 35, O, 2) + Ci(181, 107, 4.5, O, O) + T(200, 130, "接線の かたむき", O, 12, "start") + T(200, 146, "＝ 微分した値", O, 12, "start"));
+  f.integral = S(320, 180, axes(40, 160, 320, 180) + `<clipPath id="clI"><rect x="60" y="0" width="180" height="160"/></clipPath>` + Pa("M40,160 L40,130 Q150,50 280,100 L280,160 Z", L, "none", 0, 'clip-path="url(#clI)"') + Pa("M40,130 Q150,50 280,100", "none", P, 3) + Ln(60, 160, 60, 121.5, O, 1.5) + Ln(240, 160, 240, 86, O, 1.5) + T(60, 175, "a", O, 13) + T(240, 175, "b", O, 13) + T(150, 135, "面積＝定積分", P, 13));
+  f.ellipse = S(320, 170, `<ellipse cx="160" cy="85" rx="120" ry="65" fill="${L}" stroke="${P}" stroke-width="2"/>` + Ci(59, 85, 4, O, O) + Ci(261, 85, 4, O, O) + Ln(59, 85, 200, 24, B, 1.5) + Ln(261, 85, 200, 24, B, 1.5) + Ci(200, 24, 3.5, B, B) + T(59, 105, "F", O, 13) + T(261, 105, "F'", O, 13) + T(160, 160, "2つの点までの距離の和が一定", K, 12));
+  f.complex = S(320, 190, axes(60, 160, 320, 190) + Ln(60, 160, 230, 50, P, 3) + Ci(230, 50, 4, P, P) + Ln(230, 50, 230, 160, "#999", 1, D) + Pa("M100,160 A40,40 0 0 0 94,139", "none", O, 2) + T(110, 150, "θ", O, 13) + T(140, 90, "r", P, 14) + T(240, 45, "z＝a＋bi", P, 13, "start") + T(290, 175, "実", K, 11) + T(48, 25, "虚", K, 11));
+  f.normal = S(340, 160, Pa("M20,140 C110,140 130,20 170,20 C210,20 230,140 320,140", L, P, 2.5) + Ln(170, 20, 170, 140, O, 1.5, D) + T(170, 156, "m（平均）", O, 12) + T(120, 156, "−σ", K, 11) + T(220, 156, "＋σ", K, 11));
+  return f;
+})();
+
+/* 小学校の公式。f＝公式（[[上||下]]＝分数、^{}＝右上の小さい数、R{}＝ルート）
+   s＝しくみ（[文, 図の名前]）、m＝覚え方、q＝たしかめ問題 [問い, 正解, ちがう答え×3, ひとこと解説] */
+const D1 = [
+{id:"e01",g:"小1",u:"たし算・ひき算",t:"たし算とひき算はぎゃく",f:"□ ＋ 2 ＝ 5 なら □ ＝ 5 − 2",
+s:[["たし算は「あわせる・ふえる」こと。3こに2こをあわせると5こ。","addcount"],["ひき算はその反対。5こから、あとで来た2こをとると、もとの3こにもどる。"],["だから「わからない数」は、ぎゃくの計算でもとめられる。"]],
+m:"ふえたら ひけば もとにもどる",
+q:[["□ ＋ 4 ＝ 9 のとき、□は？","5","13","4","9","9から ふえた4を ひく：9−4＝5"],["7 − □ ＝ 3 のとき、□は？","4","10","3","7","7から いくつ とったら3？ 7−3＝4"]]},
+{id:"e02",g:"小2",u:"かけ算",t:"かけ算＝同じ数のあつまり",f:"1つ分の数 × いくつ分 ＝ ぜんぶの数",
+s:[["4こ入りのふくろが3つ。4＋4＋4 と たすのは めんどう。","mul"],["同じ数を何回もたすことを「かけ算」と書く：4×3＝12。"],["ならびかえて見ると 3×4 も同じ12こ。かける順番を入れかえても答えは同じ。"]],
+m:"かけ算は「同じ数の たし算」の近道",
+q:[["1ふくろ6こ入りが5ふくろ。ぜんぶで何こ？","30こ","11こ","65こ","25こ","6が5つ分：6×5＝30"],["7×8 と答えが同じなのは？","8×7","7＋8","8＋8","7×7","入れかえても同じ（交換のきまり）"]]},
+{id:"e03",g:"小3",u:"わり算",t:"わり算＝同じ数ずつ分ける",f:"ぜんぶの数 ÷ 分ける数 ＝ 1つ分の数",
+s:[["12こを3人で同じ数ずつ分けると、1人4こ。これが 12÷3＝4。","div"],["わり算はかけ算のぎゃく。「3人 × □こ ＝ 12こ」の□をさがしている。"],["だから九九で答えが見つかる：3×4＝12 → 12÷3＝4。"]],
+m:"わり算は かけ算の□さがし",
+q:[["24 ÷ 6 ＝ □","4","3","18","30","6×□＝24 の□は4"],["□ × 8 ＝ 56 の□は？","7","6","48","64","56÷8＝7"]]},
+{id:"e04",g:"小3",u:"わり算",t:"あまりのあるわり算のたしかめ",f:"わられる数 ＝ わる数 × 商 ＋ あまり",
+s:[["14こを3人で分けると、1人4こで2こあまる。14÷3＝4 あまり2。","divrem"],["もとにもどすと「3人×4こ」に「あまり2こ」をたせば、はじめの14こ。"],["あまりは、わる数より小さくなる（3以上あまるなら、まだ1こずつ配れるから）。"]],
+m:"配った分（わる数×商）＋のこり＝はじめ",
+q:[["23÷4 ＝ 5 あまり □","3","4","2","7","4×5＝20、23−20＝3"],["□÷6 ＝ 3 あまり 2 の□は？","20","18","11","24","6×3＋2＝20"]]},
+{id:"e05",g:"小4",u:"計算のきまり",t:"分配のきまり",f:"(a ＋ b) × c ＝ a × c ＋ b × c",
+s:[["100円のおかしと20円のあめを、セットで3つ買う。"],["セットで計算：(100＋20)×3＝360円。べつべつに計算：100×3＋20×3＝300＋60＝360円。"],["どちらも同じ。かっこの中のそれぞれに かけてよい。これを使うと 102×3＝100×3＋2×3＝306 と、暗算が楽になる。"]],
+m:"かっこの中みんなに 配って かける",
+q:[["(30 ＋ 4) × 5 ＝ 30×5 ＋ □","4×5","4","30×4","5","かっこの中の4にも5をかける"],["98 × 5 を (100 − 2) × 5 で計算すると？","490","500","510","480","500−10＝490"]]},
+{id:"e25",g:"小5",u:"倍数と約数",t:"最小公倍数と最大公約数",f:"公倍数 ＝ 最小公倍数の倍数　公約数 ＝ 最大公約数の約数",
+s:[["倍数は「何倍かした数」、約数は「わり切れる数」。"],["4の倍数 4,8,12,16,20,24… と 6の倍数 6,12,18,24… で、両方にある数（公倍数）は 12,24,… → いちばん小さい12が最小公倍数。公倍数はみんな12の倍数。"],["12と18の約数で共通なのは 1,2,3,6 → いちばん大きい6が最大公約数。公約数はみんな6の約数。"]],
+m:"いちばん小さい倍数・いちばん大きい約数",
+q:[["6と8の最小公倍数は？","24","48","2","14","8の倍数で6でもわれる最初の数"],["24と36の最大公約数は？","12","6","72","4","どちらも12でわり切れる"]]},
+{id:"e06",g:"小4",u:"面積",t:"長方形の面積",f:"たて × よこ",
+s:[["面積は「1辺1cmの正方形（1cm²）が何こ入るか」。","rect"],["たて3cm・よこ5cmなら、1れつ5こが3れつならぶ。"],["だから 3×5＝15こ ＝ 15cm²。数えるかわりに かけ算をしている。"]],
+m:"マスの数 ＝ れつ × 1れつの数",
+q:[["長方形の面積 ＝ たて × □","よこ","たて","2","高さ÷2","マスは たて×よこ こ ならぶ"],["たて4cm、よこ7cmの長方形の面積は？","28cm²","11cm²","22cm²","14cm²","4×7＝28"]]},
+{id:"e07",g:"小4",u:"面積",t:"正方形の面積",f:"1辺 × 1辺",
+s:[["正方形は、たてとよこが同じ長さの長方形。","square"],["だから「たて×よこ」が「1辺×1辺」になる。"]],
+m:"たても よこも 同じだから 1辺×1辺",
+q:[["1辺6cmの正方形の面積は？","36cm²","24cm²","12cm²","18cm²","6×6＝36"],["面積が49cm²の正方形の1辺は？","7cm","49cm","24.5cm","12cm","□×□＝49 → 7"]]},
+{id:"e08",g:"小5",u:"面積",t:"平行四辺形の面積",f:"底辺 × 高さ",
+s:[["高さは、底辺に「まっすぐ（直角に）」はかった長さ。ななめの辺の長さではない。","para1"],["左はしの三角形を切って、右へ動かす。","para2"],["すると長方形になる。たて＝高さ、よこ＝底辺。だから 底辺×高さ。"]],
+m:"切ってうつせば 長方形",
+q:[["平行四辺形の面積 ＝ 底辺 × □","高さ","ななめの辺","底辺","2","長方形にすると、たて＝高さ"],["底辺8cm、高さ5cm、ななめの辺6cmの平行四辺形の面積は？","40cm²","48cm²","30cm²","20cm²","ななめの辺は使わない：8×5＝40"]]},
+{id:"e09",g:"小5",u:"面積",t:"三角形の面積",f:"底辺 × 高さ ÷ 2",
+s:[["三角形を、まわりの長方形（底辺×高さ）の中に入れてみる。","tri1"],["高さの線で2つに分けると、それぞれ長方形の半分。","tri2"],["だから三角形は 長方形の半分 ＝ 底辺×高さ÷2。どんな形の三角形でも、同じ三角形を2つ合わせると平行四辺形になるので、やはり半分。"]],
+m:"三角形は 四角の半分 → ÷2",
+q:[["三角形の面積 ＝ 底辺 × 高さ ÷ □","2","3","4","1","長方形（平行四辺形）の半分"],["底辺10cm、高さ6cmの三角形の面積は？","30cm²","60cm²","16cm²","20cm²","10×6÷2＝30"]]},
+{id:"e10",g:"小5",u:"面積",t:"台形の面積",f:"(上底 ＋ 下底) × 高さ ÷ 2",
+s:[["台形は、上と下の辺が平行な四角形。上の辺を上底、下の辺を下底という。","trap"],["同じ台形をもう1つ、さかさにしてくっつける。","trap2"],["すると平行四辺形になる。底辺は「上底＋下底」。"],["これは台形2つ分なので、最後に÷2。"]],
+m:"さかさにくっつけて 平行四辺形の半分",
+q:[["台形の面積 ＝ (上底 ＋ □) × 高さ ÷ 2","下底","高さ","上底","2","2つくっつけると底辺は上底＋下底"],["上底3cm、下底7cm、高さ4cmの台形の面積は？","20cm²","40cm²","42cm²","14cm²","(3＋7)×4÷2＝20"]]},
+{id:"e11",g:"小5",u:"面積",t:"ひし形の面積",f:"対角線 × 対角線 ÷ 2",
+s:[["対角線は、向かい合う角と角を結んだ線。ひし形の2本の対角線は直角に交わる。"],["ひし形を、対角線の長さを たて・よこ にした長方形に入れる。","rhom"],["ひし形はその長方形のちょうど半分。だから 対角線×対角線÷2。"]],
+m:"まわりの長方形の 半分",
+q:[["対角線が6cmと8cmのひし形の面積は？","24cm²","48cm²","14cm²","12cm²","6×8÷2＝24"],["ひし形の面積は、まわりの長方形の何分の1？","2分の1","3分の1","4分の1","同じ","対角線で切った三角形を数えると半分"]]},
+{id:"e12",g:"小5",u:"円",t:"円周の長さ",f:"直径 × 3.14（円周率）",
+s:[["円のまわりの長さを円周という。どんな大きさの円でも、円周は直径の 約3.14倍。","circum"],["この 3.14… を「円周率」という（ずっと続く数で、ふつう3.14を使う）。"],["直径は半径の2倍なので、半径×2×3.14 でもよい。"]],
+m:"まわりは 直径3本と少し",
+q:[["円周 ＝ 直径 × □","3.14","2","半径","3.14÷2","どんな円でも直径の約3.14倍"],["直径10cmの円の円周は？","31.4cm","314cm","15.7cm","78.5cm","10×3.14＝31.4"]]},
+{id:"e13",g:"小6",u:"円",t:"円の面積",f:"半径 × 半径 × 3.14",
+s:[["円をピザのように細かく切って、上下たがいちがいにならべる。","circarea"],["細かく切るほど長方形に近づく。たては半径。よこは円周の半分＝直径×3.14÷2＝半径×3.14。"],["長方形の面積は たて×よこ ＝ 半径 × 半径×3.14。"]],
+m:"切ってならべて たて半径・よこ半周",
+q:[["円の面積 ＝ 半径 × □ × 3.14","半径","直径","2","円周","並べた長方形のたて×よこ"],["半径3cmの円の面積は？","28.26cm²","18.84cm²","9.42cm²","113.04cm²","3×3×3.14＝28.26"]]},
+{id:"e14",g:"小5",u:"体積",t:"直方体の体積",f:"たて × よこ × 高さ",
+s:[["体積は「1辺1cmの立方体（1cm³）が何こ入るか」。","cuboid"],["1だん目は たて×よこ こ。それが高さの数だけ、だんになって重なる。"],["立方体（さいころの形）なら 1辺×1辺×1辺。"]],
+m:"1だんの数 × だんの数",
+q:[["たて3cm、よこ4cm、高さ5cmの直方体の体積は？","60cm³","12cm³","47cm³","20cm³","3×4×5＝60"],["1辺2cmの立方体の体積は？","8cm³","6cm³","4cm³","12cm³","2×2×2＝8"]]},
+{id:"e15",g:"小6",u:"体積",t:"角柱・円柱の体積",f:"底面積 × 高さ",
+s:[["柱の形は、同じ形の底面が 高さの分だけ重なっている。","prism"],["直方体の「たて×よこ」は、底面の面積のこと。だから 底面積×高さ と言いかえられる。"],["円柱なら底面積は 半径×半径×3.14。"]],
+m:"底のうすい板を 高さ分つみかさね",
+q:[["底面積12cm²、高さ5cmの三角柱の体積は？","60cm³","17cm³","30cm³","120cm³","12×5＝60"],["半径2cm、高さ10cmの円柱の体積は？","125.6cm³","62.8cm³","40cm³","12.56cm³","2×2×3.14×10＝125.6"]]},
+{id:"e16",g:"小6",u:"速さ",t:"速さ・時間・道のり",f:"道のり ＝ 速さ × 時間",
+s:[["時速60kmは「1時間に60km進む」という意味。","speed"],["3時間なら、60kmが3つ分で 60×3＝180km。だから 道のり＝速さ×時間。"],["ぎゃくに 速さ＝道のり÷時間、時間＝道のり÷速さ。"],["図で覚えるなら「き・は・じ」：かくした所の答えが、横線は÷、たて線は×。","hajiki"]],
+m:"1時間分 × 何時間分",
+q:[["道のり 120km を 2時間で走った。速さは時速何km？","60km","240km","122km","30km","速さ＝道のり÷時間：120÷2"],["分速80mで15分歩くと何m進む？","1200m","95m","65m","5.3m","道のり＝速さ×時間：80×15"]]},
+{id:"e17",g:"小5",u:"割合",t:"割合",f:"くらべる量 ＝ もとにする量 × 割合",
+s:[["割合は「もとにする量を1としたとき、くらべる量がどれだけか」。","ratio"],["300円の0.3倍（3割）は 300×0.3＝90円。"],["ぎゃくに 割合＝くらべる量÷もとにする量、もとにする量＝くらべる量÷割合。"],["百分率（％）は割合を100倍したもの：0.3＝30％。歩合では0.3＝3割。"]],
+m:"「の」は ×（300円の30％＝300×0.3）",
+q:[["40人のうち10人がめがね。めがねの人の割合は？","0.25（25％）","4","0.4","30％","10÷40＝0.25"],["2000円の15％は？","300円","1985円","150円","30円","2000×0.15"]]},
+{id:"e18",g:"小5",u:"平均",t:"平均",f:"合計 ÷ 個数",
+s:[["平均は、でこぼこをならして「みんな同じにしたらいくつ？」という数。","average"],["4・8・6 の合計は18。3つで同じに分けると 18÷3＝6。"],["ぎゃくに 合計＝平均×個数 で、全体の量が予想できる。"]],
+m:"ぜんぶ集めて 同じに分ける",
+q:[["70点、80点、90点の平均は？","80点","240点","90点","75点","240÷3＝80"],["平均60点で5回テストした。合計は？","300点","65点","12点","55点","平均×個数＝60×5"]]},
+{id:"e19",g:"小5",u:"単位量あたり",t:"単位量あたりの大きさ",f:"全体の量 ÷ いくつ分",
+s:[["こみぐあいは、1㎡あたりの人数でくらべる。","unit"],["6㎡に18人なら 18÷6＝1㎡に3人。人口密度（1km²あたりの人数）も同じ考え。"],["ねだんも「1こあたり」「100gあたり」にそろえると、どれが安いかくらべられる。"]],
+m:"「1つ分」にそろえれば くらべられる",
+q:[["5mで400円のリボン。1mあたりは？","80円","2000円","405円","125円","400÷5＝80"],["A：3こ240円、B：5こ350円。1こあたり安いのは？","B（70円）","A（80円）","同じ","わからない","A 240÷3＝80、B 350÷5＝70"]]},
+{id:"e20",g:"小6",u:"比",t:"比の性質",f:"a : b ＝ (a×□) : (b×□)",
+s:[["比は2つの量の「わりあいの形」。赤2こ・青3こなら 2：3。","hiri"],["両方を同じ数倍しても、同じ数でわっても、わりあいは変わらない：2：3＝4：6＝10：15。"],["比の値 a÷b が同じなら、等しい比。"]],
+m:"両方に同じ数をかけても わっても 同じ",
+q:[["12：18 をいちばん簡単な比にすると？","2：3","4：6","6：9","12：18","両方を6でわる"],["3：5 ＝ 9：□","15","11","45","5","3を3倍して9→5も3倍で15"]]},
+{id:"e21",g:"小6",u:"分数",t:"分数のかけ算",f:"[[b||a]] × [[d||c]] ＝ [[b×d||a×c]]",
+s:[["2/3 × 1/2 は「2/3 の 半分」。","fracmul"],["正方形を、たて3つ・よこ2つに切ると6マス。2/3の半分は、その中の2マス ＝ 2/6。"],["マスの数（分母）は 3×2、使うマス（分子）は 2×1。だから 分母どうし・分子どうしを かける。"]],
+m:"上は上どうし 下は下どうし",
+q:[["[[2||5]] × [[3||4]] ＝ ?（約分して）","[[3||10]]","[[5||9]]","[[6||9]]","[[8||15]]","6/20＝3/10"],["[[1||3]] × 6 ＝ ?","2","[[1||18]]","[[6||18]]","3","6を6/1と考えて 6/3＝2"]]},
+{id:"e22",g:"小6",u:"分数",t:"分数のわり算",f:"[[b||a]] ÷ [[d||c]] ＝ [[b||a]] × [[c||d]]",
+s:[["1 ÷ 1/6 は「1 の中に 1/6 が何こ入るか」。","fracdiv"],["1の中に1/6は6こ。つまり 1÷(1/6) は 1×6。わる数をひっくり返してかけている。"],["わる数とわられる数に同じ数をかけても答えは変わらない、というきまりからも説明できる。"]],
+m:"わるなら ひっくり返して かける",
+q:[["[[3||4]] ÷ [[1||2]] ＝ ?","[[3||2]]","[[3||8]]","[[1||2]]","[[4||6]]","3/4×2/1＝6/4＝3/2"],["2 ÷ [[2||3]] ＝ ?","3","[[4||3]]","[[1||3]]","6","2×3/2＝3"]]},
+{id:"e23",g:"小5",u:"図形の角",t:"三角形の角の和",f:"三角形の3つの角の和 ＝ 180°",
+s:[["三角形を紙で作って、3つの角をちぎって1か所に集める。","angle180"],["ぴったり一直線になる。一直線の角は180°。"],["四角形は対角線で三角形2つに分けられるので 180×2＝360°。"]],
+m:"3つの角を集めると 一直線",
+q:[["2つの角が50°と70°の三角形。のこりの角は？","60°","120°","180°","40°","180−50−70＝60"],["四角形の4つの角の和は？","360°","180°","540°","720°","三角形2つ分"]]},
+{id:"e24",g:"小6",u:"比例・反比例",t:"比例と反比例",f:"比例 y ＝ きまった数 × x　／　反比例 y ＝ きまった数 ÷ x",
+s:[["比例：xが2倍・3倍になると、yも2倍・3倍。","propo"],["比例のグラフは0を通るまっすぐな線。"],["反比例：xが2倍になるとyは半分。x×yがいつも同じ数。","inv"]],
+m:"比例は いっしょにふえる・反比例は かけて一定",
+q:[["1m 80円のリボン。長さxmと代金y円の関係は？","y＝80×x（比例）","y＝80÷x","y＝x＋80","関係ない","1m分の値段×長さ"],["面積24cm²の長方形、たてxcmとよこycmの関係は？","y＝24÷x（反比例）","y＝24×x","y＝x＋24","y＝24−x","たて×よこ＝24でいつも一定"]]},
+];
+
+/* 中学校の公式 */
+const D2 = [
+{id:"m01",g:"中1",u:"正の数・負の数",t:"マイナス × マイナス ＝ プラス",f:"(−a) × (−b) ＝ ab",
+s:[["数直線で、右へ進むのを＋、左（反対向き）へ進むのを−と考える。","numline"],["「× (−1)」は「向きを反対にする」こと。3×(−1)＝−3。"],["−3 にもう一度 ×(−1) をすると、反対の反対で ＋3 にもどる。だから (−)×(−)＝(＋)。"]],
+m:"反対の反対は もとの向き",
+q:[["(−4) × (−5) ＝ ?","20","−20","−9","9","マイナス2つで プラス"],["(−2) × 3 × (−1) × (−1) ＝ ?","−6","6","−5","5","マイナスが3つ（奇数こ）なのでマイナス"]]},
+{id:"m02",g:"中1",u:"文字と式",t:"一次方程式の解き方（移項）",f:"x ＋ a ＝ b　→　x ＝ b − a",
+s:[["方程式は「天びんがつり合っている」式。左と右は同じ重さ。"],["両方から同じ数をひいても、つり合ったまま。x＋3＝7 の両方から3をひくと x＝4。"],["これを「＋3を 反対側へ うつすと −3 になる」と言い、移項という。かけ算なら両方を同じ数でわる。"]],
+m:"天びんの両側に 同じことをする",
+q:[["3x − 5 ＝ 10 の x は？","5","15","[[5||3]]","−5","3x＝15 → x＝5"],["2x ＋ 1 ＝ x ＋ 6 の x は？","5","7","[[7||3]]","−5","xを左、数を右へ：x＝5"]]},
+{id:"m03",g:"中1",u:"平面図形",t:"おうぎ形の弧と面積",f:"弧 ＝ 2πr × [[a||360]]　面積 ＝ πr^{2} × [[a||360]]",
+s:[["π（パイ）は円周率 3.14… のこと。中学からは記号πで書く。"],["おうぎ形は、円をピザのように切った一切れ。中心角 a° は、円全体 360° のうちの a/360。","sector"],["だから 円周（2πr）や 円の面積（πr²）に a/360 をかければよい。面積は ½ × 弧 × 半径 とも書ける（三角形のように見る）。"]],
+m:"円全体 × （360のうちの a）",
+q:[["半径6cm、中心角60°のおうぎ形の面積は？","6π cm²","12π cm²","36π cm²","2π cm²","36π×60/360＝6π"],["半径4cm、中心角90°の弧の長さは？","2π cm","8π cm","4π cm","16π cm","8π×90/360＝2π"]]},
+{id:"m04",g:"中1",u:"空間図形",t:"すい体の体積",f:"底面積 × 高さ × [[1||3]]",
+s:[["とがった形（円すい・角すい）を「すい体」という。","cone"],["底面と高さが同じ柱に、すい体の入れ物で水を入れると、ちょうど3ばいでいっぱいになる。"],["だから すい体は柱の 1/3。"]],
+m:"とがったら 3分の1",
+q:[["底面積30cm²、高さ10cmの四角すいの体積は？","100cm³","300cm³","150cm³","900cm³","30×10÷3"],["半径3cm、高さ4cmの円すいの体積は？","12π cm³","36π cm³","4π cm³","24π cm³","9π×4÷3＝12π"]]},
+{id:"m05",g:"中1",u:"空間図形",t:"球の体積と表面積",f:"体積 [[4||3]]πr^{3}　表面積 4πr^{2}",
+s:[["球（ボールの形）の半径を r とする。","sphere"],["表面積：球の皮は、同じ半径の円 ちょうど4まい分（4πr²）。オレンジの皮で円をうめる実験で確かめられる。"],["体積：表面をとても小さな三角すいに分けると、どれも高さ r。すい体の体積（底面積×高さ÷3）をたし合わせて 4πr²×r÷3＝4/3πr³。"]],
+m:"「身の上に心配ある参上（3分の4πr³）」「心配ある事情（4πr²）」",
+q:[["半径3cmの球の体積は？","36π cm³","27π cm³","12π cm³","108π cm³","4/3×π×27＝36π"],["半径5cmの球の表面積は？","100π cm²","25π cm²","[[500||3]]π cm²","20π cm²","4×π×25"]]},
+{id:"m06",g:"中2",u:"図形の角",t:"多角形の角の和",f:"n角形の内角の和 ＝ 180° × (n − 2)",
+s:[["内角は図形の内がわの角。1つの頂点から対角線を引くと、n角形は三角形 (n−2) こに分かれる。","polygon"],["三角形1つは180°なので、全部で 180×(n−2)。"],["外角（となりの辺をのばしてできる角）の和は、何角形でもいつも360°。ひとまわりすると1回転するから。"]],
+m:"三角形が （角の数−2）こ",
+q:[["六角形の内角の和は？","720°","1080°","540°","360°","180×4"],["正十角形の1つの外角は？","36°","144°","18°","72°","360÷10"]]},
+{id:"m07",g:"中2",u:"図形の角",t:"三角形の外角",f:"外角 ＝ となりでない2つの内角の和",
+s:[["三角形の1つの辺をのばしてできる角を外角という。","extangle"],["外角＋となりの内角＝180°（一直線）。3つの内角の和も180°。"],["だから 外角＝のこり2つの内角の和。"]],
+m:"外の角は はなれた2つの和",
+q:[["内角が40°と65°の三角形。もう1つの角のとなりの外角は？","105°","75°","115°","25°","40＋65"],["外角120°、となりでない内角の1つが70°。もう1つは？","50°","60°","110°","190°","120−70"]]},
+{id:"m08",g:"中2",u:"平行と角",t:"平行線と角（同位角・錯角）",f:"2本の線が平行 ⇔ 同位角が等しい ⇔ 錯角が等しい",
+s:[["2本の平行な線に、1本の線がななめに交わる。","parallel"],["同じ位置にある角（同位角）は等しい。平行な線は同じかたむきで交わるから。"],["Z の形の内がわの角（錯角）も等しい。向かい合う角（対頂角）が等しいことからみちびける。"]],
+m:"平行ならZの角は同じ",
+q:[["平行線で、一方の錯角が55°。もう一方は？","55°","125°","35°","110°","錯角は等しい"],["平行線で、同位角の1つが130°。その角ととなり合う角は？","50°","130°","60°","230°","一直線で180−130"]]},
+{id:"m09",g:"中2",u:"連立方程式",t:"連立方程式（たして消す）",f:"x ＋ y ＝ a、x − y ＝ b　→　2x ＝ a ＋ b",
+s:[["文字が2つあるときは、式を2つ使う。"],["式どうしをたしたり、ひいたりして、1つの文字を消す（加減法）。x＋y＝10 と x−y＝4 をたすと 2x＝14 → x＝7、y＝3。"],["一方を「y＝…」にして、もう一方に入れる方法（代入法）もある。"]],
+m:"たすか ひくかで 1文字消す",
+q:[["x＋y＝8、x−y＝2 の x は？","5","3","10","6","たして 2x＝10"],["2x＋y＝7、x＋y＝4 の y は？","1","3","2","11","ひいて x＝3、y＝1"]]},
+{id:"m10",g:"中2",u:"一次関数",t:"一次関数",f:"y ＝ ax ＋ b",
+s:[["x が1ふえると、y は a ふえる。a を「かたむき（変化の割合）」という。","linear"],["x＝0 のとき y＝b。グラフが y のじくと交わる所なので「切片」という。"],["比例 y＝ax を、上へ b だけずらしたもの。"]],
+m:"aはかたむき、bはスタート地点",
+q:[["y＝3x−2 のかたむきは？","3","−2","1","[[2||3]]","xの前の数"],["かたむき2で (1, 5) を通る直線は？","y＝2x＋3","y＝2x＋5","y＝5x＋2","y＝2x−3","5＝2×1＋b → b＝3"]]},
+{id:"m11",g:"中2",u:"確率",t:"確率",f:"確率 ＝ [[その場合の数||全部の場合の数]]",
+s:[["どれも同じくらい起こりやすいとき、確率は「あたりの数 ÷ 全部の数」。"],["さいころで偶数が出る：全部6通り、偶数は2・4・6の3通り → 3/6＝1/2。"],["「〜でない」確率は 1 − 確率（起こる・起こらないで、合わせて1）。"]],
+m:"あたり ÷ ぜんぶ",
+q:[["さいころ1つで3の倍数が出る確率は？","[[1||3]]","[[1||2]]","[[1||6]]","[[2||3]]","3と6の2通り：2/6"],["2枚のコインで、少なくとも1枚表の確率は？","[[3||4]]","[[1||2]]","[[1||4]]","[[2||3]]","1 − 両方裏(1/4)"]]},
+{id:"m12",g:"中3",u:"式の展開",t:"(x＋a)(x＋b) の展開",f:"(x ＋ a)(x ＋ b) ＝ x^{2} ＋ (a ＋ b)x ＋ ab",
+s:[["かけ算は長方形の面積と考えられる。たて (x＋a)、よこ (x＋b)。","expand"],["4つの部分 x²、ax、bx、ab に分かれる。"],["真ん中の2つをまとめると (a＋b)x。「たして a＋b、かけて ab」。"]],
+m:"たしたもの が真ん中、かけたもの が最後",
+q:[["(x＋2)(x＋5) ＝ ?","x²＋7x＋10","x²＋10x＋7","x²＋7x＋7","x²＋10","たして7、かけて10"],["(x−3)(x＋1) ＝ ?","x²−2x−3","x²＋2x−3","x²−4x−3","x²−3","たして−2、かけて−3"]]},
+{id:"m13",g:"中3",u:"式の展開",t:"和の2乗・差の2乗",f:"(a ± b)^{2} ＝ a^{2} ± 2ab ＋ b^{2}",
+s:[["(a＋b)² は1辺 a＋b の正方形の面積。","sq"],["大きい正方形 a²、小さい正方形 b²、長方形 ab が2まい。"],["(a−b)² は、a² から 帯（ab）を2本取り、重なってひきすぎた b² を返す：a²−2ab＋b²。","sqd"]],
+m:"2乗・2倍・2乗",
+q:[["(x＋3)² ＝ ?","x²＋6x＋9","x²＋9","x²＋3x＋9","x²＋6x＋6","2倍の所は 2×3x"],["(2x−1)² ＝ ?","4x²−4x＋1","4x²−1","2x²−4x＋1","4x²−2x＋1","(2x)²−2×2x×1＋1"]]},
+{id:"m14",g:"中3",u:"式の展開",t:"和と差の積",f:"(a ＋ b)(a − b) ＝ a^{2} − b^{2}",
+s:[["a² の正方形から、すみの b² を切りとる。","diffsq"],["のこりを切ってならべかえると、たて (a−b)、よこ (a＋b) の長方形になる。"],["展開してみても、ab と −ab が消えて a²−b² だけのこる。"]],
+m:"足して引いたら 2乗の差",
+q:[["(x＋4)(x−4) ＝ ?","x²−16","x²＋16","x²−8x−16","x²−8","4²＝16"],["101 × 99 を工夫して計算すると？","9999","10000","9998","10001","(100＋1)(100−1)＝10000−1"]]},
+{id:"m15",g:"中3",u:"因数分解",t:"因数分解",f:"x^{2} ＋ (a ＋ b)x ＋ ab ＝ (x ＋ a)(x ＋ b)",
+s:[["因数分解は、展開の反対。たし算の形を、かけ算の形にもどす。"],["x²＋5x＋6 なら「かけて6、たして5」の2つの数をさがす → 2と3。"],["だから (x＋2)(x＋3)。共通なものがあれば、先に くくり出す（2x＋4＝2(x＋2)）。"]],
+m:"かけて最後、たして真ん中 をさがす",
+q:[["x²＋7x＋12 ＝ ?","(x＋3)(x＋4)","(x＋2)(x＋6)","(x＋1)(x＋12)","(x＋7)(x＋12)","かけて12、たして7"],["x²−9 ＝ ?","(x＋3)(x−3)","(x−3)²","(x−9)(x＋1)","x(x−9)","a²−b²の形"]]},
+{id:"m16",g:"中3",u:"平方根",t:"平方根（ルート）のかけ算",f:"R{a} × R{b} ＝ R{ab}",
+s:[["√2（ルート2）は「2乗すると2になる正の数」。面積2の正方形の1辺の長さ。","sqrt"],["(√a×√b)² ＝ a×b なので、√a×√b は「2乗して ab になる数」＝√(ab)。"],["たし算はできない：√2＋√3 は √5 ではない（1.41＋1.73＝3.14、√5は2.24）。"]],
+m:"かけ算は中身どうし、たし算はダメ",
+q:[["√3 × √12 ＝ ?","6","√15","36","3√2","√36＝6"],["√18 を簡単にすると？","3√2","2√3","9√2","6","√(9×2)＝3√2"]]},
+{id:"m17",g:"中3",u:"二次方程式",t:"二次方程式の解の公式",f:"ax^{2} ＋ bx ＋ c ＝ 0　→　x ＝ [[−b ± R{b^{2} − 4ac}||2a]]",
+s:[["x² が入った方程式を二次方程式という。因数分解できないときに、この公式を使う。"],["しくみは「(x＋○)² の形を作る（平方完成）」。両辺をaでわり、x の係数の半分 b/2a を使って (x＋b/2a)²＝(b²−4ac)/4a² にする。"],["両辺のルートをとると x＋b/2a＝±√(b²−4ac)/2a。b/2a を右へうつせば公式になる。"]],
+m:"2a ぶんの マイナスb プラマイ ルート b²−4ac",
+q:[["x²＋3x＋1＝0 の解は？","x＝[[−3±√5||2]]","x＝[[3±√5||2]]","x＝[[−3±√13||2]]","x＝−3±√5","b²−4ac＝9−4＝5"],["解の公式で、ルートの中は？","b²−4ac","b²＋4ac","4ac−b²","b−4ac","ここが0や負かで解の数も決まる"]]},
+{id:"m18",g:"中3",u:"関数 y＝ax²",t:"関数 y＝ax² と変化の割合",f:"変化の割合 ＝ a × (p ＋ q)（xが p→q のとき）",
+s:[["y＝ax² のグラフは、0で一番下（a＞0）の、左右対称な放物線。","parab"],["変化の割合＝yのふえた量÷xのふえた量 ＝ (aq²−ap²)/(q−p)。"],["分子は a(q＋p)(q−p) なので、q−p で約分すると a(p＋q)。"]],
+m:"aかける（はじめ＋おわり）",
+q:[["y＝2x² で x が1から3まで変わるときの変化の割合は？","8","16","6","4","2×(1＋3)"],["y＝x² で x＝−2 のとき y は？","4","−4","2","−2","(−2)²＝4"]]},
+{id:"m19",g:"中3",u:"三平方の定理",t:"三平方の定理",f:"a^{2} ＋ b^{2} ＝ c^{2}（c はななめの辺）",
+s:[["直角三角形の、直角をはさむ2辺を a・b、ななめの一番長い辺を c とする。"],["それぞれの辺で正方形を作ると、小さい2つの面積の合計が、大きい正方形と同じ。","pyth"],["1辺 a＋b の大きな正方形の中に、同じ三角形を4こ入れると、まん中にc²の正方形ができる。外の正方形の面積 (a＋b)²＝4×½ab＋c² を計算すると a²＋b²＝c²。"]],
+m:"短い2辺の2乗の和 ＝ ななめの2乗",
+q:[["直角をはさむ辺が3と4。ななめの辺は？","5","7","12","25","9＋16＝25 → 5"],["ななめの辺13、1辺5の直角三角形。のこりの辺は？","12","8","18","√194","169−25＝144"]]},
+{id:"m20",g:"中3",u:"相似",t:"相似比と面積比・体積比",f:"相似比 a:b → 面積比 a^{2}:b^{2}　体積比 a^{3}:b^{3}",
+s:[["形が同じで大きさがちがう図形を「相似」という。長さの比を相似比という。","similar"],["長さが2倍なら、たても横も2倍なので面積は 2×2＝4倍。"],["立体は、たて・よこ・高さ が全部2倍で 2×2×2＝8倍。"]],
+m:"長さ・面積・体積は 1乗・2乗・3乗",
+q:[["相似比 2:3 の三角形の面積比は？","4:9","2:3","8:27","4:6","2乗"],["相似比 1:2 の立体。小さい方が体積5cm³なら大きい方は？","40cm³","10cm³","20cm³","15cm³","2³＝8倍"]]},
+{id:"m21",g:"中3",u:"円",t:"円周角の定理",f:"円周角 ＝ 中心角 × [[1||2]]",
+s:[["円周上の点から、弧の両はしへ引いた角を円周角、中心から引いた角を中心角という。","inscribed"],["中心を通る線を引くと、二等辺三角形（半径2本）ができ、外角の性質で中心角はその2倍になる。"],["だから同じ弧に対する円周角は、どこでも同じ大きさ。直径に対する円周角は 180÷2＝90°。"]],
+m:"真ん中から見ると2倍",
+q:[["中心角100°の弧に対する円周角は？","50°","100°","200°","80°","半分"],["直径の両はしと円周上の点でできる角は？","90°","180°","60°","45°","中心角180°の半分"]]},
+{id:"m22",g:"中1",u:"データの活用",t:"平均値・中央値・最頻値",f:"平均値 ＝ 合計 ÷ 個数",
+s:[["平均値：全部たして個数でわる（小学校の平均と同じ）。"],["中央値（メジアン）：小さい順にならべて真ん中の値。偶数こなら真ん中2つの平均。とびぬけた値にひっぱられにくい。"],["最頻値（モード）：いちばん多く出てくる値。"]],
+m:"平均＝ならす、中央＝まん中、最頻＝いちばん多い",
+q:[["2, 3, 3, 7, 10 の中央値は？","3","5","7","25","小さい順で3番目"],["同じデータの最頻値は？","3","2","5","10","3が2回"]]},
+];
+
+/* 高校 数学I・数学A */
+const D3 = [
+{id:"h101",g:"数I",u:"数と式",t:"3乗の展開",f:"(a ＋ b)^{3} ＝ a^{3} ＋ 3a^{2}b ＋ 3ab^{2} ＋ b^{3}",
+s:[["(a＋b)³ ＝ (a＋b)²×(a＋b)。(a²＋2ab＋b²)×(a＋b) を展開する。"],["a³＋2a²b＋ab²＋a²b＋2ab²＋b³ をまとめると a³＋3a²b＋3ab²＋b³。"],["係数は 1・3・3・1。立方体を8つの箱に分けると、同じ形の箱が 1・3・3・1 こずつある。"]],
+m:"係数は 1・3・3・1",
+q:[["(x＋1)³ ＝ ?","x³＋3x²＋3x＋1","x³＋1","x³＋3x＋1","x³＋x²＋x＋1","1・3・3・1"],["(a＋b)³ の a²b の係数は？","3","1","2","6","1・3・3・1 の2番目"]]},
+{id:"h102",g:"数I",u:"数と式",t:"絶対値",f:"|a| ＝ a（a≧0）、−a（a＜0）",
+s:[["絶対値 |a| は「数直線で0からどれだけはなれているか」。きょりなので、いつも0以上。"],["|3|＝3、|−3|＝3。"],["マイナスの数は −をつけてプラスにもどす：a＜0 なら |a|＝−a（たとえば a＝−3 なら −(−3)＝3）。"]],
+m:"0からの きょり",
+q:[["|−7| ＝ ?","7","−7","0","49","0から7はなれている"],["|x| ＝ 4 となる x は？","x＝±4","x＝4","x＝−4","x＝16","左右どちらも4はなれている"]]},
+{id:"h103",g:"数I",u:"二次関数",t:"二次関数の頂点（平方完成）",f:"y ＝ a(x − p)^{2} ＋ q　→　頂点 (p, q)",
+s:[["y＝x² のグラフを、右へ p、上へ q 動かすと y＝(x−p)²＋q。","vertex"],["(x−p)² は x＝p のとき0で一番小さい。だから頂点は (p, q)。"],["y＝x²＋bx＋c は (x＋b/2)²−(b/2)²＋c と書きかえる（平方完成）と頂点がわかる。"]],
+m:"かっこの中は 反対の符号",
+q:[["y＝(x−3)²＋5 の頂点は？","(3, 5)","(−3, 5)","(3, −5)","(5, 3)","x−3なので x＝3"],["y＝x²−4x＋1 の頂点は？","(2, −3)","(−2, −3)","(2, 1)","(4, 1)","(x−2)²−4＋1"]]},
+{id:"h104",g:"数I",u:"二次関数",t:"判別式",f:"D ＝ b^{2} − 4ac",
+s:[["解の公式のルートの中 b²−4ac を判別式 D という。"],["D＞0 → ルートが計算できて ±で解が2つ。D＝0 → ±0 で解は1つ（重解）。D＜0 → 2乗してマイナスになる実数はないので、実数の解なし。"],["グラフでは、x 軸と 2点・1点（接する）・0点で交わることに対応。"]],
+m:"ルートの中で 解の数がわかる",
+q:[["x²＋2x＋5＝0 の実数解の個数は？","0こ","1こ","2こ","3こ","D＝4−20＜0"],["x²−6x＋9＝0 の判別式は？","0","36","−36","9","36−36＝0（重解）"]]},
+{id:"h105",g:"数I",u:"三角比",t:"三角比 sin・cos・tan",f:"sinθ ＝ [[a||c]]　cosθ ＝ [[b||c]]　tanθ ＝ [[a||b]]",
+s:[["直角三角形の角 θ（シータ）に注目。ななめの辺 c、θのむかいの辺 a、θのとなりの辺 b。","trig"],["形が同じ（相似）なら、辺の長さの割合は大きさに関係なく同じ。その割合に名前をつけた。"],["sin＝むかい÷ななめ、cos＝となり÷ななめ、tan＝むかい÷となり（かたむき）。筆記体の s・c・t をなぞる順に辺を読む覚え方もある。"]],
+m:"sは むかい、cは となり、tは かたむき",
+q:[["3辺 3・4・5 の直角三角形で、辺3のむかいの角θの sinθ は？","[[3||5]]","[[4||5]]","[[3||4]]","[[5||3]]","むかい÷ななめ"],["tan45° ＝ ?","1","[[1||2]]","√2","0","直角二等辺三角形で たて＝よこ"]]},
+{id:"h106",g:"数I",u:"三角比",t:"sin²θ＋cos²θ＝1",f:"sin^{2}θ ＋ cos^{2}θ ＝ 1　　tanθ ＝ [[sinθ||cosθ]]",
+s:[["半径1の円（単位円）の上の点は (cosθ, sinθ) と書ける。","unitc"],["その点と中心で直角三角形を作ると、ななめの辺が1。三平方の定理で cos²θ＋sin²θ＝1²。"],["tan は かたむき＝たて÷よこ＝sinθ÷cosθ。両辺を cos²θ でわると 1＋tan²θ＝1/cos²θ。"]],
+m:"単位円で 三平方",
+q:[["sinθ＝[[3||5]]（0°＜θ＜90°）のとき cosθ は？","[[4||5]]","[[2||5]]","[[3||4]]","[[16||25]]","1−9/25＝16/25"],["1 ＋ tan²θ ＝ ?","[[1||cos²θ]]","[[1||sin²θ]]","cos²θ","1","両辺をcos²θでわった形"]]},
+{id:"h107",g:"数I",u:"三角比",t:"正弦定理",f:"[[a||sinA]] ＝ [[b||sinB]] ＝ [[c||sinC]] ＝ 2R",
+s:[["三角形ABCの、角Aのむかいの辺をa、Bのむかいをb、Cのむかいをcとする。R は三角形を囲む円（外接円）の半径。","cosine"],["外接円の直径 2R を1辺にした三角形を作ると、円周角の定理で角が同じになり、直角三角形になる。"],["その三角形で sinA＝a/2R。だから a/sinA＝2R。どの角でも同じ。"]],
+m:"辺 ÷ むかいのsin ＝ 直径",
+q:[["a＝6、A＝30° のとき 外接円の半径 R は？","6","3","12","2√3","6/sin30°＝12＝2R"],["正弦定理で、a÷sinA と等しいのは？","2R","R","[[R||2]]","a×sinA","外接円の直径"]]},
+{id:"h108",g:"数I",u:"三角比",t:"余弦定理",f:"a^{2} ＝ b^{2} ＋ c^{2} − 2bc cosA",
+s:[["三平方の定理を、直角でない三角形にも使えるように広げたもの。","cosine"],["Aが90°なら cos90°＝0 で、ふつうの三平方 a²＝b²＋c² になる。"],["Aから垂線を下ろして、2つの直角三角形で三平方を使うと −2bc cosA という「直角からのずれ」の分が出てくる。"]],
+m:"三平方 ひく 2bc コス",
+q:[["b＝3、c＝5、A＝60° のとき a² は？","19","34","49","4","9＋25−2×3×5×½＝19"],["A＝90° のとき余弦定理はどうなる？","三平方の定理","正弦定理","a＝b＋c","a²＝0","cos90°＝0"]]},
+{id:"h109",g:"数I",u:"三角比",t:"三角形の面積（2辺と間の角）",f:"S ＝ [[1||2]]bc sinA",
+s:[["三角形の面積は 底辺×高さ÷2。"],["底辺を b にすると、高さは c×sinA（ななめの辺c の、たての成分）。"],["だから S＝½×b×c sinA。"]],
+m:"2辺と 間のsin で半分",
+q:[["b＝4、c＝6、A＝30° の三角形の面積は？","6","12","24","3","½×4×6×½"],["この公式の高さにあたるのは？","c sinA","c cosA","b tanA","bc","ななめc の たての成分"]]},
+{id:"h110",g:"数I",u:"データの分析",t:"分散と標準偏差",f:"分散 ＝ (それぞれの値 − 平均)^{2} の平均　標準偏差 ＝ R{分散}",
+s:[["データの「ちらばり」を数にしたい。平均からのずれ（偏差）を使う。"],["ずれをそのままたすと＋と−が消えて0になる。だから2乗してから平均する → 分散。"],["2乗したので単位も2乗になる。ルートで もとの単位にもどしたのが標準偏差。"],["計算の近道：分散 ＝ (2乗の平均) − (平均の2乗)。"]],
+m:"ずれを2乗して平均、ルートでもどす",
+q:[["1, 3, 5 の分散は？","[[8||3]]","3","4","[[4||3]]","偏差−2,0,2 の2乗の平均 8/3"],["分散が9のとき標準偏差は？","3","81","9","4.5","√9"]]},
+{id:"h111",g:"数I",u:"データの分析",t:"相関係数",f:"r ＝ [[共分散||xの標準偏差 × yの標準偏差]]",
+s:[["2つのデータが「いっしょに大きくなるか」を見る数。"],["共分散：xのずれ×yのずれ の平均。両方大きい・両方小さいが多いと＋になる。"],["それを標準偏差でわると、必ず −1 以上 1 以下になる。1に近いほど右上がりの直線にならぶ（強い正の相関）。"]],
+m:"−1〜1、1に近いほど右上がり",
+q:[["相関係数がとりうる範囲は？","−1以上1以下","0以上1以下","−∞〜∞","0以上100以下","標準偏差でわって大きさをそろえている"],["r＝−0.9 のとき散布図は？","右下がりの直線に近い","右上がりの直線に近い","ばらばら","水平","強い負の相関"]]},
+{id:"h201",g:"数A",u:"場合の数",t:"階乗と順列",f:"n! ＝ n×(n−1)×…×1　　_{n}P_{r} ＝ [[n!||(n − r)!]]",
+s:[["n! （nの階乗）は、n こ全部をならべる方法の数。1番目に n通り、2番目に n−1通り…と選べるから。"],["順列 nPr は「n こから r こ選んで、ならべる」数。n×(n−1)×…を r こかける。"],["5人から3人ならべる：5P3＝5×4×3＝60通り。"]],
+m:"1つ選ぶたびに 1へる",
+q:[["4! ＝ ?","24","16","10","4","4×3×2×1"],["6人から 委員長・副委員長を選ぶ方法は？","30通り","15通り","36通り","12通り","6P2＝6×5"]]},
+{id:"h202",g:"数A",u:"場合の数",t:"組合せ",f:"_{n}C_{r} ＝ [[_{n}P_{r}||r!]] ＝ [[n!||r!(n − r)!]]",
+s:[["組合せ nCr は「ならべない」で、選ぶだけの数。"],["順列は同じ組を r! 通りのならべ方で何回も数えている。だから r! でわる。"],["5人から3人選ぶ：5P3÷3!＝60÷6＝10通り。nCr＝nC(n−r)（選ぶ3人を決めることは、のこす2人を決めること）。"]],
+m:"ならべて、ならび方でわる",
+q:[["5C2 ＝ ?","10","20","25","5","5×4÷2"],["10C8 と同じなのは？","10C2","10C10","8C2","10P8","選ばない2こを決めるのと同じ"]]},
+{id:"h203",g:"数A",u:"確率",t:"余事象の確率",f:"P(Aでない) ＝ 1 − P(A)",
+s:[["Aが起こる・起こらないは、どちらか必ず1つ。確率を合わせると1。"],["「少なくとも1回」は、場合が多くて数えにくい。反対の「1回も起こらない」を1からひく。"],["さいころ3回で少なくとも1回6：1−(5/6)³＝91/216。"]],
+m:"「少なくとも」は 1 からひく",
+q:[["コイン3回で少なくとも1回表の確率は？","[[7||8]]","[[1||8]]","[[3||8]]","[[1||2]]","1−(1/2)³"],["P(A)＝0.3 のとき Aが起こらない確率は？","0.7","0.3","1.3","0","1−0.3"]]},
+{id:"h204",g:"数A",u:"確率",t:"反復試行の確率",f:"_{n}C_{r} p^{r}(1 − p)^{n−r}",
+s:[["同じことを n 回くり返し、そのうち r 回だけ起こる確率。"],["起こる r 回が p^r、起こらない n−r 回が (1−p)^(n−r)。"],["何回目に起こるかの選び方が nCr 通りあるので、それをかける。"]],
+m:"何回目かを選ぶ × 起こる × 起こらない",
+q:[["コインを4回投げて、ちょうど2回表の確率は？","[[3||8]]","[[1||2]]","[[1||16]]","[[1||4]]","4C2×(1/2)⁴＝6/16"],["さいころ3回で、1の目がちょうど1回の確率は？","[[25||72]]","[[1||6]]","[[1||216]]","[[5||216]]","3×(1/6)×(5/6)²＝75/216"]]},
+{id:"h205",g:"数A",u:"確率",t:"条件付き確率",f:"P_{A}(B) ＝ [[P(A かつ B)||P(A)]]",
+s:[["「Aが起きたとわかったうえで、Bが起きる確率」。全体を A だけにしぼって考える。"],["Aの中で、Bでもある部分の割合なので P(AかつB)÷P(A)。"],["かけ算にすると P(AかつB)＝P(A)×P_A(B)（乗法定理）。"]],
+m:"全体を Aにしぼって 割合を見る",
+q:[["さいころで偶数とわかったとき、それが4以上の確率は？","[[2||3]]","[[1||2]]","[[1||3]]","[[1||6]]","偶数3通りのうち4,6"],["P(A)＝0.5、P(AかつB)＝0.2 のとき P_A(B) は？","0.4","0.1","0.7","2.5","0.2÷0.5"]]},
+{id:"h206",g:"数A",u:"確率",t:"期待値",f:"E ＝ x_{1}p_{1} ＋ x_{2}p_{2} ＋ … ＋ x_{n}p_{n}",
+s:[["期待値は「何回もくり返したときの、1回あたりの平均」。"],["それぞれの値に、その確率をかけてたす。"],["さいころの目の期待値：(1＋2＋…＋6)×1/6＝3.5。"]],
+m:"値 × 確率 を全部たす",
+q:[["100円が1/4、0円が3/4のくじの期待値は？","25円","100円","50円","75円","100×1/4"],["さいころの目の期待値は？","3.5","3","6","21","21÷6"]]},
+{id:"h207",g:"数A",u:"図形の性質",t:"角の二等分線の定理",f:"BD : DC ＝ AB : AC",
+s:[["三角形ABCで、角Aを半分にする線が BC と交わる点を D とする。"],["三角形ABDとADCは高さが同じなので、面積の比＝底辺の比 BD:DC。"],["面積を ½×AB×AD×sin(半分の角) と見ると、面積の比＝AB:AC。だから BD:DC＝AB:AC。"]],
+m:"となりの辺の比で 分ける",
+q:[["AB＝6、AC＝4、BC＝5 のとき BD は？","3","2","2.5","4","5を6:4に分ける"],["BD:DC と等しいのは？","AB:AC","AB:BC","AD:BC","AC:AB","となりの辺の比"]]},
+{id:"h208",g:"数A",u:"図形の性質",t:"三角形の重心",f:"重心は 中線を 2 : 1 に分ける",
+s:[["頂点と、むかいの辺の真ん中を結ぶ線を中線という。3本の中線は1点（重心）で交わる。"],["重心は、紙の三角形を指1本でささえられる点（つり合う点）。"],["重心は中線を頂点から 2:1 に分ける。座標なら3つの頂点の平均 ((x₁＋x₂＋x₃)/3, …)。"]],
+m:"頂点がわ 2、辺がわ 1",
+q:[["A(0,0) B(6,0) C(0,9) の重心は？","(2, 3)","(3, 4.5)","(6, 9)","(2, 9)","座標の平均"],["中線の長さ9のとき、頂点から重心までは？","6","3","4.5","9","2:1の2"]]},
+{id:"h209",g:"数A",u:"図形の性質",t:"方べきの定理",f:"PA × PB ＝ PC × PD",
+s:[["点Pを通る2本の線が、円と A,B と C,D で交わる。"],["三角形PACとPDBは、円周角が等しいので相似（形が同じ）になる。"],["相似な三角形の辺の比 PA:PD＝PC:PB をかけ算の形にすると PA×PB＝PC×PD。"]],
+m:"Pからの長さの かけ算が等しい",
+q:[["PA＝2、PB＝6、PC＝3 のとき PD は？","4","9","1","12","2×6＝3×PD"],["方べきの定理のもとになるのは？","三角形の相似","三平方の定理","重心","余弦定理","円周角が等しい→相似"]]},
+{id:"h210",g:"数A",u:"整数の性質",t:"約数の個数",f:"N ＝ p^{a}q^{b} なら 約数の個数 ＝ (a ＋ 1)(b ＋ 1)",
+s:[["素数は、1と自分自身でしかわれない数（2,3,5,7…）。どんな数も素数のかけ算に分けられる（素因数分解）。"],["12＝2²×3。約数は「2を0〜2こ」×「3を0〜1こ」の組み合わせで作れる。"],["2の選び方3通り × 3の選び方2通り ＝ 6こ（1,2,3,4,6,12）。"]],
+m:"（指数＋1）をかける",
+q:[["72（＝2³×3²）の約数の個数は？","12こ","6こ","5こ","9こ","(3＋1)(2＋1)"],["約数の個数で「＋1」するのはなぜ？","0こ使う場合があるから","1が約数だから","素数だから","偶数だから","2⁰＝1 も選べる"]]},
+{id:"h211",g:"数A",u:"整数の性質",t:"ユークリッドの互除法",f:"a ＝ bq ＋ r なら 最大公約数(a, b) ＝ 最大公約数(b, r)",
+s:[["最大公約数は、両方をわり切れるいちばん大きい数。"],["a と b を両方わり切る数は、a−bq＝r もわり切る。だから a,b の代わりに、小さい b,r で考えてよい。"],["くり返して、わり切れたときの わる数が答え：(84, 60)→(60, 24)→(24, 12)→ 12。"]],
+m:"わって、あまりと交代",
+q:[["(91, 65) の最大公約数は？","13","5","7","26","91=65+26, 65=26×2+13, 26=13×2"],["互除法で (a, b) の次に考える組は？","(b, aをbでわったあまり)","(a＋b, b)","(a, 1)","(a×b, b)","あまりと交代"]]},
+];
+
+/* 高校 数学II・数学B */
+const D4 = [
+{id:"h301",g:"数II",u:"式と証明",t:"二項定理",f:"(a ＋ b)^{n} の a^{n−r}b^{r} の係数 ＝ _{n}C_{r}",
+s:[["(a＋b)ⁿ は (a＋b) を n こかけたもの。それぞれのかっこから a か b を1つずつ選んでかける。"],["b をちょうど r こ選ぶ方法は、n こ のかっこから r こ選ぶので nCr 通り。"],["(a＋b)³ の係数 1・3・3・1 は 3C0・3C1・3C2・3C3。パスカルの三角形（上の2つをたす）でも作れる。"]],
+m:"どのかっこから bを取るか を選ぶ",
+q:[["(x＋1)⁵ の x³ の係数は？","10","5","20","3","5C2＝10"],["(a＋b)⁴ の係数のならびは？","1・4・6・4・1","1・3・3・1","1・4・4・1","1・2・3・2・1","4C0〜4C4"]]},
+{id:"h302",g:"数II",u:"複素数と方程式",t:"虚数単位 i",f:"i^{2} ＝ −1",
+s:[["2乗して−1になる数は、ふつうの数（実数）にはない。そこで新しい数 i を作った（虚数単位）。"],["a＋bi の形の数を複素数という。i² が出たら −1 にかえて計算する。"],["これで、判別式がマイナスの二次方程式も解ける：x²＝−4 → x＝±2i。"]],
+m:"i² が出たら −1",
+q:[["(2＋i)(2−i) ＝ ?","5","3","4−i","4＋i²","4−i²＝4＋1"],["x²＋9＝0 の解は？","x＝±3i","x＝±3","x＝±9i","解なし","x²＝−9"]]},
+{id:"h303",g:"数II",u:"複素数と方程式",t:"解と係数の関係",f:"ax^{2} ＋ bx ＋ c ＝ 0 の解 α, β：α ＋ β ＝ −[[b||a]]、αβ ＝ [[c||a]]",
+s:[["解が α, β なら、式は a(x−α)(x−β) と書ける。"],["展開すると a{x²−(α＋β)x＋αβ}。もとの式 ax²＋bx＋c とくらべる。"],["x の係数から α＋β＝−b/a、数の所から αβ＝c/a。"]],
+m:"和は マイナスb/a、積は c/a",
+q:[["x²−5x＋6＝0 の2つの解の和は？","5","−5","6","1","−(−5)/1"],["2x²＋3x−4＝0 の2つの解の積は？","−2","2","[[3||2]]","−4","c/a＝−4/2"]]},
+{id:"h304",g:"数II",u:"複素数と方程式",t:"剰余の定理・因数定理",f:"P(x) を x − a でわったあまり ＝ P(a)",
+s:[["P(x)＝(x−a)Q(x)＋R （Q は商、R はあまりの数）と書ける。"],["x に a を入れると、(a−a)＝0 で前の部分が消え、P(a)＝R。"],["P(a)＝0 なら あまり0 → P(x) は (x−a) でわり切れる（因数定理）。高い次数の方程式の因数分解に使う。"]],
+m:"わる式を0にする数を 入れればあまり",
+q:[["x³−2x＋1 を x−2 でわったあまりは？","5","1","−3","9","8−4＋1"],["x³−6x²＋11x−6 が x−1 でわり切れるか？","わり切れる","わり切れない","x＋1ならわり切れる","わからない","P(1)＝1−6＋11−6＝0"]]},
+{id:"h305",g:"数II",u:"図形と方程式",t:"2点間の距離",f:"R{(x_{2} − x_{1})^{2} ＋ (y_{2} − y_{1})^{2}}",
+s:[["2つの点を結ぶ線をななめの辺にして、横とたての直角三角形を作る。"],["横は x の差、たては y の差。"],["三平方の定理でななめの辺を求める。"]],
+m:"座標の三平方",
+q:[["(1, 2) と (4, 6) の距離は？","5","7","25","√7","横3、たて4"],["原点と (5, 12) の距離は？","13","17","√17","169","25＋144＝169"]]},
+{id:"h306",g:"数II",u:"図形と方程式",t:"内分点",f:"m : n に内分する点 ＝ ([[nx_{1} ＋ mx_{2}||m ＋ n]], [[ny_{1} ＋ my_{2}||m ＋ n]])",
+s:[["A から B へ、全体の m/(m＋n) だけ進んだ点。"],["x₁ ＋ (x₂−x₁)×m/(m＋n) を整理すると (n x₁＋m x₂)/(m＋n)。"],["遠い方の点に大きい重みがつく「たすきがけ」。真ん中（1:1）なら平均 (x₁＋x₂)/2。"]],
+m:"たすきにかけて 和でわる",
+q:[["A(0) B(10) を 2:3 に内分する点は？","4","6","5","2","(3×0＋2×10)/5"],["(2, 4) と (6, 8) の中点は？","(4, 6)","(8, 12)","(2, 2)","(3, 5)","平均"]]},
+{id:"h307",g:"数II",u:"図形と方程式",t:"点と直線の距離",f:"[[|ax_{0} ＋ by_{0} ＋ c|||R{a^{2} ＋ b^{2}}]]",
+s:[["点 (x₀, y₀) から直線 ax＋by＋c＝0 へ、直角に下ろした線の長さ。"],["直線に直角な向きは (a, b)。その向きの長さを1にそろえるために √(a²＋b²) でわる。"],["点を直線の式に入れた値が「どれだけ直線からずれているか」を表す。マイナスもあるので絶対値をつける。"]],
+m:"式に入れて、ルートa²＋b²でわる",
+q:[["点(0,0) と直線 3x＋4y−10＝0 の距離は？","2","10","[[10||7]]","5","|−10|/5"],["点(1,1) と直線 x＋y＝0 の距離は？","√2","2","1","[[1||2]]","|2|/√2"]]},
+{id:"h308",g:"数II",u:"図形と方程式",t:"円の方程式",f:"(x − a)^{2} ＋ (y − b)^{2} ＝ r^{2}",
+s:[["円は「中心 (a, b) から、きょりが r の点の集まり」。"],["点 (x, y) と中心のきょりを、2点間の距離の公式で書く。"],["それが r なので、2乗して (x−a)²＋(y−b)²＝r²。"]],
+m:"中心からのきょりが r",
+q:[["(x−2)²＋(y＋1)²＝9 の中心と半径は？","(2, −1)、3","(−2, 1)、3","(2, −1)、9","(2, 1)、3","かっこの中は反対の符号"],["x²＋y²−4x＝0 の半径は？","2","4","√4x","0","(x−2)²＋y²＝4"]]},
+{id:"h309",g:"数II",u:"三角関数",t:"加法定理",f:"sin(α ＋ β) ＝ sinα cosβ ＋ cosα sinβ　cos(α ＋ β) ＝ cosα cosβ − sinα sinβ",
+s:[["sin(α＋β) は sinα＋sinβ ではない（sin30°＋sin60° は sin90°＝1 にならない）。"],["単位円で 角α＋β の点を考え、2点間の距離を2通りに計算すると、この形がみちびける。"],["覚え方の例：「サイン コサイン コサイン サイン」「コス コス マイナス サイン サイン」。"]],
+m:"サイコス・コスサイ、コスコス−サイサイ",
+q:[["sin75° ＝ sin(45°＋30°) ＝ ?","[[√6 ＋ √2||4]]","[[√6 − √2||4]]","[[√3 ＋ 1||2]]","1","√2/2×√3/2＋√2/2×½"],["cos(α＋β) の真ん中の符号は？","−","＋","×","÷","コスコス マイナス サイサイ"]]},
+{id:"h310",g:"数II",u:"三角関数",t:"2倍角の公式",f:"sin2α ＝ 2sinα cosα　cos2α ＝ cos^{2}α − sin^{2}α ＝ 1 − 2sin^{2}α",
+s:[["加法定理で β＝α とおくだけ。"],["sin(α＋α)＝sinα cosα＋cosα sinα＝2sinα cosα。"],["cos2α＝cos²α−sin²α。sin²＋cos²＝1 を使うと 2cos²α−1 や 1−2sin²α にも書ける。"]],
+m:"加法定理で β＝α",
+q:[["sinα＝[[3||5]]、cosα＝[[4||5]] のとき sin2α は？","[[24||25]]","[[6||5]]","[[12||25]]","[[7||25]]","2×3/5×4/5"],["cos2α を sinα だけで書くと？","1−2sin²α","2sin²α−1","1−sin²α","2sinα","cos²＝1−sin²を代入"]]},
+{id:"h311",g:"数II",u:"三角関数",t:"三角関数の合成",f:"a sinθ ＋ b cosθ ＝ R{a^{2} ＋ b^{2}} sin(θ ＋ α)",
+s:[["点 (a, b) を考える。原点からのきょりは √(a²＋b²)、x 軸とつくる角を α とする。"],["すると a＝r cosα、b＝r sinα（r＝√(a²＋b²)）。"],["代入して加法定理を逆に使うと r(sinθ cosα＋cosθ sinα)＝r sin(θ＋α)。最大値は r。"]],
+m:"(a, b) の長さと角でまとめる",
+q:[["sinθ ＋ cosθ の最大値は？","√2","2","1","0","√(1＋1)"],["√3 sinθ ＋ cosθ ＝ 2sin(θ＋α) の α は？","30°","60°","45°","90°","点(√3, 1) の角"]]},
+{id:"h312",g:"数II",u:"指数関数・対数関数",t:"指数法則",f:"a^{m} × a^{n} ＝ a^{m＋n}　(a^{m})^{n} ＝ a^{mn}　a^{0} ＝ 1　a^{−n} ＝ [[1||a^{n}]]",
+s:[["aᵐ は a を m こかけたもの。aᵐ×aⁿ は a が m＋n こ。"],["(aᵐ)ⁿ は aᵐ が n こ で a は m×n こ。"],["aᵐ÷aⁿ＝a^(m−n) がいつも成り立つようにすると、a⁰＝1（同じ数でわる）、a⁻ⁿ＝1/aⁿ と決まる。a^(1/2)＝√a。"]],
+m:"かけたら指数はたす、累乗なら指数はかける",
+q:[["2³ × 2⁴ ＝ ?","2⁷","2¹²","4⁷","2¹","3＋4"],["5⁻² ＝ ?","[[1||25]]","−25","−10","[[1||10]]","1/5²"]]},
+{id:"h313",g:"数II",u:"指数関数・対数関数",t:"対数",f:"a^{p} ＝ M ⇔ p ＝ log_{a}M",
+s:[["log₂8 は「2を何乗したら8になるか」という数 → 3。"],["かけ算を、たし算に変える道具：log(MN)＝logM＋logN（指数法則の aᵐ×aⁿ＝a^(m＋n) の言いかえ）。"],["log(M/N)＝logM−logN、log(Mᵏ)＝k logM。"]],
+m:"logは「何乗？」の答え",
+q:[["log₃81 ＝ ?","4","27","3","9","3⁴＝81"],["log₁₀2＋log₁₀5 ＝ ?","1","log₁₀7","10","7","log₁₀10"]]},
+{id:"h314",g:"数II",u:"指数関数・対数関数",t:"底の変換公式",f:"log_{a}b ＝ [[log_{c}b||log_{c}a]]",
+s:[["log の下の数（底）をそろえたいときに使う。"],["log_a b＝x とおくと aˣ＝b。両辺の log_c をとると x log_c a＝log_c b。"],["わって x＝log_c b ÷ log_c a。"]],
+m:"新しい底で 上÷下",
+q:[["log₄8 ＝ ?","[[3||2]]","2","[[2||3]]","32","log₂8/log₂4＝3/2"],["log₂3 × log₃8 ＝ ?","3","24","[[3||8]]","1","log₂8"]]},
+{id:"h315",g:"数II",u:"微分",t:"微分（導関数）",f:"(x^{n})′ ＝ nx^{n−1}",
+s:[["微分は「グラフの その点での かたむき（瞬間の変化の割合）」を求めること。","tangent"],["x から x＋h へのかたむき {(x＋h)²−x²}/h ＝ 2x＋h。h をかぎりなく0に近づけると 2x。"],["一般に xⁿ のかたむきは nx^(n−1)。指数を前におろして、指数を1へらす。数だけの項は0。"]],
+m:"指数を前へ、指数は1へる",
+q:[["(x³)′ ＝ ?","3x²","x²","3x³","3x","指数3を前に、2乗に"],["y＝2x²−3x＋5 の x＝1 での接線のかたむきは？","1","4","−3","4x−3","y′＝4x−3 に x＝1"]]},
+{id:"h316",g:"数II",u:"微分",t:"接線の方程式",f:"y − f(a) ＝ f′(a)(x − a)",
+s:[["点 (a, f(a)) を通り、かたむき f′(a) の直線。"],["かたむき m で点 (x₁, y₁) を通る直線は y−y₁＝m(x−x₁)。"],["m に微分した値 f′(a) を入れればよい。"]],
+m:"通る点と かたむき（微分）",
+q:[["y＝x² の x＝1 での接線は？","y＝2x−1","y＝2x＋1","y＝x","y＝2x","かたむき2、点(1,1)"],["接線のかたむきを求めるには？","微分した式に x＝a を入れる","もとの式に x＝a を入れる","積分する","0にする","f′(a)"]]},
+{id:"h317",g:"数II",u:"微分",t:"増減と極値",f:"f′(x) ＞ 0 → 増える　f′(x) ＜ 0 → 減る　f′(x) ＝ 0 → 山・谷の候補",
+s:[["微分はかたむき。かたむきが＋なら上り坂、−なら下り坂。"],["上り坂から下り坂にかわる所が山（極大）、下りから上りが谷（極小）。そこでかたむきは0。"],["f′(x)＝0 を解いて、前後の符号の表（増減表）を書く。"]],
+m:"かたむき0が 山と谷",
+q:[["f(x)＝x²−4x の極小値をとる x は？","2","4","0","−2","f′＝2x−4＝0"],["f′(x) の符号が ＋→− にかわる点は？","極大","極小","変曲点","0","上りから下り＝山"]]},
+{id:"h318",g:"数II",u:"積分",t:"不定積分",f:"∫x^{n} dx ＝ [[x^{n＋1}||n ＋ 1]] ＋ C",
+s:[["積分は微分の反対。微分すると xⁿ になる関数をさがす。"],["x^(n＋1) を微分すると (n＋1)xⁿ。だから (n＋1) でわっておく。"],["数（C）は微分すると消えるので、どんな数でもよい → ＋C（積分定数）をつける。"]],
+m:"指数を1ふやして、その数でわる",
+q:[["∫3x² dx ＝ ?","x³＋C","6x＋C","x³","3x³＋C","3×x³/3"],["＋C をつけるのはなぜ？","数は微分すると0になるから","面積だから","かならず1だから","決まりだから","どんな数でも微分すると同じ"]]},
+{id:"h319",g:"数II",u:"積分",t:"定積分と面積",f:"∫_{a}^{b} f(x) dx ＝ F(b) − F(a)",
+s:[["グラフと x 軸の間で、x＝a から b までの面積を求めたい。","integral"],["面積を細い長方形に分けてたすと、それを微分すると f(x) になる（面積がふえる速さ＝高さ）。"],["だから 積分した F(x) を使って F(b)−F(a) で面積が出る。x 軸より下の部分はマイナスになるので注意。"]],
+m:"積分して 上の数 − 下の数",
+q:[["∫₀² x dx ＝ ?","2","4","1","[[1||2]]","[x²/2]₀² ＝ 2"],["y＝x² と x 軸、x＝0〜3 で囲まれた面積は？","9","27","3","6","[x³/3]₀³"]]},
+{id:"h320",g:"数II",u:"式と証明",t:"相加平均と相乗平均",f:"a, b ＞ 0 のとき [[a ＋ b||2]] ≧ R{ab}",
+s:[["相加平均は ふつうの平均 (a＋b)/2、相乗平均は かけてルート √(ab)。"],["(√a − √b)² ≧ 0（2乗はマイナスにならない）を展開すると a − 2√(ab) ＋ b ≧ 0。"],["移項して2でわると (a＋b)/2 ≧ √(ab)。等号は a＝b のとき。和や積が決まっているときの最大・最小に使う。"]],
+m:"2乗は0以上 から出てくる",
+q:[["x＞0 のとき x ＋ [[4||x]] の最小値は？","4","2","8","0","x＋4/x ≧ 2√4＝4（x＝2）"],["等号が成り立つのは？","a＝b のとき","a＝0 のとき","a＞b のとき","いつも","√a−√b＝0"]]},
+{id:"h401",g:"数B",u:"数列",t:"等差数列",f:"a_{n} ＝ a ＋ (n − 1)d　S_{n} ＝ [[n(a ＋ a_{n})||2]]",
+s:[["同じ数 d ずつふえる数のならび（d を公差という）。"],["n 番目は、はじめの a から d を (n−1) 回たした所。"],["和は、同じ列をさかさにして重ねると、どこも (はじめ＋おわり)。それが n こで2列分なので ÷2。","stair"]],
+m:"和は （はじめ＋おわり）×こ数÷2",
+q:[["2, 5, 8, … の10番目は？","29","32","30","27","2＋9×3"],["1＋2＋…＋100 ＝ ?","5050","10100","5000","1000","100×101÷2"]]},
+{id:"h402",g:"数B",u:"数列",t:"等比数列",f:"a_{n} ＝ ar^{n−1}　S_{n} ＝ [[a(1 − r^{n})||1 − r]]",
+s:[["同じ数 r ずつかけていく数のならび（r を公比という）。"],["n 番目は、a に r を (n−1) 回かけたもの。"],["和 S から rS をひくと、間が全部消えて S−rS＝a−arⁿ。だから S＝a(1−rⁿ)/(1−r)。"]],
+m:"和は、r倍してずらしてひく",
+q:[["3, 6, 12, … の5番目は？","48","24","96","15","3×2⁴"],["1＋2＋4＋…＋2⁹（10こ）＝ ?","1023","1024","512","2047","(2¹⁰−1)/(2−1)"]]},
+{id:"h403",g:"数B",u:"数列",t:"Σ（シグマ）の公式",f:"Σk ＝ [[n(n＋1)||2]]　Σk^{2} ＝ [[n(n＋1)(2n＋1)||6]]　Σk^{3} ＝ {[[n(n＋1)||2]]}^{2}",
+s:[["Σ（シグマ）は「全部たす」記号。Σk は 1＋2＋…＋n。"],["Σk は階段を2つ重ねる方法で n(n＋1)/2。","stair"],["Σk² は (k＋1)³−k³＝3k²＋3k＋1 を k＝1〜n でたすと、左は (n＋1)³−1 だけのこる。そこから求められる。Σk³ は Σk の2乗になる。"]],
+m:"k²は 6分の n(n＋1)(2n＋1)",
+q:[["Σ(k＝1〜10) k² ＝ ?","385","55","100","3025","10×11×21÷6"],["Σ(k＝1〜4) k³ ＝ ?","100","64","30","10","(4×5/2)²"]]},
+{id:"h404",g:"数B",u:"数列",t:"階差数列",f:"a_{n} ＝ a_{1} ＋ Σ_{k＝1}^{n−1} b_{k}（n≧2）",
+s:[["となりどうしの差 b_k＝a_(k＋1)−a_k をならべた列を階差数列という。"],["a_n は、はじめの a₁ に、差を (n−1) こ たしたもの。"],["n−1 までたすことに注意。n＝1 のときは別に確かめる。"]],
+m:"はじめ ＋ 差を n−1 こ",
+q:[["1, 2, 4, 7, 11, … の次は？","16","15","18","22","差が1,2,3,4,5"],["階差でたすのは何こ？","n−1こ","nこ","n＋1こ","2nこ","1番目からn番目まで差は n−1 こ"]]},
+{id:"h405",g:"数B",u:"数列",t:"数学的帰納法",f:"① n＝1 で成り立つ　② n＝k で成り立つなら n＝k＋1 でも成り立つ",
+s:[["ドミノだおしと同じ考え。"],["① 1まい目がたおれる。② どれかがたおれたら、必ず次もたおれる。"],["この2つを示せば、全部の自然数 n で成り立つ。"]],
+m:"1まい目と、次へのつながり",
+q:[["数学的帰納法で最初に示すのは？","n＝1 で成り立つ","n＝k＋1 で成り立つ","nが大きいとき","n＝0 のとき","1まい目"],["②で仮定するのは？","n＝k で成り立つ","n＝k＋1 で成り立つ","全部で成り立つ","n＝1 で成り立たない","前のドミノがたおれた"]]},
+{id:"h406",g:"数B",u:"統計的な推測",t:"期待値と分散の性質",f:"E(aX＋b) ＝ aE(X)＋b　V(aX＋b) ＝ a^{2}V(X)",
+s:[["全員の点数を a 倍して b たすと、平均も a 倍して b たした値になる。"],["分散は「平均からのずれの2乗」。b をたしても全員同じだけずれるので、ちらばりは変わらない。"],["a 倍するとずれが a 倍、その2乗で a² 倍。標準偏差は |a| 倍。"]],
+m:"足し算はちらばりに効かない",
+q:[["E(X)＝5 のとき E(2X＋3) は？","13","10","8","25","2×5＋3"],["V(X)＝4 のとき V(3X＋1) は？","36","13","12","37","3²×4"]]},
+{id:"h407",g:"数B",u:"統計的な推測",t:"二項分布",f:"B(n, p)：E(X) ＝ np　V(X) ＝ np(1 − p)",
+s:[["成功の確率 p のことを n 回くり返したときの、成功の回数 X の分布。"],["1回あたり平均 p 回成功するので、n 回で np 回。"],["1回分の分散は p(1−p)。それが n 回分たされて np(1−p)。"]],
+m:"平均 np、分散は np(1−p)",
+q:[["さいころを60回投げたとき、1の目の回数の期待値は？","10","6","60","1","60×1/6"],["B(100, 0.5) の分散は？","25","50","5","0.25","100×0.5×0.5"]]},
+{id:"h408",g:"数B",u:"統計的な推測",t:"正規分布と標準化",f:"Z ＝ [[X − m||σ]]",
+s:[["正規分布は、平均 m を中心にした つりがね形の分布。σ は標準偏差。","normal"],["X から平均をひいて、標準偏差でわると、平均0・標準偏差1 にそろう（標準化）。"],["そろえれば、1つの表（正規分布表）でどんな正規分布の確率も読める。m±2σ の間に約95％が入る。"]],
+m:"平均をひいて、σでわる",
+q:[["平均60、標準偏差10で 80点の Z は？","2","20","8","0.2","(80−60)/10"],["平均±2σ の範囲に入るのはおよそ何％？","95％","68％","50％","99.7％","±1σで約68％、±3σで約99.7％"]]},
+{id:"h409",g:"数B",u:"統計的な推測",t:"母平均の推定（信頼区間）",f:"95％信頼区間：x̄ ± 1.96 × [[σ||R{n}]]",
+s:[["全体（母集団）の平均を、一部（標本 n こ）の平均 x̄ から見当をつけたい。"],["標本平均は、平均 m・標準偏差 σ/√n の正規分布にしたがう（n こ集めると ちらばりが √n 分の1）。"],["標準化した値が −1.96〜1.96 に入る確率が95％。それを m について解くと x̄±1.96σ/√n。"]],
+m:"標本平均 ± 1.96 × σ/√n",
+q:[["x̄＝50、σ＝10、n＝100 の95％信頼区間は？","48.04〜51.96","40.2〜59.8","49.8〜50.2","30.4〜69.6","1.96×10/10＝1.96"],["標本の数 n を4倍にすると区間の幅は？","半分","4分の1","2倍","変わらない","√4＝2でわる"]]},
+];
+
+/* 高校 数学III・数学C */
+const D5 = [
+{id:"h501",g:"数C",u:"ベクトル",t:"ベクトルのたし算",f:"a⃗ ＋ b⃗ ＝ (a_{1} ＋ b_{1}, a_{2} ＋ b_{2})",
+s:[["ベクトルは「向きと大きさ」をもつ矢印。どこに置いても、向きと長さが同じなら同じベクトル。"],["たし算は、1本目の矢印の先から2本目をつなぐ。はじめから最後への矢印が和。","vec"],["成分で書くと (a₁, a₂)＋(b₁, b₂)＝(a₁＋b₁, a₂＋b₂)。大きさは √(a₁²＋a₂²)。"]],
+m:"矢印を しりとりでつなぐ",
+q:[["(2, 3) ＋ (1, −1) ＝ ?","(3, 2)","(2, −3)","(1, 4)","(3, 4)","x どうし、y どうし"],["(3, 4) の大きさは？","5","7","25","1","√(9＋16)"]]},
+{id:"h502",g:"数C",u:"ベクトル",t:"内積",f:"a・b ＝ |a||b|cosθ ＝ a_{1}b_{1} ＋ a_{2}b_{2}",
+s:[["内積は「a の長さ × b を a の向きに落とした影の長さ」。","dot"],["影の長さは |b|cosθ。直角なら影は0で、内積0。"],["成分で計算すると a₁b₁＋a₂b₂（余弦定理からみちびける）。角度を求めるのに使う：cosθ＝a・b÷(|a||b|)。"]],
+m:"長さ×影、直角なら0",
+q:[["(1, 2)・(3, 4) ＝ ?","11","10","(3, 8)","5","3＋8"],["a・b＝0（どちらも0でない）のとき 2つのなす角は？","90°","0°","180°","45°","cos90°＝0"]]},
+{id:"h503",g:"数C",u:"ベクトル",t:"位置ベクトルと内分点",f:"P ＝ [[n a ＋ m b||m ＋ n]]（AB を m:n に内分）",
+s:[["点の場所を、原点からの矢印（位置ベクトル）で表す。"],["A から B へ m/(m＋n) 進んだ点：a＋(b−a)×m/(m＋n)。"],["整理すると (n a＋m b)/(m＋n)。座標の内分点の公式と同じ形。"]],
+m:"たすきにかけて和でわる（座標と同じ）",
+q:[["AB の中点の位置ベクトルは？","[[a＋b||2]]","a＋b","b−a","[[a−b||2]]","1:1に内分"],["AB を 1:2 に内分する点は？","[[2a＋b||3]]","[[a＋2b||3]]","[[a＋b||3]]","2a＋b","遠い方に大きい重み"]]},
+{id:"h504",g:"数C",u:"複素数平面",t:"極形式とかけ算",f:"z ＝ r(cosθ ＋ i sinθ)　かけ算：長さはかけ、角はたす",
+s:[["複素数 a＋bi を、横が a・たてが b の点と考える（複素数平面）。","complex"],["原点からの長さ r と、角 θ で書くのが極形式。"],["2つをかけると、加法定理から 長さは r₁r₂、角は θ₁＋θ₂ になる。i をかけると 90° 回転。"]],
+m:"かけたら 回って のびる",
+q:[["z に i をかけると、点はどう動く？","原点のまわりに90°回る","2倍になる","右へ1動く","反対側へ動く","i＝cos90°＋i sin90°"],["1＋i の長さは？","√2","2","1","0","√(1＋1)"]]},
+{id:"h505",g:"数C",u:"複素数平面",t:"ド・モアブルの定理",f:"(cosθ ＋ i sinθ)^{n} ＝ cos nθ ＋ i sin nθ",
+s:[["長さ1の複素数をかけると、角がたされる（長さはそのまま）。"],["同じものを n 回かけると、角が n 回たされて nθ。"],["(1＋i)⁸ のような計算も、極形式にして簡単にできる。"]],
+m:"n乗すると 角が n倍",
+q:[["(cos30°＋i sin30°)⁶ ＝ ?","−1","1","i","−i","角180°"],["(cosθ＋i sinθ)³ の角は？","3θ","θ³","θ＋3","θ","角が3倍"]]},
+{id:"h506",g:"数C",u:"平面上の曲線",t:"放物線・楕円・双曲線",f:"y^{2} ＝ 4px　[[x^{2}||a^{2}]] ＋ [[y^{2}||b^{2}]] ＝ 1　[[x^{2}||a^{2}]] − [[y^{2}||b^{2}]] ＝ 1",
+s:[["放物線：1つの点（焦点）と1本の線からの距離が等しい点の集まり。"],["楕円：2つの焦点からの距離の和が一定。円を横や縦にのばした形。","ellipse"],["双曲線：2つの焦点からの距離の差が一定。式は楕円の＋が−になる。"]],
+m:"和が一定＝楕円、差が一定＝双曲線",
+q:[["x²/9＋y²/4＝1 は何？","楕円","双曲線","放物線","円","＋でつながる"],["x²/4−y²＝1 は何？","双曲線","楕円","放物線","直線","−でつながる"]]},
+{id:"h601",g:"数III",u:"極限",t:"無限等比級数",f:"a ＋ ar ＋ ar^{2} ＋ … ＝ [[a||1 − r]]（|r| ＜ 1）",
+s:[["等比数列の和 a(1−rⁿ)/(1−r) で、n をかぎりなく大きくする。"],["|r|＜1 なら rⁿ はどんどん0に近づく（0.5を何回もかけると小さくなる）。"],["だから和は a/(1−r) に近づく。1/2＋1/4＋1/8＋… ＝ 1。"]],
+m:"はじめ ÷ （1−公比）",
+q:[["1＋[[1||3]]＋[[1||9]]＋… ＝ ?","[[3||2]]","3","[[4||3]]","∞","1/(1−1/3)"],["この公式が使えるのは？","|r|＜1","r＞1","r＝1","いつでも","rⁿが0に近づくとき"]]},
+{id:"h602",g:"数III",u:"極限",t:"sinx/x の極限",f:"lim_{x→0} [[sin x||x]] ＝ 1",
+s:[["x はラジアン（半径1の円の弧の長さで角をはかる方法、180°＝π）。"],["半径1の円で、とても小さい角 x のとき、弧の長さ x と、たての長さ sin x はほとんど同じ。"],["面積を三角形 ≦ おうぎ形 ≦ 大きい三角形 とはさむと、sin x ≦ x ≦ tan x から 1 に近づくことがわかる。"]],
+m:"小さい角では sin x ≒ x",
+q:[["lim(x→0) sin3x / x ＝ ?","3","1","0","[[1||3]]","sin3x/3x×3"],["180° をラジアンで表すと？","π","2π","[[π||2]]","180","半円の弧の長さ"]]},
+{id:"h603",g:"数III",u:"極限",t:"自然対数の底 e",f:"e ＝ lim_{n→∞} (1 ＋ [[1||n]])^{n} ≒ 2.718",
+s:[["年利100％の預金で、1年に1回利息がつくと2倍。半年ごと（50％を2回）なら 1.5²＝2.25倍。"],["回数 n をふやすと (1＋1/n)ⁿ はどんどん大きくなるが、2.718… から先にはいかない。この数を e という。"],["eˣ は「微分しても形が変わらない」特別な関数になる。"]],
+m:"細かくわけた複利の上限 2.718",
+q:[["e のおよその値は？","2.718","3.14","1.414","2","「ふな(2)ひと(7)はち(8)」"],["(1＋1/n)ⁿ は n を大きくするとどうなる？","e に近づく","どこまでも大きくなる","1 に近づく","0 に近づく","上限がある"]]},
+{id:"h604",g:"数III",u:"微分",t:"積と商の微分",f:"(fg)′ ＝ f′g ＋ fg′　([[f||g]])′ ＝ [[f′g − fg′||g^{2}]]",
+s:[["たて f・よこ g の長方形の面積 fg が変わる速さを考える。"],["たてがのびた分 f′×g と、よこがのびた分 f×g′ をたす。"],["商は f/g＝f×(1/g) と考えて積の微分を使う。分子は「上′下 − 上下′」で、ひく順番に注意。"]],
+m:"積は 片方ずつ微分してたす",
+q:[["(x²·sin x)′ ＝ ?","2x sin x ＋ x² cos x","2x cos x","2x sin x","x² cos x","f′g＋fg′"],["商の微分の分母は？","g²","g","f²","fg","下の2乗"]]},
+{id:"h605",g:"数III",u:"微分",t:"合成関数の微分",f:"{f(g(x))}′ ＝ f′(g(x)) × g′(x)",
+s:[["関数の中に関数が入っている形（たとえば (2x＋1)³）。"],["外がわを微分して、中身を微分したものをかける。歯車のように、変化の速さがかけ算でつたわる。"],["(2x＋1)³ なら 外 3(2x＋1)² × 中 2 ＝ 6(2x＋1)²。"]],
+m:"外を微分 × 中を微分",
+q:[["{(3x＋1)²}′ ＝ ?","6(3x＋1)","2(3x＋1)","3(3x＋1)²","6x","2(3x＋1)×3"],["(sin 2x)′ ＝ ?","2cos 2x","cos 2x","−2cos 2x","2sin x","中の2をかける"]]},
+{id:"h606",g:"数III",u:"微分",t:"いろいろな関数の微分",f:"(sin x)′ ＝ cos x　(cos x)′ ＝ −sin x　(e^{x})′ ＝ e^{x}　(log x)′ ＝ [[1||x]]",
+s:[["sin のグラフのかたむきをならべると、cos のグラフになる（sinx/x→1 を使ってみちびく）。"],["cos を微分すると −sin。sin→cos→−sin→−cos→sin と4回でひとまわり。"],["eˣ は、かたむきが自分の高さと同じという特別な関数。log x（底e）はその逆なので、微分は 1/x。"]],
+m:"サイン→コサイン→マイナスサイン、eˣはそのまま",
+q:[["(cos x)′ ＝ ?","−sin x","sin x","cos x","−cos x","マイナスがつく"],["(e^{2x})′ ＝ ?","2e^{2x}","e^{2x}","2x e^{2x}","e^{x}","合成関数：中の2をかける"]]},
+{id:"h607",g:"数III",u:"積分",t:"置換積分",f:"∫f(g(x))g′(x) dx ＝ ∫f(u) du（u ＝ g(x)）",
+s:[["合成関数の微分を、ぎゃくに使う方法。"],["中身をまとめて u とおくと、dx を du におきかえて簡単な積分になる。"],["∫2x(x²＋1)³dx は u＝x²＋1、du＝2x dx で ∫u³du＝u⁴/4＋C。"]],
+m:"中身を u にまとめる",
+q:[["∫2x(x²＋1)³ dx ＝ ?","[[(x²＋1)⁴||4]]＋C","(x²＋1)⁴＋C","[[x⁴||4]]＋C","6x(x²＋1)²＋C","u＝x²＋1"],["∫cos 3x dx ＝ ?","[[sin 3x||3]]＋C","sin 3x＋C","3sin 3x＋C","−sin 3x＋C","u＝3x で 1/3"]]},
+{id:"h608",g:"数III",u:"積分",t:"部分積分",f:"∫f g′ dx ＝ fg − ∫f′g dx",
+s:[["積の微分 (fg)′＝f′g＋fg′ を、ぎゃくに使う。"],["両辺を積分すると fg＝∫f′g dx＋∫fg′ dx。"],["移項すると公式。x eˣ や x sin x のように、微分すると簡単になるもの（x）を f にする。"]],
+m:"積の微分のうら返し",
+q:[["∫x eˣ dx ＝ ?","x eˣ − eˣ ＋ C","x eˣ＋C","[[x²||2]]eˣ＋C","eˣ＋C","f＝x、g′＝eˣ"],["部分積分のもとになるのは？","積の微分","合成関数の微分","商の微分","三平方の定理","(fg)′＝f′g＋fg′"]]},
+{id:"h609",g:"数III",u:"積分",t:"回転体の体積",f:"V ＝ π∫_{a}^{b} {f(x)}^{2} dx",
+s:[["グラフを x 軸のまわりに回すと、立体ができる。"],["x の所で切ると、切り口は半径 f(x) の円。面積は π{f(x)}²。"],["そのうすい円板を a から b まで積み重ねる（積分する）と体積。"]],
+m:"切り口の円を 積み重ねる",
+q:[["y＝x（0≦x≦3）を x 軸のまわりに回した体積は？","9π","3π","27π","[[9||2]]π","π[x³/3]₀³（円すいになる）"],["切り口の円の半径は？","f(x)","x","π","2f(x)","グラフの高さ"]]},
+{id:"h610",g:"数III",u:"積分",t:"曲線の長さ",f:"L ＝ ∫_{a}^{b} R{1 ＋ (f′(x))^{2}} dx",
+s:[["曲線をとても小さな直線に分ける。横 dx、たて f′(x)dx。"],["三平方の定理で、小さな直線の長さは √(1＋f′²)dx。"],["それを a から b までたし合わせる（積分）。"]],
+m:"小さな三平方を たし合わせる",
+q:[["y＝2x（0≦x≦1）の長さを公式で求めると？","√5","2","√3","5","√(1＋4)×1"],["ルートの中は？","1＋{f′(x)}²","1＋f(x)²","f′(x)","1−{f′(x)}²","横1、たて f′ の三平方"]]},
+];
+
+/* しくみでわかる 算数・数学の公式 */
+const GRADES = ["小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3", "数I", "数A", "数II", "数B", "数III", "数C"];
+const STAGE = g => g[0] === "小" ? "小学校" : g[0] === "中" ? "中学校" : "高校";
+const ALL = [].concat(D1, D2, D3, D4, D5).map((x, i) => (x.o = i, x)).sort((a, b) => GRADES.indexOf(a.g) - GRADES.indexOf(b.g) || a.o - b.o);
+const BY = {}; ALL.forEach((x, i) => { x.n = i + 1; BY[x.id] = x; });
+const KEY = "sugaku-v1";
+let ST; try { ST = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { ST = {}; }
+ST.done = ST.done || {}; ST.days = ST.days || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} if (typeof RecGuard !== "undefined") RecGuard.touch(); };
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* 数式の書き方：^{上} _{下} R{ルート} [[分子||分母]] */
+function M(s) {
+  s = String(s);
+  let p;
+  do { p = s; s = s.replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>"); } while (s !== p);
+  do { p = s; s = s.replace(/R\{([^{}]*)\}/g, '<span class="sq">√<span class="sqi">$1</span></span>'); } while (s !== p);
+  do { p = s; s = s.replace(/\[\[((?:(?!\[\[|\]\]).)*)\|\|((?:(?!\[\[|\]\]).)*?)\]\]/g, '<span class="fr"><span class="nu">$1</span><span class="de">$2</span></span>'); } while (s !== p);
+  return s;
+}
+const MF = s => M(s).split(/　+/).join("<br>");
+const plain = s => String(s).replace(/\[\[|\]\]/g, "").replace(/\|\|/g, "/").replace(/[\^_R]\{([^{}]*)\}/g, "$1");
+const YOMI = [["めんせき","面積"],["たいせき","体積"],["さんかくけい","三角形"],["さんかく","三角"],["しかくけい","四角形"],["ちょうほうけい","長方形"],["せいほうけい","正方形"],["へいこうしへんけい","平行四辺形"],["だいけい","台形"],["ひしがた","ひし形"],["えんしゅう","円周"],["えん","円"],["はやさ","速さ"],["じかん","時間"],["みちのり","道のり"],["わりあい","割合"],["へいきん","平均"],["ひ","比"],["ぶんすう","分数"],["かけざん","かけ算"],["わりざん","わり算"],["たしざん","たし算"],["ひきざん","ひき算"],["かく","角"],["ひれい","比例"],["はんぴれい","反比例"],["ほうていしき","方程式"],["かんすう","関数"],["かくりつ","確率"],["てんかい","展開"],["いんすうぶんかい","因数分解"],["へいほうこん","平方根"],["るーと","√"],["さんへいほう","三平方"],["そうじ","相似"],["きゅう","球"],["すいたい","すい体"],["おうぎがた","おうぎ形"],["さんかくひ","三角比"],["びぶん","微分"],["せきぶん","積分"],["すうれつ","数列"],["べくとる","ベクトル"],["ないせき","内積"],["たいすう","対数"],["しすう","指数"],["ぶんさん","分散"],["きたいち","期待値"],["じゅんれつ","順列"],["くみあわせ","組合せ"],["やくすう","約数"],["ばいすう","倍数"],["ふくそすう","複素数"],["きょくげん","極限"],["せっせん","接線"],["えんしゅうかく","円周角"],["ちゅうおうち","中央値"]].sort((a, b) => b[0].length - a[0].length);
+const kanjiQ = q => { YOMI.forEach(([y, k]) => { q = q.split(y).join(k.toLowerCase()); }); return q; };
+const norm = s => plain(s).normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s/g, "");
+
+/* ---------- 記録 ---------- */
+const learned = id => !!ST.done[id];
+const mark = id => SRS.grade(id);
+const MK = { ok: "○", mid: "△", ng: "×" };
+function record(id, g) {
+  const first = !ST.done[id];
+  ST.done[id] = { t: Date.now(), g };
+  const d = today(); ST.days[d] = ST.days[d] || { n: 0, r: 0, ok: 0 };
+  if (first) ST.days[d].n++; else ST.days[d].r++;
+  if (g === "ok") ST.days[d].ok++;
+  SRS.set(id, g); save();
+}
+function resetIds(ids) { ids.forEach(id => delete ST.done[id]); SRS.del(ids); save(); }
+const nextNew = () => ALL.find(x => !learned(x.id));
+const dueList = () => SRS.dueIds(ALL.map(x => x.id).filter(learned)).filter(id => !SRS.today(id) || SRS.grade(id) !== "ok");
+
+/* ---------- 画面の切りかえ ---------- */
+let TAB = "home";
+function go(tab) { TAB = tab; window.scrollTo(0, 0); render(); }
+function nav() {
+  const t = [["home", "🏠", "ホーム"], ["list", "📚", "いちらん"], ["sum", "📝", "まとめ"], ["rec", "📊", "きろく"]];
+  return `<nav class="tabs">${t.map(([k, i, n]) => `<button class="${TAB === k ? "on" : ""}" data-tab="${k}"><span>${i}</span>${n}</button>`).join("")}</nav>`;
+}
+function render() {
+  const v = TAB === "home" ? home() : TAB === "list" ? list() : TAB === "sum" ? summary() : TAB === "rec" ? recs() : "";
+  $("#app").innerHTML = v + nav();
+  if (TAB === "list") { const q = $("#q"); if (q && SEARCH) { q.focus(); q.setSelectionRange(SEARCH.length, SEARCH.length); } }
+}
+
+/* ---------- ホーム：いまの段階＋つづきをはじめる＋今日の記録 ---------- */
+function home() {
+  const n = ALL.filter(x => learned(x.id)).length, nx = nextNew(), due = dueList().length, d = ST.days[today()] || { n: 0, r: 0 };
+  const stage = nx ? `${nx.g}（${STAGE(nx.g)}）・${nx.u}` : "ぜんぶ学びおわりました！";
+  const btn = due ? `ふくしゅうから はじめる<small>${due}こ → そのあと新しい公式</small>` : nx ? `つづきを はじめる<small>${nx.n}. ${esc(nx.t)}</small>` : `ふくしゅうする<small>今日の分はおわり。好きな公式をもう一度</small>`;
+  return `<header class="hd"><h1>しくみでわかる 公式</h1><p class="sub">小学校〜高校の算数・数学</p></header>
+  <main class="home">
+    <section class="stage"><p>いまの だんかい</p><b>${esc(stage)}</b>
+      <div class="bar"><i style="width:${(n / ALL.length * 100).toFixed(1)}%"></i></div><p class="cnt">学んだ公式 ${n} / ${ALL.length}</p></section>
+    <button class="big" data-act="start">${btn}</button>
+    <p class="today">今日：新しく ${d.n}こ・ふくしゅう ${d.r}こ ${"⭐".repeat(Math.min(5, d.n + d.r))}</p>
+    ${typeof RecGuard !== "undefined" && RecGuard.banner(n) ? RecGuard.banner(n) + `<p class="note">消えたときは［きろく］タブの「記録を読み込む」でもどせます。</p>` : ""}
+  </main>`;
+}
+
+/* ---------- 学ぶ流れ ---------- */
+let L = null;   // {id, mode:"new"|"review"|"view", ph, step, q, picks:[], queue}
+function startFlow() {
+  const due = dueList();
+  if (due.length) openLesson(due[0], "review", due.slice(1));
+  else { const nx = nextNew(); if (nx) openLesson(nx.id, "new"); else { const r = ALL[Math.floor(Math.random() * ALL.length)]; openLesson(r.id, "review"); } }
+}
+function openLesson(id, mode, queue) {
+  const x = BY[id];
+  L = { id, mode, queue: queue || [], ph: mode === "review" ? "recall" : "how", step: 0, q: 0, picks: [], order: x.q.map(() => shuffle([0, 1, 2, 3])) };
+  window.scrollTo(0, 0); lesson();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lessonHead(x) {
+  const phs = ["how", "formula", "q0", "q1", "end"], cur = L.ph === "recall" ? "formula" : L.ph === "q" ? "q" + L.q : L.ph;
+  return `<header class="lhd"><button class="back" data-act="close">✕</button><div><p class="crumb">${x.n}. ${x.g}・${esc(x.u)}</p><h2>${esc(x.t)}</h2></div></header>
+  <div class="dots">${phs.map(p => `<i class="${p === cur ? "on" : phs.indexOf(p) < phs.indexOf(cur) ? "past" : ""}"></i>`).join("")}</div>`;
+}
+function stepHtml(x, upto) {
+  return x.s.slice(0, upto + 1).map(([t, fig], i) => `<div class="step ${i === upto ? "now" : ""}"><span class="sn">${i + 1}</span><p>${M(esc(t))}</p>${fig && FIG[fig] ? FIG[fig] : ""}</div>`).join("");
+}
+function formulaCard(x) { return `<div class="fcard"><p class="lab">公式</p><div class="fml">${MF(x.f)}</div><p class="memo">💡 覚え方：${M(esc(x.m))}</p></div>`; }
+function extras(x) {
+  const how = x.s.map(([t]) => M(esc(t))).join("<br>");
+  return `<section class="extra">
+    <div class="navrow"><button class="ghost" data-act="prev">← 前の公式</button><button class="ghost" data-act="tolist">いちらん</button><button class="ghost" data-act="nextf">次の公式 →</button></div>
+    ${typeof MyNote !== "undefined" ? MyNote.slot(x.id) : ""}
+    ${typeof Edit !== "undefined" ? `<h3>しくみ（自分で書きかえる）</h3>${Edit.box(x.id, how, "しくみ")}` : ""}
+    ${learned(x.id) ? `<button class="ghost danger" data-act="reset1">この公式の記録を消す</button>` : ""}
+  </section>`;
+}
+function lesson() {
+  const x = BY[L.id]; let body = "";
+  if (L.ph === "how") {
+    const last = L.step >= x.s.length - 1;
+    body = `<p class="lead">🔍 しくみを見てみよう</p>${stepHtml(x, L.step)}
+    <button class="big" data-act="step">${last ? "公式にまとめる →" : "つぎへ →"}</button>`;
+  } else if (L.ph === "recall") {
+    body = `<p class="lead">🧠 公式を思い出してみよう</p><div class="fcard hide"><p class="lab">「${esc(x.t)}」の公式は？</p><p class="hint">頭の中で（紙に書いても OK）思い出したら、下をおしてね。</p></div>
+    <button class="big" data-act="reveal">こたえを見る</button>`;
+  } else if (L.ph === "formula") {
+    body = `${L.mode === "review" ? `<p class="lead">こたえ</p>` : `<p class="lead">✨ まとめると…</p>`}${formulaCard(x)}
+    ${L.mode === "review" ? `<details class="howre"><summary>しくみを見なおす</summary>${stepHtml(x, x.s.length - 1)}</details>` : ""}
+    <button class="big" data-act="toq">たしかめ問題へ →</button>`;
+  } else if (L.ph === "q") {
+    const [qt, ...rest] = x.q[L.q], ch = rest.slice(0, 4), why = rest[4], ord = L.order[L.q], pk = L.picks[L.q];
+    body = `<p class="lead">✏️ たしかめ問題 ${L.q + 1} / ${x.q.length}</p><div class="qbox"><p class="qt">${M(esc(qt))}</p>
+    <div class="ch">${ord.map(k => `<button class="c ${pk == null ? "" : k === 0 ? "right" : k === pk ? "wrong" : "dim"}" data-pick="${k}" ${pk == null ? "" : "disabled"}>${M(esc(ch[k]))}</button>`).join("")}</div>
+    ${pk == null ? "" : `<div class="fb ${pk === 0 ? "ok" : "ng"}"><b>${pk === 0 ? "⭕ せいかい！" : "❌ ざんねん"}</b><p>こたえ：${M(esc(ch[0]))}</p><p>${M(esc(why))}</p></div>
+    ${pk === 0 ? "" : formulaCard(x)}
+    <button class="big" data-act="nextq">${L.q < x.q.length - 1 ? "つぎの問題 →" : "けっかを見る →"}</button>`}</div>`;
+  } else if (L.ph === "end") {
+    const ok = L.picks.filter(p => p === 0).length, g = L.grade;
+    body = `<div class="end"><p class="big2">${ok === x.q.length ? "🎉 かんぺき！" : ok ? "👍 あと少し！" : "💪 もう一回やってみよう"}</p><p>${x.q.length}問中 ${ok}問 せいかい</p>
+    ${formulaCard(x)}
+    <p class="lab2">自分の手ごたえは？（次にふくしゅうする日が決まります）</p>
+    <div class="grade">${[["ok", "○ おぼえた"], ["mid", "△ あやしい"], ["ng", "× まだ"]].map(([k, n]) => `<button class="${g === k ? "on " + k : k}" data-grade="${k}">${n}</button>`).join("")}</div>
+    <p class="nextday">次のふくしゅう：${SRS.nextLabel(x.id) || "—"}</p>
+    <button class="big" data-act="next">${L.queue.length ? `次のふくしゅうへ（のこり${L.queue.length}こ）→` : nextNew() ? "次の公式へ →" : "ホームへ"}</button></div>`;
+  }
+  $("#app").innerHTML = `<div class="lesson">${lessonHead(x)}${body}${extras(x)}</div>`;
+}
+function finish() {
+  const x = BY[L.id], ok = L.picks.filter(p => p === 0).length;
+  L.grade = ok === x.q.length ? "ok" : ok ? "mid" : "ng";
+  record(x.id, L.grade); L.ph = "end"; lesson();
+}
+
+/* ---------- いちらん（さがす） ---------- */
+let SEARCH = "", OPENG = null;
+function itemRow(x) {
+  const g = learned(x.id) ? mark(x.id) : "";
+  return `<button class="row" data-open="${x.id}"><span class="mk ${g}">${g ? MK[g] : "・"}</span><span class="rt"><b>${x.n}. ${esc(x.t)}</b><small>${M(x.f)}</small></span>${g && SRS.isDue(x.id) ? `<span class="due">今日</span>` : ""}</button>`;
+}
+function list() {
+  const q = norm(SEARCH);
+  let inner;
+  if (q) {
+    const q2 = norm(kanjiQ(q));
+    const hit = ALL.filter(x => { const h = norm(x.t + x.u + x.f + x.m + x.g + x.s.map(s => s[0]).join("")); return h.includes(q) || h.includes(q2); });
+    inner = `<p class="cnt">${hit.length}こ 見つかりました</p>${hit.map(itemRow).join("")}`;
+  } else {
+    inner = GRADES.map(g => {
+      const xs = ALL.filter(x => x.g === g); if (!xs.length) return "";
+      const n = xs.filter(x => learned(x.id)).length, open = OPENG === g;
+      return `<section class="grp"><button class="gh" data-g="${g}"><b>${g}</b><span>${STAGE(g)}</span><span class="gn">${n}/${xs.length}</span><span>${open ? "▲" : "▼"}</span></button>
+      ${open ? xs.map(itemRow).join("") + (n ? `<button class="ghost danger sm" data-resetg="${g}">${g}の記録を消す</button>` : "") : ""}</section>`;
+    }).join("");
+  }
+  return `<header class="hd sm"><h1>いちらん</h1></header><main><input id="q" type="search" placeholder="🔍 ことばで さがす（例：面積、さんかく、sin）" value="${esc(SEARCH)}"><p class="legend">○おぼえた △あやしい ×まだ ・これから</p>${inner}</main>`;
+}
+
+/* ---------- まとめ（学年ごとの公式の表） ---------- */
+let SUMG = "小学校";
+function summary() {
+  const st = ["小学校", "中学校", "高校"];
+  return `<header class="hd sm"><h1>公式まとめ</h1></header><main><div class="seg">${st.map(s => `<button class="${SUMG === s ? "on" : ""}" data-sum="${s}">${s}</button>`).join("")}</div>
+  ${GRADES.filter(g => STAGE(g) === SUMG).map(g => { const xs = ALL.filter(x => x.g === g); return xs.length ? `<h3 class="sg">${g}</h3><table class="sum">${xs.map(x => `<tr data-open="${x.id}"><th>${esc(x.t)}</th><td><div class="fml s">${MF(x.f)}</div><small>💡 ${M(esc(x.m))}</small></td></tr>`).join("")}</table>` : ""; }).join("")}
+  <p class="note">表の行をおすと、その公式のしくみが開きます。</p></main>`;
+}
+
+/* ---------- きろく ---------- */
+function recs() {
+  const days = Object.keys(ST.days).sort().slice(-14).reverse();
+  const cnt = g => ALL.filter(x => learned(x.id) && mark(x.id) === g).length;
+  const up = SRS.upcoming(ALL.map(x => x.id));
+  return `<header class="hd sm"><h1>きろく</h1></header><main>
+  <div class="stats"><div><b>${cnt("ok")}</b>○おぼえた</div><div><b>${cnt("mid")}</b>△あやしい</div><div><b>${cnt("ng")}</b>×まだ</div></div>
+  <p>ふくしゅう予定：明日 ${up.tomorrow}こ・1週間以内 ${up.week}こ</p>
+  <h3>さいきんの学習</h3><table class="days">${days.length ? days.map(d => `<tr><td>${d}</td><td>新しく ${ST.days[d].n}</td><td>ふくしゅう ${ST.days[d].r}</td></tr>`).join("") : "<tr><td>まだ記録がありません</td></tr>"}</table>
+  <h3>記録のとりあつかい</h3><button class="ghost" data-act="export">記録をファイルに保存</button> <label class="ghost" style="display:inline-flex;align-items:center">記録を読み込む<input type="file" id="imp" accept=".json,application/json" hidden></label> <button class="ghost danger" data-act="resetall">すべての記録を消す</button>
+  ${typeof Share !== "undefined" ? Share.html("しくみでわかる 公式", "", "家族や友だちに、このアドレスを送るとそのまま使えます。") : ""}
+  <p class="ver">第1版</p></main>`;
+}
+
+/* ---------- 操作 ---------- */
+function idx() { return ALL.findIndex(x => x.id === L.id); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,[data-open]"); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) return go(d.tab);
+  if (d.open) return openLesson(d.open, learned(d.open) ? "review" : "new");
+  if (d.g) { OPENG = OPENG === d.g ? null : d.g; return render(); }
+  if (d.sum) { SUMG = d.sum; return render(); }
+  if (d.resetg) { if (confirm(d.resetg + " の記録を消します。本当に消しますか？")) { resetIds(ALL.filter(x => x.g === d.resetg).map(x => x.id)); render(); } return; }
+  if (d.pick != null && L && L.picks[L.q] == null) { L.picks[L.q] = +d.pick; return lesson(); }
+  if (d.grade && L) { L.grade = d.grade; ST.done[L.id].g = d.grade; SRS.set(L.id, d.grade); save(); return lesson(); }
+  const a = d.act; if (!a) return;
+  if (a === "start") startFlow();
+  else if (a === "close") { L = null; render(); }
+  else if (a === "step") { const x = BY[L.id]; if (L.step < x.s.length - 1) L.step++; else L.ph = "formula"; lesson(); const n = document.querySelector(".step.now"); if (n) n.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else if (a === "reveal") { L.ph = "formula"; lesson(); }
+  else if (a === "toq") { L.ph = "q"; L.q = 0; window.scrollTo(0, 0); lesson(); }
+  else if (a === "nextq") { if (L.q < BY[L.id].q.length - 1) { L.q++; window.scrollTo(0, 0); lesson(); } else finish(); }
+  else if (a === "next") { if (L.queue.length) openLesson(L.queue[0], "review", L.queue.slice(1)); else { const nx = nextNew(); if (nx) openLesson(nx.id, "new"); else { L = null; go("home"); } } }
+  else if (a === "prev") { const i = idx(); if (i > 0) openLesson(ALL[i - 1].id, learned(ALL[i - 1].id) ? "review" : "new"); }
+  else if (a === "nextf") { const i = idx(); if (i < ALL.length - 1) openLesson(ALL[i + 1].id, learned(ALL[i + 1].id) ? "review" : "new"); }
+  else if (a === "tolist") { OPENG = BY[L.id].g; L = null; go("list"); }
+  else if (a === "reset1") { if (confirm("この公式の記録を消して、まだ学んでいない状態にもどします。本当に消しますか？")) { resetIds([L.id]); openLesson(L.id, "new"); } }
+  else if (a === "resetall") { if (confirm("すべての記録を消します。本当に消しますか？") && confirm("もとにもどせません。本当にいいですか？")) { ST = { done: {}, days: {} }; SRS.clear(); save(); RecGuard.cleared(); render(); } }
+  else if (a === "export" || a === "lgexport") { const data = {}; [KEY, "sugaku-srs", "sugaku-edits"].forEach(k => { const v = localStorage.getItem(k); if (v != null) data[k] = v; }); RecGuard.saveFile(data, "sugaku-kiroku.json"); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "imp" || !e.target.files[0]) return;
+  const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); const ks = Object.keys(d).filter(k => k.startsWith("sugaku-")); if (!ks.length) throw 0; if (!confirm("ファイルの記録で、いまの記録を置きかえます。よろしいですか？")) return; ks.forEach(k => localStorage.setItem(k, d[k])); alert("記録を読み込みました"); location.reload(); } catch (err) { alert("読み込めませんでした"); } }; r.readAsText(e.target.files[0]);
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { SEARCH = e.target.value; render(); } });
+
+/* ---------- はじめる ---------- */
+SRS.init("sugaku-srs");
+if (typeof MyNote !== "undefined") MyNote.init("sugaku-notes");
+if (typeof Edit !== "undefined") Edit.init("sugaku-edits");
+if (typeof RecGuard !== "undefined") RecGuard.init({ name: "sugaku", keys: [KEY, "sugaku-srs", "sugaku-edits"], main: KEY, count: d => d && d.done ? Object.keys(d.done).length : 0, onExport: () => { if (!L && TAB === "home") render(); } });
+if (typeof CloudSync !== "undefined") CloudSync.init({ app: "sugaku", prefixes: ["sugaku-"], notes: "sugaku-notes", count: data => { try { return Object.keys(JSON.parse(data[KEY] || "{}").done || {}).length; } catch (e) { return 0; } } });
+render();
+
+if ("serviceWorker" in navigator && location.protocol === "https:") { let r = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (r) return; r = true; location.reload(); }); navigator.serviceWorker.register("sw.js"); }
+</script></body></html>
