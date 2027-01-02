@@ -3513,6 +3513,251 @@ const FH = (() => {
   FH.put(f);
 })();
 
+/* 第13版：足りない単元（小学校）の図。FH.E の関数は 問題集の図でも 使う */
+(() => {
+  const { P, O, B, G, K, GR, L, LO, LB, LG, LY, S, T, Tb, R, Ln, A, Pa, Pg, Ci, Ar, Ar2, Gr, Fn, Dot, Arc, Sec, RA } = FH; const f = {}, E = {};
+  const r2 = v => Math.round(v * 100) / 100, rad = d => d * Math.PI / 180;
+
+  /* ---------- 位取り：十の棒と ばら ---------- */
+  const rods = (n, x, y, c, fl) => { let s = ""; const t = Math.floor(n / 10), o = n % 10; for (let i = 0; i < t; i++) { s += R(x + i * 14, y, 10, 60, fl, c, 1.4); for (let j = 1; j < 10; j++) s += Ln(x + i * 14, y + j * 6, x + i * 14 + 10, y + j * 6, c, 0.6); }
+    const ox = x + t * 14 + 8; for (let j = 0; j < o; j++) s += R(ox + (j % 5) * 12, y + 24 + Math.floor(j / 5) * 12, 10, 10, fl, c, 1.2); return s; };
+  E.pv = (a, b, op, side) => { let s = T(20, 44, op === "+" ? `«${a}»` : `«${a}»`, O, 14, "start") + rods(a, 60, 14, O, LO);
+    if (op === "+") { s += T(20, 124, `‹${b}›`, B, 14, "start") + rods(b, 60, 94, B, LB); const o = a % 10 + b % 10;
+      s += T(330, 180, side === "x" && o >= 10 ? `ばら ${a % 10} ＋ ${b % 10} ＝ ${o} → 〔10こで 十の棒 1本〕` : `ばら ${a % 10} ＋ ${b % 10} ＝ ${o}`, K, 11, "end");
+      if (side === "x" && o >= 10) { const ox1 = 60 + Math.floor(a / 10) * 14 + 8; s += A(0.3, R(ox1 - 4, 34, 66, 82, "none", G, 2.5, 'rx="8" stroke-dasharray="5 4"')); } }
+    else { const t = Math.floor(a / 10), ox = 60 + t * 14 + 8; s += T(20, 124, `‹${b}› を とる`, B, 12, "start");
+      if (side === "x") s += A(0.3, R(60 + (t - 1) * 14 - 2, 12, 14, 64, "none", G, 2.5, 'rx="4"') + T(170, 110, `〔十の棒 1本〕を ばら 10こに くずす → ばら ${a % 10 + 10}こ`, G, 11) + T(170, 130, `${a % 10 + 10} − ${b % 10} ＝ ${a % 10 + 10 - b % 10}`, K, 12));
+      else s += T(170, 110, `ばら ${a % 10}こ から ${b % 10}こ は とれない`, K, 11); }
+    return S(340, 190, s); };
+  E.hissan = (a, b, op, side) => { const x1 = 200, x0 = 160, r = op === "+" ? a + b : a - b; const dg = n => [Math.floor(n / 10) % 10, n % 10];
+    let s = T(x0, 22, "十の位", GR, 10) + T(x1, 22, "一の位", GR, 10) + R(x1 - 22, 28, 44, 130, LB, "none", 0, 'opacity="0.5"');
+    const [at, ao] = dg(a), [bt, bo] = dg(b); s += Tb(x0, 62, at, O, 26) + Tb(x1, 62, ao, O, 26) + Tb(x0 - 46, 100, op === "+" ? "＋" : "−", K, 22) + Tb(x0, 100, bt, B, 26) + Tb(x1, 100, bo, B, 26) + Ln(x0 - 60, 112, x1 + 26, 112, K, 2);
+    if (side === "x") { const carry = op === "+" ? (ao + bo >= 10) : (ao < bo); if (carry) s += op === "+" ? A(0.3, Tb(x0 + 16, 80, "〔1〕", G, 13)) : A(0.3, Ln(x0 - 10, 50, x0 + 10, 64, G, 2) + Tb(x0 + 16, 40, `〔${at - 1}〕`, G, 13) + Tb(x1 + 20, 40, `〔${ao + 10}〕`, G, 13));
+      const rs = String(r); s += A(0.6, (rs.length === 3 ? Tb(x0 - 40, 146, rs[0], P, 26) : "") + Tb(x0, 146, rs.length >= 2 ? rs[rs.length - 2] : "", P, 26) + Tb(x1, 146, rs[rs.length - 1], P, 26)); }
+    else s += Tb(x1 - 20, 146, "?", P, 26);
+    return S(340, 170, s); };
+  f.pv1 = E.pv(27, 15, "+", "q"); f.pv2 = E.pv(27, 15, "+", "x"); f.pv3 = E.hissan(27, 15, "+", "x"); f.pv4 = E.hissan(52, 17, "-", "x");
+
+  /* ---------- 単位：大きい たんい の かたまり ＋ のこり ---------- */
+  E.ubar = (nB, nS, big, small, per, side) => { const W = 280, tot = nB * per + nS, u = W / Math.max(tot, per * (nB + 1)); let s = "", x = 30;
+    for (let i = 0; i < nB; i++) { s += R(r2(x), 50, r2(per * u), 40, LO, O, 2) + Tb(r2(x + per * u / 2), 76, `«1${big}»`, O, 13); x += per * u; }
+    if (nS) s += R(r2(x), 50, r2(Math.max(nS * u, 14)), 40, LB, B, 2) + Tb(r2(x + Math.max(nS * u, 14) / 2), 110, `‹${nS}${small}›`, B, 12);
+    s += T(30, 34, `«1${big} ＝ ${per}${small}»`, O, 12, "start");
+    if (side === "x") s += A(0.3, Ar2(30, 128, r2(x + Math.max(nS * u, nS ? 14 : 0)), 128, G, 2) + Tb(170, 150, `〔${nB} × ${per} ＋ ${nS} ＝ ${tot}${small}〕`, G, 13));
+    return S(340, 164, s); };
+  f.ruler = (() => { let s = Ln(20, 70, 320, 70, K, 2); for (let i = 0; i <= 30; i++) s += Ln(20 + i * 10, 70, 20 + i * 10, i % 10 ? (i % 5 ? 60 : 56) : 48, K, 1.2); [0, 1, 2, 3].forEach(i => s += T(20 + i * 100, 40, `${i}cm`, K, 11));
+    return S(340, 130, s + R(120, 50, 10, 20, LO, O, 1.5) + A(0.3, Ar(125, 100, 125, 76, O, 2) + Tb(125, 118, "«1mm»：1cm を 10に 分けた 1つ", O, 12))); })();
+  f.meter = E.ubar(2, 35, "m", "cm", 100, "x");
+  f.liter = (() => { let s = R(40, 30, 80, 140, "#fff", K, 2) + R(40, 30, 80, 140, LB, "none", 0); for (let i = 1; i < 10; i++) s += Ln(40, 30 + i * 14, 120, 30 + i * 14, B, 1);
+    s += Tb(80, 188, "‹1L›", B, 13) + A(0.3, Ar(124, 100, 170, 100, K, 2)) + A(0.5, R(180, 142, 60, 14, LB, B, 1.5) + Tb(210, 176, "‹1dL› が 10はい", B, 12) + T(300, 80, "1L ＝ 10dL", K, 12, "end") + T(300, 104, "＝ 1000mL", K, 12, "end"));
+    return S(340, 200, s); })();
+
+  /* ---------- 時こく と 時間 ---------- */
+  E.clock = (h, m, side) => { const cx = 100, cy = 100, r = 80; let s = Ci(cx, cy, r, "#fff", K, 2.5);
+    for (let i = 0; i < 60; i++) { const a = rad(90 - i * 6), r1 = i % 5 ? r - 5 : r - 10; s += Ln(r2(cx + r * Math.cos(a)), r2(cy - r * Math.sin(a)), r2(cx + r1 * Math.cos(a)), r2(cy - r1 * Math.sin(a)), K, i % 5 ? 0.8 : 1.6); }
+    for (let i = 1; i <= 12; i++) { const a = rad(90 - i * 30); s += T(r2(cx + (r - 20) * Math.cos(a)), r2(cy - (r - 20) * Math.sin(a) + 4), i, K, 11); }
+    const am = rad(90 - m * 6), ah = rad(90 - (h % 12) * 30 - m * 0.5); s += Ln(cx, cy, r2(cx + 44 * Math.cos(ah)), r2(cy - 44 * Math.sin(ah)), B, 5) + Ln(cx, cy, r2(cx + 66 * Math.cos(am)), r2(cy - 66 * Math.sin(am)), O, 3) + Ci(cx, cy, 4, K, K, 1);
+    s += T(200, 60, "«長い はり»：1周 ＝ 60分", O, 11, "start") + T(200, 84, "‹短い はり›：1周 ＝ 12時間", B, 11, "start");
+    if (side === "x") s += A(0.3, Arc(cx, cy, 72, 90 - m * 6, 90, G, 3) + Tb(200, 130, `〔${h}時${m}分〕`, G, 14, "start"));
+    return S(340, 200, s); };
+  E.tline = (h1, m1, h2, m2, side) => { const t1 = h1 * 60 + m1, t2 = h2 * 60 + m2, lo = h1 * 60, hi = (m2 ? h2 + 1 : h2) * 60, X = t => r2(20 + (t - lo) * 300 / (hi - lo)); let s = Ln(20, 70, 320, 70, K, 2);
+    for (let t = lo; t <= hi; t += 10) s += Ln(X(t), 64, X(t), 76, K, t % 60 ? 1 : 2) + (t % 60 ? "" : T(X(t), 96, `${t / 60}時`, K, 12));
+    s += Dot(X(t1), 70, O) + Tb(X(t1), 46, `«${h1}時${m1}分»`, O, 11) + Dot(X(t2), 70, B) + Tb(X(t2), 46, `‹${h2}時${m2}分›`, B, 11);
+    if (side === "x") { const mid = Math.min((h1 + 1) * 60, t2); s += A(0.3, Ar2(X(t1), 118, X(mid), 118, G, 2) + Tb((X(t1) + X(mid)) / 2, 138, `〔${mid - t1}分〕`, G, 12)); if (t2 > mid) s += A(0.5, Ar2(X(mid), 118, X(t2), 118, G, 2) + Tb((X(mid) + X(t2)) / 2, 138, `〔${t2 - mid}分〕`, G, 12)); s += A(0.8, T(170, 160, `あわせて ${t2 - t1}分（ちょうどの 時こくで 区切る）`, K, 11)); }
+    return S(340, 170, s); };
+  f.clock1 = E.clock(8, 40, "x"); f.tline1 = E.tline(8, 40, 9, 10, "x");
+
+  /* ---------- 小数：1 を 10 に 分けた 0.1 のマス ---------- */
+  E.tenths = (a10, b10, side, one) => { const cw = 24, ch = 16; let s = ""; const tot = a10 + b10, rows = Math.max(1, Math.ceil(tot / 10));
+    for (let rr = 0; rr < rows; rr++) { for (let c = 0; c < 10; c++) { const k = rr * 10 + c, fl = k < a10 ? (one ? LG : LO) : k < tot ? LB : "#fff", st = k < a10 ? (one ? G : O) : k < tot ? B : "#ccc"; s += R(50 + c * cw, 20 + rr * (ch + 6), cw, ch, fl, st, 1); } s += T(44, 33 + rr * (ch + 6), rr + 1 === rows && tot % 10 ? "" : "1", K, 10, "end"); }
+    const H = 20 + rows * (ch + 6); s += T(50 + cw / 2, H + 14, "0.1", GR, 10);
+    if (side === "x") s += A(0.3, Tb(170, H + 38, one ? `〔0.1 が ${a10}こ ＝ ${a10 / 10}〕` : `0.1 が «${a10}こ» ＋ ‹${b10}こ› ＝ ${tot}こ → ${tot / 10}`, one ? G : K, 13));
+    return S(340, H + 50, s); };
+  f.dec1 = E.tenths(3, 0, "x", 1); f.dec2 = E.tenths(23, 15, "x");
+  E.dcol = (a, b, side) => { const fm = v => v.toFixed(1); let s = T(150, 24, "小数点を そろえる", G, 11); [[fm(a), O, 60], [fm(b), B, 96]].forEach(([t, c, y]) => s += Tb(220, y, t, c, 24, "end")); s += Tb(120, 96, "＋", K, 20) + Ln(110, 108, 230, 108, K, 2) + Ln(186, 30, 186, 150, G, 1.5, 'stroke-dasharray="4 4"');
+    s += side === "x" ? A(0.3, Tb(220, 142, fm(a + b), P, 24, "end")) : Tb(200, 142, "?", P, 24); return S(340, 160, s); };
+
+  /* ---------- 分数の テープ ---------- */
+  E.fbar = (n, a, b, op, side) => { const W = 280, u = W / n; let s = "";
+    for (let i = 0; i < n; i++) { const isA = i < a, isB = op === "+" ? i >= a && i < a + b : i >= a - b && i < a; s += R(r2(30 + i * u), 40, r2(u), 44, isA && !(op === "-" && isB && side === "x") ? LO : isB && op === "+" ? LB : "#fff", isA ? O : isB ? B : "#bbb", 1.6); if (op === "-" && isB && side === "x") s += A(0.3, Ln(r2(30 + i * u + 4), 80, r2(30 + (i + 1) * u - 4), 44, B, 2)); }
+    s += Tb(r2(30 + u / 2), 110, `1/${n}`, K, 11) + T(30, 30, "0", GR, 10) + T(310, 30, "1", GR, 10);
+    const r = op === "+" ? a + b : a - b; if (side === "x") s += A(0.5, Tb(170, 140, `[${n}分の1] が ${op === "+" ? `«${a}こ» ＋ ‹${b}こ›` : `«${a}こ» − ‹${b}こ›`} ＝ 〔${r}こ〕`.replace(`[${n}分の1]`, `${n}分の1`), K, 13));
+    return S(340, 152, s); };
+  f.frac5 = E.fbar(5, 2, 0, "+", "q"); f.fracadd = E.fbar(5, 2, 1, "+", "x");
+  E.f2bar = (b, d, side) => { const W = 240; let s = ""; const l = b * d / gcd0(b, d);
+    [[b, 1, O, LO, 40], [d, 1, B, LB, 110]].forEach(([n, k, c, fl, y]) => { const u = W / n; for (let i = 0; i < n; i++) s += R(r2(60 + i * u), y, r2(u), 30, i < k ? fl : "#fff", c, 1.6); s += Tb(40, y + 20, `1/${n}`, c, 12); if (side === "x") for (let i = 1; i < l; i++) if ((i * n) % l) s += A(0.3, Ln(r2(60 + i * W / l), y, r2(60 + i * W / l), y + 30, G, 1.2, 'stroke-dasharray="3 3"')); });
+    if (side === "x") s += A(0.6, Tb(170, 166, `〔${l}こ〕に 分けると «${l / b}こ分» ＋ ‹${l / d}こ分›`, K, 12)); return S(340, 178, s); };
+  const gcd0 = (a, b) => b ? gcd0(b, a % b) : a; E.gcd0 = gcd0;
+  f.yaku = (() => { let s = ""; [[4, 2, 30], [2, 1, 90]].forEach(([n, k, y]) => { const u = 240 / n; for (let i = 0; i < n; i++) s += R(r2(60 + i * u), y, r2(u), 34, i < k ? LO : "#fff", O, 1.6); s += Tb(36, y + 22, `${k}/${n}`, O, 13); });
+    return S(340, 160, s + A(0.3, Ln(60 + 120, 20, 180, 134, G, 2, 'stroke-dasharray="5 4"') + T(170, 150, "〔同じ 長さ〕→ 2/4 ＝ 1/2（約分）", G, 12))); })();
+  f.tsubun = E.f2bar(2, 3, "x");
+
+  /* ---------- ぼうグラフ・折れ線グラフ ---------- */
+  E.bars = (vals, labs, sc, ask, side) => { const mx = Math.ceil(Math.max(...vals) / sc) * sc + sc, g = Gr({ l: 50, t: 16, w: 260, h: 150, x0: 0, x1: vals.length, y0: 0, y1: mx, dx: 1, dy: sc, nums: false, xn: "", yn: "" }); let s = g.g;
+    for (let y = sc; y <= mx; y += sc) s += T(44, g.Y(y) + 4, y, GR, 10, "end"); vals.forEach((v, i) => { const hi = i === ask; s += R(g.X(i + 0.2), g.Y(v), r2(g.X(0.6) - g.X(0)), r2(g.Y(0) - g.Y(v)), hi ? LO : LB, hi ? O : B, 1.6) + T(g.X(i + 0.5), g.Y(0) + 16, labs[i], K, 11);
+      if (hi) s += Tb(g.X(i + 0.5), g.Y(v) - 6, side === "x" ? `«${v}»` : "?", O, 12); });
+    if (side === "x") s += A(0.3, T(310, 14, `〔1目もり ＝ ${sc}〕`, G, 11, "end")); return S(340, 196, s); };
+  E.lineg = (vals, h0, side) => { const mx = Math.ceil(Math.max(...vals) / 5) * 5 + 5, g = Gr({ l: 44, t: 16, w: 270, h: 150, x0: 0, x1: vals.length - 1, y0: 0, y1: mx, dx: 1, dy: 5, nums: false, xn: "時", yn: "°C" }); let s = g.g;
+    for (let y = 5; y <= mx; y += 5) s += T(38, g.Y(y) + 4, y, GR, 10, "end"); vals.forEach((v, i) => s += T(g.X(i), g.Y(0) + 16, h0 + i, K, 10));
+    let bi = 0; for (let i = 1; i < vals.length - 1; i++) if (vals[i + 1] - vals[i] > vals[bi + 1] - vals[bi]) bi = i;
+    s += Pa("M" + vals.map((v, i) => `${g.X(i)},${g.Y(v)}`).join(" L"), "none", P, 2.5); vals.forEach((v, i) => s += Dot(g.X(i), g.Y(v), P, 4));
+    if (side === "x") s += A(0.3, Ln(g.X(bi), g.Y(vals[bi]), g.X(bi + 1), g.Y(vals[bi + 1]), G, 5) + Tb(g.X(bi + 0.5) + 8, g.Y((vals[bi] + vals[bi + 1]) / 2), `〔いちばん 急〕`, G, 11, "start"));
+    return { svg: S(340, 196, s), bi }; };
+  f.bar1 = E.bars([12, 25, 8, 17], ["犬", "ねこ", "鳥", "魚"], 5, 1, "x"); f.line1 = E.lineg([8, 10, 15, 19, 20, 18], 9, "x").svg;
+
+  /* ---------- 四捨五入の 数直線 ---------- */
+  E.round = (n, pl, side) => { const lo = Math.floor(n / pl) * pl, hi = lo + pl, X = v => r2(30 + (v - lo) * 280 / pl); let s = Ln(30, 70, 310, 70, K, 2) + Tb(30, 100, lo, K, 12) + Tb(310, 100, hi, K, 12) + Ln(X(lo + pl / 2), 52, X(lo + pl / 2), 88, GR, 1.5, 'stroke-dasharray="4 3"') + T(X(lo + pl / 2), 46, `まん中 ${lo + pl / 2}`, GR, 10);
+    for (let i = 1; i < 10; i++) s += Ln(X(lo + i * pl / 10), 64, X(lo + i * pl / 10), 76, K, 1); s += Dot(X(n), 70, P) + Tb(X(n), 124, n, P, 12);
+    if (side === "x") { const up = n - lo >= pl / 2; s += A(0.3, Ar(X(n), 62, up ? X(hi) : X(lo), 62, up ? B : O, 2.5) + Tb(170, 150, up ? `‹すぐ下の 位が 5〜9 → 切り上げ ${hi}›` : `«すぐ下の 位が 0〜4 → 切り捨て ${lo}»`, up ? B : O, 12)); }
+    return S(340, 164, s); };
+  f.round1 = E.round(3468, 1000, "x"); f.round2 = E.round(3468, 100, "x");
+
+  /* ---------- 角 ---------- */
+  E.ang = (a, side, mode) => { const cx = 170, cy = 150, r = 110; let s = "";
+    if (mode === "line") { s += Ln(40, cy, 300, cy, K, 2.5) + Ln(cx, cy, r2(cx + r * Math.cos(rad(a))), r2(cy - r * Math.sin(rad(a))), K, 2.5) + Arc(cx, cy, 34, 0, a, O, 3) + Tb(r2(cx + 52 * Math.cos(rad(a / 2))), r2(cy - 52 * Math.sin(rad(a / 2)) + 4), `«${a}°»`, O, 12) + Arc(cx, cy, 26, a, 180, B, 3) + Tb(r2(cx + 50 * Math.cos(rad((a + 180) / 2))), r2(cy - 50 * Math.sin(rad((a + 180) / 2)) + 4), side === "x" ? `‹${180 - a}°›` : "?", B, 12);
+      if (side === "x") s += A(0.3, T(170, 180, "一直線 ＝ 〔180°〕", G, 12)); return S(340, 190, s); }
+    s += Ln(cx, cy, cx + r, cy, K, 2.5) + Ln(cx, cy, r2(cx + r * Math.cos(rad(a))), r2(cy - r * Math.sin(rad(a))), K, 2.5) + Arc(cx, cy, 30, 0, a, O, 3) + Tb(cx - 10, cy + 20, `«${a}°»`, O, 12);
+    return S(340, 190, s); };
+  f.turn = (() => { const cx = 110, cy = 100; let s = Ci(cx, cy, 80, "none", "#ddd", 1) + Ln(cx, cy, cx + 80, cy, K, 2.5); [[90, "〔直角 90°〕", G], [180, "‹半回転 180°›", B], [360, "«1回転 360°»", O]].forEach(([d, t, c], i) => s += A(i * 0.6, Arc(cx, cy, 24 + i * 16, 0, d === 360 ? 359.9 : d, c, 3) + Tb(300, 40 + i * 24, t, c, 12, "end")));
+    return S(340, 196, s); })();
+  f.protr = (() => { const cx = 170, cy = 150, r = 120; let s = Pa(`M${cx - r},${cy} A${r},${r} 0 0,1 ${cx + r},${cy} Z`, LY, "#c9a400", 1.5);
+    for (let d = 0; d <= 180; d += 10) { const c = Math.cos(rad(d)), sn = Math.sin(rad(d)); s += Ln(r2(cx + r * c), r2(cy - r * sn), r2(cx + (r - 10) * c), r2(cy - (r - 10) * sn), K, 1) + (d % 30 ? "" : T(r2(cx + (r - 22) * c), r2(cy - (r - 22) * sn + 4), d, K, 9)); }
+    s += Ln(cx, cy, cx + r, cy, O, 3) + Ln(cx, cy, r2(cx + r * Math.cos(rad(60))), r2(cy - r * Math.sin(rad(60))), O, 3) + Arc(cx, cy, 30, 0, 60, O, 3) + Ci(cx, cy, 4, K, K, 1);
+    return S(340, 184, s + T(cx, cy + 26, "中心を 角の 頂点に 合わせ、0 の 線を 辺に 合わせる → «60°»", K, 10)); })();
+  E.clockang = (m, side) => { const cx = 110, cy = 100, r = 78; let s = Ci(cx, cy, r, "#fff", K, 2); for (let i = 0; i < 12; i++) { const a = rad(90 - i * 30); s += Ln(r2(cx + r * Math.cos(a)), r2(cy - r * Math.sin(a)), r2(cx + (r - 8) * Math.cos(a)), r2(cy - (r - 8) * Math.sin(a)), K, 1.6); }
+    s += Ln(cx, cy, cx, cy - 66, GR, 3, 'stroke-dasharray="4 3"') + Ln(cx, cy, r2(cx + 66 * Math.sin(rad(m * 6))), r2(cy - 66 * Math.cos(rad(m * 6))), O, 3) + Arc(cx, cy, 30, 90 - m * 6, 90, O, 3) + T(200, 60, `長い はりが ${m}分 すすむ`, K, 11, "start");
+    if (side === "x") s += A(0.3, T(200, 90, "〔1分で 360 ÷ 60 ＝ 6°〕", G, 11, "start") + Tb(200, 120, `«${m} × 6 ＝ ${m * 6}°»`, O, 13, "start"));
+    return S(340, 190, s); };
+
+  /* ---------- 垂直・平行と 四角形 ---------- */
+  E.pgram = (a, sd, side, kind) => { const x0 = 60, y0 = 150, w = 160, h = 90, dx = h / Math.tan(rad(a)); const pts = kind === "rh" ? (() => { const L0 = 110, px = L0 * Math.cos(rad(a)), py = L0 * Math.sin(rad(a)); return [[x0, y0], [x0 + L0, y0], [x0 + L0 + px, y0 - py], [x0 + px, y0 - py]]; })() : [[x0, y0], [x0 + w, y0], [x0 + w + dx, y0 - h], [x0 + dx, y0 - h]];
+    let s = Pg(pts.map(p => p.map(r2).join(",")).join(" "), L, P, 2.5) + Arc(x0, y0, 26, 0, a, O, 3) + Tb(x0 + 34, y0 - 8, `«${a}°»`, O, 12, "start");
+    if (kind === "rh") { s += Tb(r2((pts[0][0] + pts[1][0]) / 2), y0 + 18, `${sd}cm`, B, 12); if (side === "x") s += A(0.3, [0, 1, 2, 3].map(i => { const p = pts[i], q = pts[(i + 1) % 4]; return Ln(r2(p[0]), r2(p[1]), r2(q[0]), r2(q[1]), B, 4); }).join("") + Tb(300, 40, `‹${sd} × 4 ＝ ${sd * 4}cm›`, B, 12, "end")); }
+    else { const p1 = pts[1]; s += Arc(p1[0], p1[1], 24, a, 180, B, 3) + Tb(p1[0] - 10, p1[1] - 30, side === "x" ? `‹${180 - a}°›` : "?", B, 12);
+      if (side === "x") s += A(0.3, Ln(x0 - 30, y0, x0 + w + 40, y0, G, 1.5, 'stroke-dasharray="5 4"') + T(300, 180, `〔${a}° ＋ ${180 - a}° ＝ 180°（平行線の 間）〕`, G, 11, "end")); }
+    return S(340, 196, s); };
+  f.para1 = (() => { let s = Ln(30, 60, 310, 60, O, 3) + Ln(30, 140, 310, 140, O, 3) + Tb(316, 64, "«ア»", O, 12, "start") + Tb(316, 144, "«イ»", O, 12, "start"); [80, 170, 260].forEach((x, i) => s += A(i * 0.3, Ar2(x, 62, x, 138, G, 1.8) + RA(x, 140, 0, -1, 1, 0, 8, G) + T(x + 8, 104, "〔同じ〕", G, 10, "start")));
+    return S(340, 170, s + T(170, 164, "«ア» と «イ» は 平行：はばが どこでも 同じで 交わらない", K, 11)); })();
+  f.quad4 = (() => { const sh = [["台形", "1組の 辺が 平行", "50,70 150,70 170,130 30,130"], ["平行四辺形", "2組の 辺が 平行", "210,70 300,70 280,130 190,130"]]; let s = ""; sh.forEach(([n, t, p], i) => s += Pg(p, i ? LB : LO, i ? B : O, 2.2) + Tb(i ? 245 : 100, 30, n, i ? B : O, 13) + T(i ? 245 : 100, 160, t, K, 11));
+    s += Ln(60, 70, 140, 70, G, 4) + Ln(40, 130, 160, 130, G, 4) + Ln(215, 70, 295, 70, G, 4) + Ln(195, 130, 275, 130, G, 4) + Ln(210, 70, 190, 130, P, 4) + Ln(300, 70, 280, 130, P, 4);
+    return S(340, 176, s); })();
+  f.rhombus = E.pgram(60, 6, "x", "rh"); f.pgram1 = E.pgram(70, 0, "x");
+
+  /* ---------- 面積の たんい ---------- */
+  E.area = (w, h, cell, side) => { const sc = Math.min(260 / w, 150 / h), W = w * sc, H = h * sc; let s = ""; const y0a = 34; s += R(40, y0a, r2(W), r2(H), "#fff", K, 2);
+    for (let x = cell; x < w; x += cell) s += Ln(r2(40 + x * sc), y0a, r2(40 + x * sc), r2(y0a + H), "#ccc", 0.8); for (let y = cell; y < h; y += cell) s += Ln(40, r2(y0a + y * sc), r2(40 + W), r2(y0a + y * sc), "#ccc", 0.8);
+    s += R(40, y0a, r2(cell * sc), r2(cell * sc), LO, O, 2) + Tb(r2(40 + W / 2), r2(H + 54), `${w}m`, K, 12) + Tb(r2(48 + W), r2(y0a + H / 2), `${h}m`, K, 12, "start");
+    const nm = cell === 10 ? "1a" : "1ha"; s += Tb(r2(40 + W / 2), 24, `«1マス ＝ ${cell}m × ${cell}m ＝ ${nm}»`, O, 11);
+    if (side === "x") s += A(0.3, Tb(170, r2(H + 76), `〔${w / cell} × ${h / cell} ＝ ${(w / cell) * (h / cell)}${nm.slice(1)}〕`, G, 13));
+    return S(340, r2(H + 90), s); };
+  f.are = E.area(50, 30, 10, "x"); f.hect = (() => { let s = R(40, 30, 120, 120, LO, O, 2) + Tb(100, 96, "«1a»", O, 14) + T(100, 166, "10m × 10m ＝ 100m²", K, 11) + A(0.4, R(190, 30, 120, 120, LB, B, 2) + Tb(250, 96, "‹1ha›", B, 14) + T(250, 166, "100m × 100m ＝ 10000m²", K, 11));
+    for (let i = 1; i < 10; i++) s += A(0.4, Ln(190 + i * 12, 30, 190 + i * 12, 150, B, 0.5) + Ln(190, 30 + i * 12, 310, 30 + i * 12, B, 0.5)); return S(340, 180, s + T(170, 18, "1ha の 中に 1a が 100こ", K, 11)); })();
+
+  /* ---------- 直方体・さいころ ---------- */
+  E.cub = (a, b, c, side) => { const u = 150 / Math.max(a + b * 0.5, c + b * 0.5, 1), W = a * u, H = c * u, dx = b * u * 0.5, dy = b * u * 0.4, x0 = 50, y0 = 30 + dy; const p = [[x0, y0 + H], [x0 + W, y0 + H], [x0 + W, y0], [x0, y0]].map(q => q.map(r2)), bk = p.map(q => [r2(q[0] + dx), r2(q[1] - dy)]);
+    let s = Pg(p.map(q => q.join(",")).join(" "), L, P, 2) + Pg(`${p[3]} ${bk[3]} ${bk[2]} ${p[2]}`, "#efe0eb", P, 2) + Pg(`${p[1]} ${bk[1]} ${bk[2]} ${p[2]}`, "#e6d3e1", P, 2) + Ln(p[0][0], p[0][1], bk[0][0], bk[0][1], P, 1.2, 'stroke-dasharray="4 3"') + Ln(bk[0][0], bk[0][1], bk[1][0], bk[1][1], P, 1.2, 'stroke-dasharray="4 3"') + Ln(bk[0][0], bk[0][1], bk[3][0], bk[3][1], P, 1.2, 'stroke-dasharray="4 3"');
+    s += Tb(r2(x0 + W / 2), r2(y0 + H + 18), `«${a}cm»`, O, 12) + Tb(r2(p[1][0] + dx / 2 + 10), r2(p[1][1] - dy / 2 + 8), `‹${b}cm›`, B, 12, "start") + Tb(r2(x0 - 6), r2(y0 + H / 2), `〔${c}cm〕`, G, 12, "end");
+    if (side === "x") { const E4 = (c0, pr) => pr.map(([q1, q2]) => Ln(q1[0], q1[1], q2[0], q2[1], c0, 4)).join(""); s += A(0.2, E4(O, [[p[0], p[1]], [p[3], p[2]], [bk[3], bk[2]]])) + A(0.5, E4(B, [[p[1], bk[1]], [p[2], bk[2]], [p[3], bk[3]]])) + A(0.8, E4(G, [[p[0], p[3]], [p[1], p[2]], [bk[1], bk[2]]])) + T(330, 190, "同じ 長さの 辺が 4本ずつ", K, 10, "end"); }
+    return S(340, 200, s); };
+  E.dice = (n, side) => { const u = 50, cell = [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], num = [2, 4, 1, 3, 6, 5]; let s = "";
+    cell.forEach(([c, r], i) => { const v = num[i], hi = v === n, op = v === 7 - n; s += R(40 + c * u, 14 + r * u, u, u, hi ? LO : op && side === "x" ? LB : "#fff", hi ? O : op && side === "x" ? B : P, 2) + Tb(40 + c * u + u / 2, 14 + r * u + u / 2 + 6, op && side !== "x" ? "?" : v, hi ? O : op ? B : K, 18); });
+    if (side === "x") s += A(0.3, T(20, 190, `«${n}» と ‹${7 - n}› は 1つ とばし → 向かい合う`, K, 10, "start") + T(20, 210, "〔向かい合う 面の 和 ＝ 7〕", G, 11, "start"));
+    return S(340, side === "x" ? 220 : 180, s); };
+  f.cub1 = E.cub(4, 3, 2, "q"); f.cub2 = E.cub(4, 3, 2, "x"); f.net1 = E.dice(1, "x");
+
+  /* ---------- 小数の かけ算・わり算 ---------- */
+  f.decarea = (() => { const c = 6; let s = ""; for (let i = 0; i < 23; i++) for (let j = 0; j < 14; j++) s += R(40 + i * c, 20 + j * c, c, c, i < 20 && j < 10 ? LO : LB, "#fff", 0.5);
+    s += R(40, 20, 23 * c, 14 * c, "none", P, 2) + R(40, 20, 10 * c, 10 * c, "none", O, 2.5) + Tb(40 + 11.5 * c, 20 + 14 * c + 16, "2.3m", K, 12) + Tb(40 + 23 * c + 6, 20 + 7 * c, "1.4m", K, 12, "start") + T(40 + 5 * c, 20 + 5 * c + 4, "«1m²»", O, 11);
+    return S(340, 150 + 30, s + T(330, 40, "小さい マス 1こ ＝ 0.1 × 0.1", K, 10, "end") + T(330, 60, "＝ 0.01m²", K, 10, "end") + T(330, 90, "マスは 23 × 14 ＝ 322こ", K, 10, "end") + Tb(330, 116, "→ 3.22m²", P, 12, "end")); })();
+  E.dmul = (a, b, side) => { const A10 = Math.round(a * 10), B10 = Math.round(b * 10), p = A10 * B10; let s = Tb(60, 40, `«${a}»`, O, 16) + Tb(60, 90, `‹${b}›`, B, 16) + Ar(84, 36, 130, 36, O, 2) + Ar(84, 86, 130, 86, B, 2) + T(107, 26, "×10", O, 10) + T(107, 76, "×10", B, 10) + Tb(160, 40, `«${A10}»`, O, 16) + Tb(160, 90, `‹${B10}›`, B, 16);
+    s += side === "x" ? A(0.3, Tb(250, 66, `${A10} × ${B10} ＝ ${p}`, K, 13) + Ar(250, 80, 250, 112, G, 2) + T(262, 100, "÷100", G, 10, "start") + Tb(250, 134, `〔${r2(p / 100)}〕`, G, 16) + T(170, 160, "×10 を 2回 したので、さいごに ÷100 で もどす", K, 10)) : Tb(250, 66, "？", K, 16);
+    return S(340, 170, s); };
+  E.ddiv = (a, b, side) => { let s = Tb(70, 50, `«${a}» ÷ ‹${b}›`, K, 16) + Ar(130, 46, 180, 46, G, 2) + T(155, 36, "〔両方 ×10〕", G, 10) + Tb(250, 50, `«${r2(a * 10)}» ÷ ‹${r2(b * 10)}›`, K, 16);
+    s += T(170, 90, `‹${b}› が いくつ 入るかは、両方を 10倍 しても 同じ`, K, 11); if (side === "x") s += A(0.3, Tb(170, 124, `＝ ${r2(a / b)}`, P, 18)); else s += Tb(170, 124, "?", P, 18);
+    return S(340, 140, s); };
+  f.dmul1 = E.dmul(2.3, 1.4, "x"); f.ddiv1 = E.ddiv(4.2, 0.6, "x");
+
+  /* ---------- 四角形の 角・合同・正多角形 ---------- */
+  E.quad = (a, b, c, side) => { const pts = [[60, 160], [280, 170], [250, 50], [110, 40]], d = 360 - a - b - c; let s = Pg(pts.map(p => p.join(",")).join(" "), L, P, 2.5);
+    [[a, 0, O], [b, 1, O], [c, 2, O], [d, 3, B]].forEach(([v, i, col]) => { const [x, y] = pts[i], cx0 = 170, cy0 = 105, k = 0.78; s += Tb(r2(x + (cx0 - x) * (1 - k)), r2(y + (cy0 - y) * (1 - k) + 4), i === 3 && side !== "x" ? "?" : `${v}°`, col, 12); });
+    if (side === "x") s += A(0.3, Ln(60, 160, 250, 50, G, 2, 'stroke-dasharray="6 4"') + T(170, 192, "〔三角形 2つ〕→ 180 × 2 ＝ 360°", G, 11));
+    return S(340, 200, s); };
+  E.cong = (ab, ac, ang, ask, side) => { const u = 14, A0 = [40, 150], t1 = [A0, [40 + ab * u, 150], [r2(40 + ac * u * Math.cos(rad(ang))), r2(150 - ac * u * Math.sin(rad(ang)))]], M = 320, t2 = t1.map(([x, y]) => [r2(M - (x - 40)), y]);
+    let s = Pg(t1.map(p => p.join(",")).join(" "), LO, O, 2) + Pg(t2.map(p => p.join(",")).join(" "), LB, B, 2) + Tb(t1[0][0] - 8, t1[0][1] + 14, "A", K, 12) + Tb(t1[1][0] + 6, t1[1][1] + 14, "B", K, 12) + Tb(t1[2][0], t1[2][1] - 8, "C", K, 12) + Tb(t2[0][0] + 8, t2[0][1] + 14, "D", K, 12) + Tb(t2[1][0] - 6, t2[1][1] + 14, "E", K, 12) + Tb(t2[2][0], t2[2][1] - 8, "F", K, 12);
+    s += Tb(r2((t1[0][0] + t1[1][0]) / 2), 168, `«${ab}cm»`, O, 11) + Tb(r2((t1[0][0] + t1[2][0]) / 2) - 4, r2((t1[0][1] + t1[2][1]) / 2), `«${ac}cm»`, O, 11, "end") + Arc(t1[0][0], t1[0][1], 20, 0, ang, G, 2.5) + T(t1[0][0] + 24, t1[0][1] - 6, `〔${ang}°〕`, G, 10, "start");
+    const sh = t => side === "x" ? `‹${t}›` : "?"; if (ask === "de") s += Tb(r2((t2[0][0] + t2[1][0]) / 2), 168, sh(`${ab}cm`), B, 12); else if (ask === "df") s += Tb(r2((t2[0][0] + t2[2][0]) / 2) + 4, r2((t2[0][1] + t2[2][1]) / 2), sh(`${ac}cm`), B, 12, "start"); else s += Tb(t2[0][0] - 28, t2[0][1] - 8, sh(`${ang}°`), B, 12);
+    if (side === "x") s += A(0.3, T(170, 20, "うら返して 重ねると ぴったり：A↔D、B↔E、C↔F", K, 10)); return S(340, 180, s); };
+  E.ptri = (n, side) => { const cx = 150, cy = 100, r = 80, pts = [...Array(n)].map((_, i) => [r2(cx + r * Math.cos(Math.PI / 2 + 2 * Math.PI * i / n)), r2(cy - r * Math.sin(Math.PI / 2 + 2 * Math.PI * i / n))]); let s = Pg(pts.map(q => q.join(",")).join(" "), L, P, 2.5);
+    if (side === "x") for (let i = 2; i < n - 1; i++) s += A(i * 0.15, Ln(pts[0][0], pts[0][1], pts[i][0], pts[i][1], G, 2, 'stroke-dasharray="5 4"')); return S(340, 214, s + (side === "x" ? T(330, 204, `〔三角形 ${n - 2}こ〕→ 180 × ${n - 2} ＝ ${180 * (n - 2)}°`, G, 11, "end") : "")); };
+  E.rpoly = (n, side, mode) => { const cx = 150, cy = 105, r = 80, p = i => [r2(cx + r * Math.cos(rad(90 + 360 * i / n))), r2(cy - r * Math.sin(rad(90 + 360 * i / n)))]; const pts = [...Array(n)].map((_, i) => p(i)); let s = Pg(pts.map(q => q.join(",")).join(" "), L, P, 2.5);
+    if (mode === "c" || side === "x") s += pts.map(q => Ln(cx, cy, q[0], q[1], GR, 1, 'stroke-dasharray="3 3"')).join("") + A(0.2, Arc(cx, cy, 20, 90, 90 + 360 / n, O, 3)) + Tb(cx + 4, cy - 26, mode === "c" && side !== "x" ? "?" : `«${r2(360 / n)}°»`, O, 11, "start");
+    if (mode === "i") { const [x1, y1] = pts[0], a0 = 90 + 360 / n; s += Tb(x1, y1 - 10, side === "x" ? `‹${r2(180 - 360 / n)}°›` : "?", B, 12); if (side === "x") s += A(0.5, T(330, 170, `‹1つの 角› ＝ 180 − «${r2(360 / n)}»`, K, 11, "end") + T(330, 190, "（中心の 三角形は 二等辺三角形）", GR, 9, "end")); }
+    else if (side === "x") s += A(0.4, T(330, 180, `〔360° を ${n}こに 分ける〕`, G, 11, "end"));
+    return S(340, 200, s); };
+  f.quadang = E.quad(80, 70, 110, "x"); f.cong1 = E.cong(7, 5, 60, "de", "x"); f.pent3 = E.ptri(5, "x"); f.rp6c = E.rpoly(6, "x", "c"); f.rp6i = E.rpoly(6, "x", "i");
+
+  /* ---------- 帯グラフ・円グラフ ---------- */
+  E.pie = (pcts, labs, ask, side) => { const cx = 110, cy = 100, r = 76, cols = [[LO, O], [LB, B], [LG, G], [L, P], ["#eee", GR]]; let s = "", a0 = 90;
+    pcts.forEach((p, i) => { const a1 = a0 - p * 3.6, [fl, c] = cols[i % 5]; s += Sec(cx, cy, r, a1, a0, fl, c, 1.5); const m = rad((a0 + a1) / 2); s += Tb(r2(cx + r * 0.62 * Math.cos(m)), r2(cy - r * 0.62 * Math.sin(m) + 4), i === ask && side !== "x" ? "?" : `${p}%`, c, 11); s += R(220, 30 + i * 24, 12, 12, fl, c, 1.2) + T(238, 41 + i * 24, labs[i], K, 11, "start"); a0 = a1; });
+    if (side === "x" && ask >= 0) s += A(0.3, T(330, 180, `〔${pcts[ask]}% → 360 × ${pcts[ask] / 100} ＝ ${r2(3.6 * pcts[ask])}°〕`, G, 11, "end"));
+    return S(340, 190, s); };
+  E.band = (pcts, labs, tot, ask, side) => { let s = "", x = 20; const cols = [[LO, O], [LB, B], [LG, G], [L, P]]; pcts.forEach((p, i) => { const w = p * 3, [fl, c] = cols[i % 4]; s += R(x, 50, w, 40, fl, c, 1.5) + Tb(x + w / 2, 75, `${p}%`, c, 11) + T(x + w / 2, 40, labs[i], K, 10); if (i === ask) s += Tb(x + w / 2, 112, side === "x" ? `«${tot * p / 100}人»` : "?人", O, 12); x += w; });
+    for (let i = 0; i <= 10; i++) s += Ln(20 + i * 30, 90, 20 + i * 30, 96, K, 1); s += T(20, 136, "0", GR, 9) + T(320, 136, "100%", GR, 9);
+    if (side === "x") s += A(0.3, T(170, 160, `〔全体 ${tot}人 × ${pcts[ask] / 100} ＝ ${tot * pcts[ask] / 100}人〕`, G, 11));
+    return S(340, 172, s); };
+  f.band1 = E.band([40, 25, 20, 15], ["犬", "ねこ", "鳥", "魚"], 40, 0, "x"); f.pie1 = E.pie([40, 25, 20, 15], ["犬", "ねこ", "鳥", "魚"], 0, "x");
+
+  /* ---------- 文字と式 ---------- */
+  E.moji = (x, n, c, side, sol) => { let s = ""; for (let i = 0; i < n; i++) s += R(20 + i * 58, 40, 50, 40, LO, O, 2, 'rx="6"') + Tb(45 + i * 58, 66, side === "x" ? `«${x}»` : "«x»", O, 14); if (c) s += R(20 + n * 58, 40, 50, 40, LB, B, 2, 'rx="6"') + Tb(45 + n * 58, 66, `‹${c}›`, B, 14);
+    const tot = x * n + c; if (sol) { s += T(20, 30, `x の 箱 ${n}こ と ‹${c}› で ${tot}`, K, 11, "start") + Tb(170, 112, `x × ${n} ＋ ${c} ＝ ${tot}`, P, 14); if (side === "x") s += A(0.3, T(170, 136, `${tot} − ${c} ＝ ${x * n}、${x * n} ÷ ${n} ＝ «${x}»`, K, 12)); return S(340, 150, s); }
+    s += T(20, 30, `x円の ノート ${n}冊${c ? ` と ${c}円の ふくろ` : ""}`, K, 11, "start") + Tb(170, 112, side === "x" ? `x × ${n}${c ? ` ＋ ${c}` : ""} ＝ ${tot}` : `x × ${n}${c ? ` ＋ ${c}` : ""} ＝ y`, P, 14);
+    return S(340, 130, s); };
+  f.moji1 = E.moji(120, 4, 0, "q"); f.moji2 = E.moji(120, 4, 0, "x"); f.moji3 = E.moji(5, 3, 5, "x", 1);
+
+  /* ---------- 線対称・点対称 ---------- */
+  E.sym = (a, kind, side) => { const cx = 170, cy = 100, u = 14; let s = "";
+    if (kind === "l") { const shp = [[0, -60], [50, -20], [30, 50], [0, 30]], m = shp.map(([x, y]) => [x, y]).concat(shp.slice(1, 3).reverse().map(([x, y]) => [-x, y])); s += Pg(m.map(([x, y]) => `${cx + x},${cy + y}`).join(" "), L, P, 2) + Ln(cx, 20, cx, 180, G, 2, 'stroke-dasharray="6 4"') + T(cx + 8, 24, "〔対称の 軸〕", G, 10, "start");
+      const ax = a * u; s += Dot(cx + ax, cy - 10, O) + Tb(cx + ax + 8, cy - 14, "«A»", O, 12, "start") + Dot(cx - ax, cy - 10, B) + Tb(cx - ax - 8, cy - 14, "‹A'›", B, 12, "end") + Ln(cx - ax, cy - 10, cx + ax, cy - 10, K, 1.2) + RA(cx, cy - 10, 1, 0, 0, -1, 7, G) + T(cx + ax / 2, cy + 6, `${a}cm`, O, 10);
+      if (side === "x") s += A(0.3, Tb(cx, 196, `AA' ＝ ${a} × 2 ＝ ${2 * a}cm`, P, 12)); }
+    else { const shp = [[-70, -40], [10, -50], [70, 40], [-10, 50]]; s += Pg(shp.map(([x, y]) => `${cx + x},${cy + y}`).join(" "), L, P, 2) + Dot(cx, cy, G, 4) + Tb(cx + 6, cy - 6, "〔O〕", G, 11, "start"); const k = a * 10 / Math.hypot(70, 40);
+      s += Dot(r2(cx - 70 * k), r2(cy - 40 * k), O) + Tb(r2(cx - 70 * k) - 6, r2(cy - 40 * k) - 6, "«A»", O, 12, "end") + Dot(r2(cx + 70 * k), r2(cy + 40 * k), B) + Tb(r2(cx + 70 * k) + 6, r2(cy + 40 * k) + 14, "‹A'›", B, 12, "start") + Ln(r2(cx - 70 * k), r2(cy - 40 * k), r2(cx + 70 * k), r2(cy + 40 * k), K, 1.2) + T(r2(cx - 35 * k) - 6, r2(cy - 20 * k) + 14, `${a}cm`, O, 10, "end");
+      if (side === "x") s += A(0.3, T(170, 190, `180° 回すと 重なる。AA' は O を 通り、OA ＝ OA' → ${2 * a}cm`, K, 10)); }
+    return S(340, 206, s); };
+  f.syml = E.sym(3, "l", "x"); f.symp = E.sym(4, "p", "x");
+
+  /* ---------- 拡大図・縮図 ---------- */
+  E.enl = (a, b, k, side) => { const u = 10, t1 = [[30, 160], [30 + b * u, 160], [30, 160 - a * u]], t2 = [[150, 160], [150 + b * u * k, 160], [150, 160 - a * u * k]]; let s = Pg(t1.map(p => p.join(",")).join(" "), LO, O, 2) + Pg(t2.map(p => p.join(",")).join(" "), LB, B, 2);
+    s += T(24, 160 - a * u / 2, `«${a}cm»`, O, 11, "end") + T(30 + b * u / 2, 176, `«${b}cm»`, O, 11) + T(144, 160 - a * u * k / 2, side === "x" ? `‹${a * k}cm›` : "?", B, 11, "end") + T(150 + b * u * k / 2, 176, `‹${b * k}cm›`, B, 11) + RA(30, 160, 1, 0, 0, -1, 8) + RA(150, 160, 1, 0, 0, -1, 8);
+    if (side === "x") s += A(0.3, T(330, 24, `〔全部の 辺が ${k}倍、角は 同じ〕`, G, 11, "end")); return S(340, 190, s); };
+  E.map = (cm, den, side) => { let s = R(20, 30, 300, 80, "#f4f9ef", "#8ab", 1.5) + Ln(40, 70, 40 + cm * 60 > 300 ? 300 : 40 + cm * 60, 70, O, 4) + Dot(40, 70, O) + Dot(Math.min(300, 40 + cm * 60), 70, O) + Tb(40 + Math.min(260, cm * 60) / 2, 60, `«地図で ${cm}cm»`, O, 12) + T(310, 102, `縮尺 1：${den}`, K, 11, "end");
+    if (side === "x") s += A(0.3, T(170, 140, `実さいは ${cm} × ${den} ＝ ${cm * den}cm`, K, 12) + Tb(170, 164, `〔＝ ${cm * den / 100}m〕`, G, 13)); return S(340, 176, s); };
+  f.enl1 = E.enl(3, 4, 2, "x"); f.map1 = E.map(4, 25000, "x");
+
+  /* ---------- 場合の数 ---------- */
+  E.tree = (n, side) => { const nm = "ABCD".slice(0, n); let s = "", y = 20; const lf = [];
+    const rec = (used, x, yy, depth) => {}; // 下の べた書きで かく
+    const first = nm[0], rest = nm.slice(1).split(""); s += Tb(30, 106, `«${first}»`, O, 14); let row = 0; const perms = a => a.length <= 1 ? [a] : a.flatMap((c, i) => perms(a.filter((_, j) => j !== i)).map(p => [c, ...p]));
+    const ps = perms(rest), h = 180 / ps.length; rest.forEach((c, i) => { const y1 = 10 + (i + 0.5) * 180 / rest.length; s += Ln(42, 102, 82, y1, GR, 1.2) + Tb(94, y1 + 4, c, B, 13);
+      ps.filter(p => p[0] === c).forEach((p, j) => { const y2 = 10 + (row + 0.5) * h; s += Ln(104, y1, 144, y2, GR, 1) + T(174, y2 + 4, p.slice(1).join(" → "), K, 11, "start") + T(152, y2 + 4, "→", GR, 10); row++; }); });
+    s += T(20, 214, `«${first}» が 1番の とき ${ps.length}通り`, K, 11, "start"); if (side === "x") s += A(0.3, T(20, 234, `1番は ${n}人 だれでも → × ${n}`, K, 11, "start") + Tb(20, 256, `〔${[...Array(n)].map((_, i) => n - i).join(" × ")} ＝ ${ps.length * n}通り〕`, G, 12, "start"));
+    return S(340, side === "x" ? 266 : 224, s); };
+  E.league = (n, side) => { const c = Math.min(30, 200 / (n + 1)); let s = ""; for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) { const x = 30 + j * c, y = 20 + i * c; let fl = "#fff", t = ""; if (i === 0 && j > 0) t = "ABCDEFGH"[j - 1]; else if (j === 0 && i > 0) t = "ABCDEFGH"[i - 1]; else if (i > 0 && i === j) fl = "#ddd"; else if (i > 0 && j > i) fl = side === "x" ? LO : "#fff"; else if (i > 0 && j < i) fl = side === "x" ? "#f6f6f6" : "#fff";
+      s += R(r2(x), r2(y), r2(c), r2(c), fl, "#aaa", 1) + (t ? Tb(r2(x + c / 2), r2(y + c / 2 + 5), t, K, 12) : ""); }
+    if (side === "x") s += A(0.3, T(330, 60, `«ななめ より 上» だけ 数える`, O, 11, "end") + T(330, 84, "（A対B と B対A は 同じ 試合）", GR, 9, "end") + Tb(330, 116, `〔${n} × ${n - 1} ÷ 2 ＝ ${n * (n - 1) / 2}〕`, G, 12, "end"));
+    return S(340, r2(Math.max(150, 30 + (n + 1) * c)), s); };
+  f.tree3 = E.tree(3, "x"); f.tree4 = E.tree(4, "x"); f.league4 = E.league(4, "x");
+
+  /* ---------- 度数分布・柱状グラフ ---------- */
+  E.hist = (cnts, lo, w, ask, side) => { const mx = Math.max(...cnts) + 1, g = Gr({ l: 40, t: 26, w: 270, h: 140, x0: 0, x1: cnts.length, y0: 0, y1: mx, dx: 1, dy: 1, nums: false, xn: "", yn: "人" }); let s = g.g;
+    for (let y = 1; y <= mx; y++) s += T(34, g.Y(y) + 4, y, GR, 10, "end"); cnts.forEach((c, i) => { const hi = ask >= 0 && i >= ask; s += R(g.X(i), g.Y(c), r2(g.X(1) - g.X(0)), r2(g.Y(0) - g.Y(c)), hi && side === "x" ? LO : LB, hi && side === "x" ? O : B, 1.4); s += T(g.X(i), g.Y(0) + 15, lo + i * w, K, 10); });
+    s += T(g.X(cnts.length), g.Y(0) + 15, lo + cnts.length * w, K, 10); if (side === "x" && ask >= 0) s += A(0.3, T(320, 14, `〔${cnts.slice(ask).join(" ＋ ")} ＝ ${cnts.slice(ask).reduce((p, q) => p + q, 0)}人〕`, G, 11, "end"));
+    return S(340, 200, s); };
+  f.hist1 = E.hist([2, 5, 8, 4, 1], 20, 5, -1, "q"); f.hist2 = E.hist([2, 5, 8, 4, 1], 20, 5, 3, "x");
+
+  f.kg1 = E.ubar(1, 200, "kg", "g", 1000, "x"); f.km1 = E.ubar(2, 50, "km", "m", 1000, "x"); f.ang130 = E.ang(130, "x", "line"); f.clk15 = E.clockang(15, "x");
+  FH.E = E; FH.put(f);
+})();
+
 /* 小学校の公式。f＝公式（[[上||下]]＝分数、^{}＝右上の小さい数、R{}＝ルート）
    s＝しくみ（[文, 図の名前]）、m＝覚え方、q＝たしかめ問題 [問い, 正解, ちがう答え×3, ひとこと解説] */
 const D1 = [
@@ -4112,6 +4357,56 @@ m:"細い 長方形を 無限に ふやすと 面積",
 q:[["lim_{n→∞} [[1||n]] Σ_{k＝1}^{n} ([[k||n]])² は？","[[1||3]]","[[1||2]]","1","0","∫_{0}^{1} x² dx"],["[[1||n]] は 長方形の 何？","はば","高さ","面積","本数","0〜1 を n等分"]]},
 ];
 
+/* 第13版：足りない単元（小学校）。しくみ s は how13.js。af ＝ この公式の すぐ後ろに ならべる */
+const D8 = [
+{id:"e26",af:"e01",g:"小2",u:"たし算・ひき算",t:"位取りと筆算（くり上がり・くり下がり）",f:"一の位が 10 に なったら 十の位へ 1 くり上がる。ひけない ときは 十の位から 1 かりて 10 に する",s:[],m:"10 で 1つ 上の 位へ",
+q:[["38 ＋ 25 は？","63","53","513","73","一の位 8＋5＝13 → 十の位へ 1"],["52 − 17 は？","35","45","25","39","十の位から 1 かりて 12 − 7"]]},
+{id:"e27",af:"e26",g:"小2",u:"長さ・かさ",t:"長さと かさの たんい",f:"1cm ＝ 10mm、1m ＝ 100cm、1L ＝ 10dL ＝ 1000mL",s:[],m:"m は 100、L は 1000",
+q:[["2m 35cm は 何cm？","235cm","2035cm","37cm","2350cm","1m ＝ 100cm"],["1L 3dL は 何dL？","13dL","4dL","103dL","130dL","1L ＝ 10dL"]]},
+{id:"e28",af:"e27",g:"小2",u:"時こくと時間",t:"時こくと 時間",f:"1時間 ＝ 60分、1日 ＝ 24時間。時間は ちょうどの 時こくで 区切って 数える",s:[],m:"長い はり 1周 ＝ 60分",
+q:[["8時40分 から 9時10分 まで 何分？","30分","70分","50分","130分","9時 まで 20分 ＋ 10分"],["1時間20分 は 何分？","80分","120分","72分","60分","60 ＋ 20"]]},
+{id:"e29",af:"e04",g:"小3",u:"小数",t:"小数の しくみと たし算・ひき算",f:"0.1 が 10こで 1。小数の たし算・ひき算は 小数点を そろえて 計算する",s:[],m:"0.1 の いくつ分",
+q:[["2.3 ＋ 1.5 は？","3.8","3.08","38","4.8","0.1 が 23こ ＋ 15こ"],["0.1 が 27こ で いくつ？","2.7","27","0.27","270","10こで 1"]]},
+{id:"e30",af:"e29",g:"小3",u:"分数",t:"分数の しくみと たし算・ひき算（分母が 同じ）",f:"[[2||5]] ＋ [[1||5]] ＝ [[3||5]]（分母は そのまま、分子を たす）",s:[],m:"同じ 大きさの かけらが いくつ",
+q:[["[[2||7]] ＋ [[3||7]] は？","[[5||7]]","[[5||14]]","[[6||7]]","[[5||49]]","[[1||7]] が 2こ ＋ 3こ"],["[[4||5]] − [[1||5]] は？","[[3||5]]","[[3||10]]","[[5||5]]","[[4||1]]","[[1||5]] が 4こ − 1こ"]]},
+{id:"e31",af:"e30",g:"小3",u:"重さ・長さ",t:"重さの たんいと km",f:"1kg ＝ 1000g、1t ＝ 1000kg、1km ＝ 1000m",s:[],m:"k が つくと 1000倍",
+q:[["1kg 200g は 何g？","1200g","1020g","1002g","1200kg","1kg ＝ 1000g"],["2km 50m は 何m？","2050m","2500m","250m","2005m","1km ＝ 1000m"]]},
+{id:"e32",af:"e31",g:"小4",u:"グラフ",t:"ぼうグラフと 折れ線グラフ",f:"1目もりの 大きさを 先に 読む。折れ線の かたむきが 急な 所ほど 変わり方が 大きい",s:[],m:"まず 1目もり",
+q:[["1目もり 5人の ぼうグラフで、ぼうが 4目もり半。何人？","22人","4人","45人","20人","5 × 4.5"],["折れ線グラフで、いちばん 大きく ふえた 所は？","かたむきが いちばん 急な 所","いちばん 高い 所","いちばん 低い 所","右はし","変わり方 ＝ かたむき"]]},
+{id:"e33",af:"e05",g:"小4",u:"がい数",t:"四捨五入と がい数",f:"すぐ下の 位が 0〜4 なら 切り捨て、5〜9 なら 切り上げ（四捨五入）",s:[],m:"4 まで 捨てて 5 から 上げる",
+q:[["3468 を 四捨五入して 千の位までの がい数に すると？","3000","4000","3500","3400","百の位が 4"],["3468 を 四捨五入して 百の位までの がい数に すると？","3500","3400","3000","3470","十の位が 6"]]},
+{id:"e34",af:"e33",g:"小4",u:"角",t:"角の 大きさ（分度器）",f:"1回転 ＝ 360°、半回転（一直線）＝ 180°、直角 ＝ 90°",s:[],m:"ぐるっと 360",
+q:[["一直線の 角を 2つに 分けた。片方が 130° なら もう片方は？","50°","230°","130°","40°","180 − 130"],["時計の 長い はりが 15分で 回る 角は？","90°","15°","60°","180°","1分で 6°"]]},
+{id:"e35",af:"e34",g:"小4",u:"垂直・平行と四角形",t:"垂直・平行と いろいろな 四角形",f:"平行 ＝ はばが 同じで 交わらない 2本の 直線。平行四辺形の となり合う 角の 和 ＝ 180°、ひし形は 4つの 辺が 同じ 長さ",s:[],m:"平行線の 間は 180",
+q:[["平行四辺形の 1つの 角が 70°。となりの 角は？","110°","70°","290°","20°","180 − 70"],["1辺 6cm の ひし形の まわりの 長さは？","24cm","12cm","36cm","18cm","4つの 辺が 同じ"]]},
+{id:"e36",af:"e07",g:"小4",u:"面積",t:"面積の たんい（a・ha・km²）",f:"1a ＝ 10m × 10m ＝ 100m²、1ha ＝ 100m × 100m ＝ 10000m²、1km² ＝ 1000000m²",s:[],m:"a は 10m、ha は 100m の 正方形",
+q:[["たて 30m、よこ 50m の 畑は 何a？","15a","1500a","150a","8a","10m の マスが 3 × 5"],["1ha は 何a？","100a","10a","1000a","10000a","100m ÷ 10m ＝ 10、10 × 10"]]},
+{id:"e37",af:"e36",g:"小4",u:"直方体と立方体",t:"直方体の 面・辺・頂点と 展開図",f:"直方体：面 6・辺 12・頂点 8。同じ 長さの 辺が 4本ずつ。向かい合う 面は 同じ 形",s:[],m:"面6 辺12 頂点8",
+q:[["たて 4cm・よこ 3cm・高さ 2cm の 直方体。辺の 長さを 全部 たすと？","36cm","9cm","24cm","18cm","(4＋3＋2) × 4"],["さいころの 1 の 向かいの 面は？","6","2","4","7","向かい合う 面の 和 ＝ 7"]]},
+{id:"e38",af:"e25",g:"小5",u:"小数のかけ算・わり算",t:"小数の かけ算・わり算",f:"2.3 × 1.4：23 × 14 ＝ 322、小数点の 右の けた数 1 ＋ 1 ＝ 2 → 3.22。わり算は 両方を 10倍して 整数に する",s:[],m:"けた数を たして 小数点",
+q:[["2.3 × 1.4 は？","3.22","32.2","0.322","3.5","23 × 14 ＝ 322 → 2けた"],["4.2 ÷ 0.6 は？","7","0.7","70","2.52","42 ÷ 6"]]},
+{id:"e39",af:"e38",g:"小5",u:"分数",t:"約分・通分と 分数の たし算・ひき算",f:"[[1||2]] ＋ [[1||3]] ＝ [[3||6]] ＋ [[2||6]] ＝ [[5||6]]（分母を そろえて から たす）",s:[],m:"かけらの 大きさを そろえる",
+q:[["[[1||2]] ＋ [[1||3]] は？","[[5||6]]","[[2||5]]","[[2||6]]","[[1||5]]","分母を 6 に そろえる"],["[[6||8]] を 約分すると？","[[3||4]]","[[6||8]]","[[2||3]]","[[1||2]]","2 で わる"]]},
+{id:"e40",af:"e23",g:"小5",u:"図形の角",t:"四角形の 角の和",f:"四角形の 4つの 角の 和 ＝ 360°（三角形 2つ分）",s:[],m:"四角形は 三角形 2つ",
+q:[["四角形の 3つの 角が 80°・70°・110°。のこりの 角は？","100°","80°","260°","180°","360 − 260"],["五角形の 角の 和は？","540°","360°","720°","450°","三角形 3つ分"]]},
+{id:"e41",af:"e40",g:"小5",u:"合同",t:"合同な 図形",f:"合同 ＝ ぴったり 重なる 形。対応する 辺の 長さ と 角の 大きさ は 等しい",s:[],m:"重なる 所を 対応で さがす",
+q:[["三角形 ABC と DEF が 合同で、AB ＝ 5cm。DE は？","5cm","10cm","7cm","わからない","A↔D、B↔E"],["合同な 図形で 等しいのは？","対応する 辺と 角","面積 だけ","角 だけ","辺 だけ","ぴったり 重なる"]]},
+{id:"e42",af:"e11",g:"小5",u:"正多角形",t:"正多角形",f:"正n角形の 中心の 角 ＝ 360° ÷ n。1つの 角 ＝ 180° − 360° ÷ n",s:[],m:"中心を 等分",
+q:[["正六角形の 中心の 角（中心から 2つの 頂点を 見る 角）は？","60°","120°","36°","90°","360 ÷ 6"],["正六角形の 1つの 角は？","120°","60°","108°","135°","180 − 60"]]},
+{id:"e43",af:"e17",g:"小5",u:"割合",t:"帯グラフと 円グラフ（百分率）",f:"百分率：全体を 100% と した 割合。人数 ＝ 全体 × 割合、円グラフの 角 ＝ 360° × 割合",s:[],m:"% は 100 で わって かける",
+q:[["40人の 40% は 何人？","16人","40人","10人","4人","40 × 0.4"],["円グラフで 25% の 部分の 角は？","90°","25°","100°","45°","360 × 0.25"]]},
+{id:"e44",af:"e22",g:"小6",u:"文字と式",t:"文字を 使った 式",f:"わからない 数を x と 書く：x × 4 ＝ y。x が 決まると y も 決まる",s:[],m:"x は 数の 入れもの",
+q:[["1冊 x円の ノート 4冊で y円。x ＝ 120 の とき y は？","480","124","30","4120","120 × 4"],["x × 3 ＋ 5 ＝ 20 の x は？","5","15","25","3","20 − 5 ＝ 15、15 ÷ 3"]]},
+{id:"e45",af:"e44",g:"小6",u:"対称",t:"線対称と 点対称",f:"線対称：折ると 重なる（対応する 点を 結ぶ 線は 軸と 垂直、軸で 2等分）。点対称：180° 回すと 重なる（対応する 点を 結ぶ 線は 中心で 2等分）",s:[],m:"折って 重なる・回して 重なる",
+q:[["線対称な 図形で、点A から 対称の 軸まで 3cm。A と 対応する 点 A' の きょりは？","6cm","3cm","9cm","1.5cm","軸で 2等分"],["正六角形の 対称の 軸は 何本？","6本","3本","2本","12本","正n角形は n本"]]},
+{id:"e46",af:"e45",g:"小6",u:"拡大図と縮図",t:"拡大図・縮図と 縮尺",f:"拡大図・縮図：辺の 長さは 全部 同じ 倍、角は 同じ。縮尺 1：25000 なら 地図の 1cm は 実さいの 25000cm ＝ 250m",s:[],m:"辺は 倍、角は そのまま",
+q:[["辺 3cm の 三角形の 2倍の 拡大図。対応する 辺は？","6cm","5cm","9cm","3cm","全部 2倍"],["縮尺 1：25000 の 地図で 4cm は 実さい 何m？","1000m","100000m","100m","250m","4 × 25000 ＝ 100000cm"]]},
+{id:"e47",af:"e24",g:"小6",u:"場合の数",t:"並べ方と 組み合わせ",f:"4人の 並び方 ＝ 4 × 3 × 2 × 1 ＝ 24通り（樹形図）。2つを 選ぶ 組み合わせ ＝ 並び方 ÷ 2",s:[],m:"1番目は 4通り、2番目は 3通り…",
+q:[["3人（A・B・C）の 並び方は？","6通り","3通り","9通り","27通り","3 × 2 × 1"],["4チームの 総当たり戦の 試合数は？","6試合","12試合","16試合","4試合","4 × 3 ÷ 2"]]},
+{id:"e48",af:"e47",g:"小6",u:"データの調べ方",t:"度数分布表と 柱状グラフ",f:"階級 ＝ データを 区切った はんい、度数 ＝ その 階級に 入る 数。柱状グラフ（ヒストグラム）は 度数を 柱で 表す",s:[],m:"区切って 数える",
+q:[["「20 以上 25 未満」の 階級に 入る 数は？","22","25","19","20未満","25 は 入らない"],["柱の 度数 2・5・8・4・1。全体で 何人？","20人","8人","5人","18人","全部 たす"]]},
+];
+
 /* しくみ（2026-12-25 全面書き直し）：具体的な数から・1ステップ1つ・途中を飛ばさない・言葉は図で
    [文, 図の名前]。図の名前が FIGI にあれば「さわって動かす図」 */
 const HOW = {
@@ -4525,6 +4820,69 @@ h611: [["f(x) ＝ 2x ＋ 1 は「«×2» して «＋1»」。答えから 元�
 h612: [["y ＝ x² の 0〜1 の 面積を、細い 長方形で 近づける。はば [[1||n]] の 長方形を n本、右はしの 高さで 立てる。", ["calc", ["k本目の 高さ ＝ ([[k||n]])²", ""], ["面積の 合計 ＝ [[1||n]] × {([[1||n]])² ＋ ([[2||n]])² ＋ … ＋ ([[n||n]])²}", "はば × 高さ を たす"]], "riem5"],
  ["Σ の 公式で 計算する。", ["calc", ["＝ [[1||n³]] × (1² ＋ 2² ＋ … ＋ n²)", ""], ["＝ [[1||n³]] × [[n(n＋1)(2n＋1)||6]]", "Σk² の 公式"], ["＝ [[(n＋1)(2n＋1)||6n²]]", ""], ["n → ∞ で [[2||6]] ＝ [[1||3]]", "n² の 係数 だけ のこる"]], "riem20"],
  ["本数を 無限に ふやした 長方形の 合計が 積分。だから 次の 式が 成り立つ（区分求積法）。", ["calc", ["lim_{n→∞} [[1||n]] Σ_{k＝1}^{n} f([[k||n]]) ＝ ∫_{0}^{1} f(x) dx", ""], ["たしかめ：∫_{0}^{1} x² dx ＝ [[1||3]]", "上と 同じ"]], "riem20"]],
+});
+
+/* 第13版：足りない単元（小学校）のしくみ */
+Object.assign(HOW, {
+e26: [["27 ＋ 15 を ブロックで 考える。«27» は 十の棒 2本と ばら 7こ、‹15› は 十の棒 1本と ばら 5こ。", "pv1"],
+ ["ばらを 合わせると 7 ＋ 5 ＝ 12こ。ばらが 〔10こ〕 そろったら、十の棒 1本に とりかえる。これが「くり上がり」。", ["calc", ["一の位：7 ＋ 5 ＝ 12", "10こ で 十の棒 1本"], ["十の棒：2 ＋ 1 ＋ 〔1〕 ＝ 4本", "くり上がった 1本"], ["ばら 2こ → 42", ""]], "pv2"],
+ ["筆算では、位を たてに そろえて 一の位から 計算する。くり上がりの 〔1〕 は 十の位の 上に 小さく 書く。", ["calc", ["27 ＋ 15 ＝ 42", ""]], "pv3"],
+ ["ひき算で 一の位が ひけない ときは、十の位から 1 かりて ばら 10こに くずす（くり下がり）。", ["calc", ["52 − 17：2 から 7 は ひけない", ""], ["十の位を 〔1〕 かりて 12 − 7 ＝ 5", ""], ["十の位は 〔4〕 − 1 ＝ 3 → 35", "かした ので 5 が 4 に"]], "pv4"]],
+e27: [["ものさしの 1cm を 10こに 分けた 1つ分が «1mm»。", ["calc", ["1cm ＝ 10mm", ""]], "ruler"],
+ ["1m は 1cm の 100こ分。長い 長さは «m» と ‹cm› を 組み合わせて 表す。", ["calc", ["2m 35cm ＝ «200cm» ＋ ‹35cm›", "1m ＝ 100cm"], ["＝ 235cm", ""]], "meter"],
+ ["かさは ‹1L› の ますに 1dL の ますで 10はい 入る。1dL は 100mL。", ["calc", ["1L ＝ 10dL ＝ 1000mL", ""], ["1L 3dL ＝ 10dL ＋ 3dL ＝ 13dL", ""]], "liter"]],
+e28: [["時計の «長い はり» は 1周で 60分、‹短い はり› は 1周で 12時間。", ["calc", ["1時間 ＝ 60分", ""], ["1日 ＝ 24時間", "短い はりが 2周"]], "clock1"],
+ ["「時こく」は ある しゅんかん（8時40分）、「時間」は 2つの 時こくの 間の 長さ。間の 時間は ちょうどの 時こく（9時）で 区切って 数える。", ["calc", ["8時40分 → 9時：〔20分〕", "60 − 40"], ["9時 → 9時10分：〔10分〕", ""], ["あわせて 30分", ""]], "tline1"]],
+e29: [["1 を 10こに 分けた 1つ分を 〔0.1〕 と 書く（れい点一）。0.1 が 3こで 0.3。", ["calc", ["0.1 × 10 ＝ 1", ""]], "dec1"],
+ ["2.3 は 0.1 が «23こ»、1.5 は 0.1 が ‹15こ›。たし算は 0.1 が いくつ あるか 数えれば よい。", ["calc", ["«23こ» ＋ ‹15こ› ＝ 38こ", ""], ["0.1 が 38こ ＝ 3.8", ""]], "dec2"],
+ ["筆算では 〔小数点を たてに そろえる〕。そうすると 同じ 位どうしが たてに ならぶ。", ["calc", ["2.3 ＋ 1.5 ＝ 3.8", ""]], "dec2"]],
+e30: [["1 を 5つに 同じ 大きさに 分けた 1つ分が [[1||5]]。その «2つ分» が [[2||5]]。下の数（分母）は いくつに 分けたか、上の数（分子）は いくつ 分か。", "frac5"],
+ ["[[2||5]] ＋ [[1||5]] は、[[1||5]] の かけらが «2こ» と ‹1こ›。合わせて 〔3こ〕 なので [[3||5]]。", ["calc", ["[[2||5]] ＋ [[1||5]] ＝ [[3||5]]", ""]], "fracadd"],
+ ["分母を たさないのは、かけらの 大きさ（[[1||5]]）は 変わらない から。変わるのは かけらの 数（分子）だけ。", ["calc", ["[[4||5]] − [[1||5]] ＝ [[3||5]]", "ひき算も 同じ"]], "fracadd"]],
+e31: [["重さは g（グラム）と kg（キログラム）。«1kg» は 1000g。", ["calc", ["1kg 200g ＝ 1000g ＋ 200g ＝ 1200g", ""]], "kg1"],
+ ["k（キロ）が つくと 1000倍。km も 同じ しくみ。", ["calc", ["1km ＝ 1000m", ""], ["1t ＝ 1000kg", ""], ["2km 50m ＝ 2000m ＋ 50m ＝ 2050m", ""]], "km1"]],
+e32: [["ぼうグラフは、まず 〔1目もりの 大きさ〕 を 読む。この グラフは 1目もり 5。ねこは 5目もり → «25»。", ["calc", ["5 × 5 ＝ 25", "目もりの 数 × 1目もり"]], "bar1"],
+ ["折れ線グラフは 変わり方を 見る グラフ。線の かたむきが 〔急な 所〕 ほど、大きく 変わって いる。", ["calc", ["10時 → 11時：10 → 15（＋5）", "いちばん 急"], ["11時 → 12時：15 → 19（＋4）", ""]], "line1"]],
+e33: [["3468 を 千の位までの がい数に する。3000 と 4000 の どちらに 近いかを 見る。まん中は 3500。", ["calc", ["すぐ下の 百の位が «4»", "0〜4 は 切り捨て"], ["→ 3000", ""]], "round1"],
+ ["百の位までに するときは、すぐ下の 十の位を 見る。", ["calc", ["十の位が ‹6›", "5〜9 は 切り上げ"], ["→ 3500", ""]], "round2"]],
+e34: [["角の 大きさは 辺の 開き ぐあい。ぐるっと «1回転» で 360°、‹半回転› で 180°、〔直角〕 は 90°。", ["calc", ["360 ÷ 2 ＝ 180", ""], ["180 ÷ 2 ＝ 90", ""]], "turn"],
+ ["分度器は 中心を 角の 頂点に、0 の 線を 1つの 辺に 合わせて、もう1つの 辺の 目もりを 読む。", "protr"],
+ ["一直線は 180°。だから 一直線を 2つに 分けると、«片方» ＋ ‹もう片方› ＝ 180°。", ["calc", ["180 − 130 ＝ 50", ""]], "ang130"],
+ ["時計の 長い はりは 60分で 360°。1分では 6° 回る。", ["calc", ["360 ÷ 60 ＝ 6", ""], ["15分：15 × 6 ＝ 90°", ""]], "clk15"]],
+e35: [["2本の 直線が 直角に 交わるとき「垂直」。1本の 直線に 垂直な 2本の 直線は «平行»。平行な 2本の 直線は 〔はばが どこでも 同じ〕 で、どこまで 行っても 交わらない。", "para1"],
+ ["平行な 辺の 組が 1組 あるのが «台形»、2組 あるのが ‹平行四辺形›。", "quad4"],
+ ["平行四辺形の となり合う 角は、平行線の 間に できる 角 なので «70°» ＋ ‹110°› ＝ 180°。", ["calc", ["180 − 70 ＝ 110", ""]], "pgram1"],
+ ["ひし形は 4つの 辺が ‹同じ 長さ› の 四角形。", ["calc", ["まわり ＝ 6 × 4 ＝ 24cm", ""]], "rhombus"]],
+e36: [["広い 土地では 〔1a（アール）〕＝ 1辺 10m の 正方形 ＝ 100m² を 使う。", ["calc", ["10 × 10 ＝ 100m²", ""], ["30m × 50m：10m の マスが 3 × 5 ＝ 15こ → 15a", ""]], "are"],
+ ["もっと 広い ときは ‹1ha（ヘクタール）›＝ 1辺 100m の 正方形。1a の マスが 10 × 10 ＝ 100こ 入る。", ["calc", ["1ha ＝ 10000m² ＝ 100a", ""], ["1km² ＝ 1000m × 1000m ＝ 1000000m²", ""]], "hect"]],
+e37: [["直方体は 長方形 6まいで かこまれた 形。面 6・辺 12・頂点 8。", ["calc", ["面 6、辺 12、頂点 8", ""]], "cub1"],
+ ["同じ 長さの 辺が 4本ずつ ある。だから 辺の 長さの 合計は («たて» ＋ ‹よこ› ＋ 〔高さ〕) × 4。", ["calc", ["(4 ＋ 3 ＋ 2) × 4 ＝ 36cm", ""]], "cub2"],
+ ["切り開いて 平らに した 図が 展開図。さいころの 展開図では 1つ とばした 面が 向かい合い、〔向かい合う 面の 和は 7〕。", ["calc", ["1 と 6、2 と 5、3 と 4", ""]], "net1"]],
+e38: [["たて 1.4m、よこ 2.3m の 面積を 考える。0.1m の マスで 区切ると、1マスは 0.01m²。マスは 23 × 14 ＝ 322こ。", ["calc", ["322 × 0.01 ＝ 3.22m²", ""]], "decarea"],
+ ["だから 計算は、小数点を とって 整数で かけ、あとで 小数点を つける。«2.3» と ‹1.4› を それぞれ 10倍 したので、さいごに 〔100で わる〕。", ["calc", ["23 × 14 ＝ 322", ""], ["小数点の 右の けた数 1 ＋ 1 ＝ 2", ""], ["→ 3.22", ""]], "dmul1"],
+ ["わり算は、わる数と わられる数を 両方 10倍 しても 答えが 変わらない。わる数を 整数に して 計算する。", ["calc", ["4.2 ÷ 0.6 ＝ 42 ÷ 6 ＝ 7", ""]], "ddiv1"]],
+e39: [["[[2||4]] と [[1||2]] は 同じ 長さ。分母と 分子を 同じ 数で わって かんたんに するのが「約分」。", ["calc", ["[[2||4]] ＝ [[2 ÷ 2||4 ÷ 2]] ＝ [[1||2]]", ""]], "yaku"],
+ ["[[1||2]] と [[1||3]] は かけらの 大きさが ちがうので そのままでは たせない。両方を 〔6こ〕 に 分けると 同じ 大きさに なる（通分）。", ["calc", ["[[1||2]] ＝ [[3||6]]", "分母・分子 × 3"], ["[[1||3]] ＝ [[2||6]]", "分母・分子 × 2"], ["[[3||6]] ＋ [[2||6]] ＝ [[5||6]]", ""]], "tsubun"]],
+e40: [["四角形に 対角線を 1本 ひくと 〔三角形 2つ〕 に 分かれる。三角形の 角の 和は 180°。", ["calc", ["180 × 2 ＝ 360°", ""], ["360 − (80 ＋ 70 ＋ 110) ＝ 100°", ""]], "quadang"],
+ ["五角形は 三角形 3つ、六角形は 4つ に 分かれる。", ["calc", ["五角形：180 × 3 ＝ 540°", ""], ["六角形：180 × 4 ＝ 720°", ""]], "pent3"]],
+e41: [["«三角形 ABC» と ‹三角形 DEF› は、うら返して 重ねると ぴったり 重なる。このような 形を「合同」という。", "cong1"],
+ ["重なる 点どうし（A↔D、B↔E、C↔F）を「対応する 点」という。対応する 辺の 長さ、対応する 角の 大きさは 等しい。", ["calc", ["AB ＝ DE ＝ 7cm", ""], ["角A ＝ 角D ＝ 60°", ""]], "cong1"]],
+e42: [["辺の 長さが 全部 同じで、角の 大きさも 全部 同じ 多角形が「正多角形」。中心から 頂点へ 線を ひくと、まわり 360° が n等分 される。", ["calc", ["正六角形：360 ÷ 6 ＝ «60°»", ""]], "rp6c"],
+ ["中心の 三角形は 二等辺三角形。1つの 角は 180 から 中心の 角を ひいた 大きさ。", ["calc", ["180 − 60 ＝ ‹120°›", "正六角形"], ["正n角形：180 − 360 ÷ n", ""]], "rp6i"]],
+e43: [["帯グラフは 全体を 100% と して、割合の 大きさを 長さで 表す。人数 ＝ 全体 × 割合。", ["calc", ["40% ＝ 0.4", "100で わる"], ["40人 × 0.4 ＝ 16人", ""]], "band1"],
+ ["円グラフは 割合を 角の 大きさで 表す。円の まわりは 360°。", ["calc", ["40%：360 × 0.4 ＝ 144°", ""], ["25%：360 × 0.25 ＝ 90°", ""]], "pie1"]],
+e44: [["ねだんが わからない ノートを «x» と 書く。4冊 なら x × 4。代金を y と すると x × 4 ＝ y。", "moji1"],
+ ["x に 数を 入れると y が 決まる。", ["calc", ["x ＝ 120：120 × 4 ＝ 480", ""]], "moji2"],
+ ["式から x を 求める ときは、ぎゃくの 計算で もどす。", ["calc", ["x × 3 ＋ 5 ＝ 20", ""], ["x × 3 ＝ 20 − 5 ＝ 15", "＋5 の ぎゃく"], ["x ＝ 15 ÷ 3 ＝ 5", "×3 の ぎゃく"]], "moji3"]],
+e45: [["1本の 直線（〔対称の 軸〕）で 折ると ぴったり 重なる 形が「線対称」。«A» と ‹A'› を 結ぶ 線は 軸と 垂直で、軸で 2等分 される。", ["calc", ["AA' ＝ 3 × 2 ＝ 6cm", ""]], "syml"],
+ ["1つの 点（〔中心 O〕）の まわりに 180° 回すと 重なる 形が「点対称」。«A» と ‹A'› を 結ぶ 線は O を 通り、O で 2等分 される。", ["calc", ["OA ＝ OA'", ""]], "symp"]],
+e46: [["形を 変えずに 大きく した 図が 拡大図。辺の 長さは 全部 同じ 倍、角の 大きさは 同じ。", ["calc", ["3cm × 2 ＝ 6cm", ""], ["4cm × 2 ＝ 8cm", ""]], "enl1"],
+ ["地図は 実さいの 縮図。縮尺 1：25000 は「地図の 1cm が 実さいの 25000cm」。", ["calc", ["4cm × 25000 ＝ 100000cm", ""], ["＝ 1000m", "100cm ＝ 1m"]], "map1"]],
+e47: [["A・B・C の 3人の 並び方を、もれなく 数える ために 枝分かれの 図（樹形図）を かく。«A» が 1番の ときは 2通り。", ["calc", ["1番 3通り × 2番 2通り × 3番 1通り", ""], ["＝ 6通り", ""]], "tree3"],
+ ["4人なら 1番は 4人の だれでも、2番は のこり 3人…。", ["calc", ["4 × 3 × 2 × 1 ＝ 24通り", ""]], "tree4"],
+ ["2つを 選ぶ だけ（順番なし）なら、A対B と B対A は 同じ。表の ななめより 上だけ 数える。", ["calc", ["4 × 3 ÷ 2 ＝ 6試合", "並び方 ÷ 2"]], "league4"]],
+e48: [["テストの 点数などの データを、20〜25、25〜30 のように 区切る。区切りを「階級」、その 中の 数を「度数」という。", ["calc", ["「20 以上 25 未満」：20 は 入る、25 は 入らない", ""]], "hist1"],
+ ["度数を 柱の 高さで 表した グラフが 柱状グラフ（ヒストグラム）。「35 以上」の 人数は 右の 柱を たす。", ["calc", ["4 ＋ 1 ＝ 5人", ""]], "hist2"]],
 });
 
 /* 問題集（公文式：数字を変えて何枚も・しくみ問題つき・ていねいな解説） */
@@ -6003,6 +6361,131 @@ const DF = (() => {
       return S(340, 200, s + Fn(x => x ** p, 0, 1.1, g.X, g.Y, -1, 1.12, P, 3) + T(g.X(0.05), g.Y(1.05), `y ＝ x${p === 1 ? "" : "²³⁴"[p - 2]}・${n}本`, P, 10, "start")); });
 })();
 
+/* 小学校 足りない単元の問題集（問いの図・解説の図つき）。図は figs3a.js の FH.E */
+(() => {
+  const { ri, pick } = DR.U; const E = FH.E, gcd = E.gcd0;
+  const add = (id, k, s, f) => { DR.G[id] = { k, s }; DF[id] = f; };
+  const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+
+  /* e26 位取りと筆算 */
+  add("e26", () => { let a, b; do { a = ri(12, 68); b = ri(11, 29); } while (a % 10 + b % 10 < 10 || a + b > 99); return { v: { a, b, op: "+" }, q: `${a} ＋ ${b} は？`, a: String(a + b), ex: [[`図：一の位 ${a % 10} ＋ ${b % 10} ＝ ${a % 10 + b % 10} → 〔10こで 十の位へ 1〕`, "くり上がり"], [`十の位：${Math.floor(a / 10)} ＋ ${Math.floor(b / 10)} ＋ 〔1〕 ＝ ${Math.floor((a + b) / 10)}`, ""], [`答え ${a + b}`, ""]] }; },
+    () => { let a, b; do { a = ri(31, 95); b = ri(12, 29); } while (a % 10 >= b % 10 || a - b < 10); return { v: { a, b, op: "-" }, q: `${a} − ${b} は？`, a: String(a - b), ex: [[`図：一の位 ${a % 10} から ${b % 10} は ひけない → 十の位から 〔1〕 かりる`, "くり下がり"], [`${a % 10 + 10} − ${b % 10} ＝ ${a % 10 + 10 - b % 10}`, "一の位"], [`十の位：${Math.floor(a / 10) - 1} − ${Math.floor(b / 10)} ＝ ${Math.floor(a / 10) - 1 - Math.floor(b / 10)} → ${a - b}`, "かした ので 1 へる"]] }; },
+    (v, k, side) => side === "x" ? E.hissan(v.a, v.b, v.op, "x") : E.pv(v.a, v.b, v.op, "q"));
+
+  /* e27 長さと かさ */
+  add("e27", () => { const m = ri(1, 4), c = ri(5, 95); return { v: { nB: m, nS: c, big: "m", small: "cm", per: 100 }, q: `${m}m ${c}cm は 何cm？`, a: String(m * 100 + c), u: "cm", ex: [[`図：«1m ＝ 100cm» が ${m}こ と ‹${c}cm›`, ""], [`${m} × 100 ＋ ${c} ＝ ${m * 100 + c}`, ""]] }; },
+    () => { const w = pick(["dL", "mL"]), L0 = ri(1, 3), x = w === "dL" ? ri(1, 9) : ri(1, 9) * 100; return { v: { nB: L0, nS: x, big: "L", small: w, per: w === "dL" ? 10 : 1000 }, q: `${L0}L ${x}${w} は 何${w}？`, a: String(L0 * (w === "dL" ? 10 : 1000) + x), u: w, ex: [[`図：«1L ＝ ${w === "dL" ? 10 : 1000}${w}» が ${L0}こ と ‹${x}${w}›`, ""], [`${L0} × ${w === "dL" ? 10 : 1000} ＋ ${x} ＝ ${L0 * (w === "dL" ? 10 : 1000) + x}`, ""]] }; },
+    (v, k, side) => E.ubar(v.nB, v.nS, v.big, v.small, v.per, side));
+
+  /* e28 時こくと 時間 */
+  add("e28", () => { const h = ri(7, 10), m1 = 5 * ri(6, 11), m2 = 5 * ri(1, 8), d = 60 - m1 + m2; return { v: { h, m1, m2 }, q: `${h}時${m1}分 から ${h + 1}時${m2}分 まで 何分？`, a: String(d), u: "分", ex: [[`図：ちょうどの ${h + 1}時で 区切る`, ""], [`${h}時${m1}分 → ${h + 1}時：〔${60 - m1}分〕`, "60 − " + m1], [`${h + 1}時 → ${h + 1}時${m2}分：〔${m2}分〕、あわせて ${d}分`, ""]] }; },
+    () => { const h = ri(1, 3), m = 5 * ri(1, 11); return { v: { h, m1: 0, m2: 0, conv: [h, m] }, q: `${h}時間${m}分 は 何分？`, a: String(h * 60 + m), u: "分", ex: [[`図：«1時間 ＝ 60分»`, "長い はり 1周"], [`${h} × 60 ＋ ${m} ＝ ${h * 60 + m}`, ""]] }; },
+    (v, k, side) => v.conv ? E.ubar(v.conv[0], v.conv[1], "時間", "分", 60, side) : E.tline(v.h, v.m1, v.h + 1, v.m2, side));
+
+  /* e29 小数 */
+  add("e29", () => { let a, b; do { a = ri(3, 49); b = ri(3, 49); } while (a + b > 99 || a % 10 === 0 || b % 10 === 0); return { v: { a, b }, q: `${(a / 10).toFixed(1)} ＋ ${(b / 10).toFixed(1)} は？`, a: String(r1((a + b) / 10)), ex: [[`図：0.1 が «${a}こ» と ‹${b}こ›`, "小数点を そろえる"], [`${a} ＋ ${b} ＝ ${a + b}こ`, ""], [`0.1 が ${a + b}こ ＝ ${r1((a + b) / 10)}`, ""]] }; },
+    () => { const n = ri(11, 69); return { v: { a: n, b: 0, one: 1 }, q: `0.1 が ${n}こ で いくつ？`, a: String(r1(n / 10)), ex: [[`図：0.1 が 10こで 1`, ""], [`${n}こ ＝ 10こ × ${Math.floor(n / 10)} ＋ ${n % 10}こ`, ""], [`＝ ${r1(n / 10)}`, ""]] }; },
+    (v, k, side) => v.one ? E.tenths(v.a, 0, side, 1) : side === "x" ? E.tenths(v.a, v.b, "x") : E.dcol(v.a / 10, v.b / 10, "q"));
+
+  /* e30 分数（分母が 同じ） */
+  add("e30", () => { const n = pick([5, 7, 9, 11]), a = ri(1, n - 2), b = ri(1, n - 1 - a); return { v: { n, a, b, op: "+" }, q: `[[${a}||${n}]] ＋ [[${b}||${n}]] は？（分数は ○/${n} の 形で）`, a: `${a + b}/${n}`, ex: [[`図：[[1||${n}]] の かけらが «${a}こ» ＋ ‹${b}こ›`, "分母は そのまま"], [`＝ 〔${a + b}こ〕 → [[${a + b}||${n}]]`, ""]] }; },
+    () => { const n = pick([5, 7, 9, 11]), a = ri(3, n - 1), b = ri(1, a - 1); return { v: { n, a, b, op: "-" }, q: `[[${a}||${n}]] − [[${b}||${n}]] は？（分数は ○/${n} の 形で）`, a: `${a - b}/${n}`, ex: [[`図：[[1||${n}]] の かけら «${a}こ» から ‹${b}こ› とる`, ""], [`のこり 〔${a - b}こ〕 → [[${a - b}||${n}]]`, ""]] }; },
+    (v, k, side) => E.fbar(v.n, v.a, v.b, v.op, side));
+
+  /* e31 重さと km */
+  add("e31", () => { const k0 = ri(1, 4), g = ri(1, 9) * pick([100, 10]); return { v: { nB: k0, nS: g, big: "kg", small: "g", per: 1000 }, q: `${k0}kg ${g}g は 何g？`, a: String(k0 * 1000 + g), u: "g", ex: [[`図：«1kg ＝ 1000g» が ${k0}こ と ‹${g}g›`, ""], [`${k0} × 1000 ＋ ${g} ＝ ${k0 * 1000 + g}`, ""]] }; },
+    () => { const k0 = ri(1, 5), m = pick([50, 80, 200, 350, 600]); return { v: { nB: k0, nS: m, big: "km", small: "m", per: 1000 }, q: `${k0}km ${m}m は 何m？`, a: String(k0 * 1000 + m), u: "m", ex: [[`図：«1km ＝ 1000m» が ${k0}こ と ‹${m}m›`, ""], [`${k0} × 1000 ＋ ${m} ＝ ${k0 * 1000 + m}`, ""]] }; },
+    (v, k, side) => E.ubar(v.nB, v.nS, v.big, v.small, v.per, side));
+
+  /* e32 グラフ */
+  const LB4 = ["犬", "ねこ", "鳥", "魚"];
+  add("e32", () => { const sc = pick([2, 5, 10]), vals = [0, 0, 0, 0].map(() => sc * ri(2, 8) + (Math.random() < 0.3 ? sc / 2 : 0)), i = ri(0, 3); return { v: { vals, sc, i }, q: `ぼうグラフで ${LB4[i]} は 何人？（1目もり ${sc}人）`, a: String(vals[i]), u: "人", ex: [[`図：〔1目もり ＝ ${sc}人〕`, "まず 目もりを 読む"], [`${LB4[i]} は ${vals[i] / sc}目もり → ${sc} × ${vals[i] / sc} ＝ ${vals[i]}`, ""]] }; },
+    () => { const h0 = 9, d = [1, 2, 3, 4, 5].map(() => ri(0, 4)), j = ri(0, 4); d[j] = 6; const vals = [ri(5, 10)]; d.forEach(x => vals.push(vals[vals.length - 1] + x)); return { v: { vals, h0, lg: 1 }, q: `気温の 折れ線グラフ。いちばん 大きく 上がったのは 何時から 1時間？（何時 から を 答える）`, a: String(h0 + j), u: "時", ex: [[`図：かたむきが 〔いちばん 急〕 な 所`, ""], [`${h0 + j}時 → ${h0 + j + 1}時：${vals[j]}° → ${vals[j + 1]}°（＋6）`, "ほかは ＋4 まで"]] }; },
+    (v, k, side) => v.lg ? E.lineg(v.vals, v.h0, side).svg : E.bars(v.vals, LB4, v.sc, v.i, side));
+
+  /* e33 四捨五入 */
+  add("e33", () => { const pl = pick([1000, 100]), n = pl === 1000 ? ri(1100, 9899) : ri(110, 989) * 10 + ri(0, 9); const lo = Math.floor(n / pl) * pl, up = n - lo >= pl / 2, d = Math.floor((n % pl) / (pl / 10)); return { v: { n, pl }, q: `${n} を 四捨五入して ${pl === 1000 ? "千" : "百"}の位までの がい数に すると？`, a: String(up ? lo + pl : lo), ex: [[`図：すぐ下の ${pl === 1000 ? "百" : "十"}の位は ${d}`, up ? "5〜9 は 切り上げ" : "0〜4 は 切り捨て"], [`→ ${up ? lo + pl : lo}`, ""]] }; },
+    () => { const c = ri(2, 9) * 100; return { v: { n: c - 50, pl: 100, mn: c }, q: `四捨五入して 百の位までの がい数に すると ${c} に なる 整数の うち、いちばん 小さい 数は？`, a: String(c - 50), ex: [[`図：${c - 100} と ${c} の 〔まん中 ${c - 50}〕 から 上が ${c} に なる`, ""], [`十の位が 5 → 切り上げ：${c - 50}`, `${c - 51} は 切り捨て`]] }; },
+    (v, k, side) => E.round(v.n, v.pl, side));
+
+  /* e34 角 */
+  add("e34", () => { const a = ri(25, 155); return { v: { a, m: 0 }, q: `一直線の 角を 2つに 分けた。片方が ${a}° の とき、もう片方は？`, a: String(180 - a), u: "°", ex: [[`図：一直線 ＝ 〔180°〕`, ""], [`180 − ${a} ＝ ${180 - a}`, ""]] }; },
+    () => { const m = pick([5, 10, 15, 20, 25, 30, 40, 45, 50]); return { v: { a: 0, m }, q: `時計の 長い はりが ${m}分で 回る 角は？`, a: String(m * 6), u: "°", ex: [[`図：60分で 1回転 ＝ 360°`, ""], [`1分で 360 ÷ 60 ＝ 6°`, ""], [`${m} × 6 ＝ ${m * 6}`, ""]] }; },
+    (v, k, side) => v.m ? E.clockang(v.m, side) : E.ang(v.a, side, "line"));
+
+  /* e35 垂直・平行と 四角形 */
+  add("e35", () => { const a = 5 * ri(8, 16); return { v: { a }, q: `平行四辺形の 1つの 角が ${a}°。となりの 角は？`, a: String(180 - a), u: "°", ex: [[`図：となり合う 角の 和 ＝ 〔180°〕`, ""], [`180 − ${a} ＝ ${180 - a}`, ""]] }; },
+    () => { const sd = ri(3, 12); return { v: { a: 60, sd, rh: 1 }, q: `1辺 ${sd}cm の ひし形の まわりの 長さは？`, a: String(sd * 4), u: "cm", ex: [[`図：ひし形は ‹4つの 辺が 同じ 長さ›`, ""], [`${sd} × 4 ＝ ${sd * 4}`, ""]] }; },
+    (v, k, side) => E.pgram(v.a, v.sd, side, v.rh ? "rh" : ""));
+
+  /* e36 面積の たんい */
+  add("e36", () => { const w = 10 * ri(2, 9), h = 10 * ri(2, 6); return { v: { w, h, cell: 10 }, q: `たて ${h}m、よこ ${w}m の 畑は 何a？`, a: String(w * h / 100), u: "a", ex: [[`図：«1a ＝ 10m × 10m»`, ""], [`10m の マスが ${w / 10} × ${h / 10} ＝ ${w * h / 100}こ`, ""]] }; },
+    () => { const w = 100 * ri(2, 6), h = 100 * ri(1, 4); return { v: { w, h, cell: 100 }, q: `たて ${h}m、よこ ${w}m の 土地は 何ha？`, a: String(w * h / 10000), u: "ha", ex: [[`図：«1ha ＝ 100m × 100m»`, ""], [`100m の マスが ${w / 100} × ${h / 100} ＝ ${w * h / 10000}こ`, ""]] }; },
+    (v, k, side) => E.area(v.w, v.h, v.cell, side));
+
+  /* e37 直方体・さいころ */
+  add("e37", () => { const a = ri(3, 8), b = ri(2, 6), c = ri(2, 6); return { v: { a, b, c }, q: `たて ${b}cm・よこ ${a}cm・高さ ${c}cm の 直方体。辺の 長さを 全部 たすと？`, a: String(4 * (a + b + c)), u: "cm", ex: [[`図：同じ 長さの 辺が 4本ずつ`, ""], [`(${a} ＋ ${b} ＋ ${c}) × 4 ＝ ${4 * (a + b + c)}`, ""]] }; },
+    () => { const n = ri(1, 6); return { v: { n, dice: 1 }, q: `さいころの 展開図。${n} の 向かいの 面の 数は？`, a: String(7 - n), ex: [[`図：〔向かい合う 面の 和 ＝ 7〕`, "1つ とばしの 面"], [`7 − ${n} ＝ ${7 - n}`, ""]] }; },
+    (v, k, side) => v.dice ? E.dice(v.n, side) : E.cub(v.a, v.b, v.c, side));
+
+  /* e38 小数の かけ算・わり算 */
+  add("e38", () => { const a = ri(11, 49) / 10, b = ri(11, 29) / 10; return { v: { a, b }, q: `${a} × ${b} は？`, a: String(r2(a * b)), ex: [[`図：両方 10倍 → ${Math.round(a * 10)} × ${Math.round(b * 10)} ＝ ${Math.round(a * 10) * Math.round(b * 10)}`, ""], [`10倍を 2回 → 〔÷100〕`, "小数点の 右の けた数 1 ＋ 1"], [`${r2(a * b)}`, ""]] }; },
+    () => { const b = ri(2, 9) / 10, q = ri(2, 9), a = r1(b * q); return { v: { a, b, dv: 1 }, q: `${a} ÷ ${b} は？`, a: String(q), ex: [[`図：〔両方 ×10〕 しても 答えは 同じ`, ""], [`${r1(a * 10)} ÷ ${r1(b * 10)} ＝ ${q}`, ""]] }; },
+    (v, k, side) => v.dv ? E.ddiv(v.a, v.b, side) : E.dmul(v.a, v.b, side));
+
+  /* e39 約分・通分 */
+  add("e39", () => { const [b, d] = pick([[2, 3], [2, 5], [3, 4], [2, 7], [3, 5], [4, 5]]), l = b * d / gcd(b, d); const n = 1 * (l / b) + 1 * (l / d), g = gcd(n, l); return { v: { b, d }, q: `[[1||${b}]] ＋ [[1||${d}]] は？（分数は 2/3 の 形。約分して）`, a: `${n / g}/${l / g}`, ex: [[`図：両方を 〔${l}こ〕 に 分けて かけらを そろえる（通分）`, ""], [`[[${l / b}||${l}]] ＋ [[${l / d}||${l}]] ＝ [[${n}||${l}]]`, ""], g > 1 ? [`約分して [[${n / g}||${l / g}]]`, ""] : [`これ以上 約分 できない`, ""]] }; },
+    () => { const [p, q] = pick([[1, 2], [2, 3], [3, 4], [1, 3], [2, 5], [3, 5]]), k = ri(2, 4); return { v: { b: q, d: q * k, yk: [p, q, k] }, q: `[[${p * k}||${q * k}]] を 約分すると？（分数は 2/3 の 形）`, a: `${p}/${q}`, ex: [[`図：[[${p * k}||${q * k}]] と [[${p}||${q}]] は 同じ 長さ`, ""], [`分母・分子を ${k} で わる`, "同じ 数で わる"], [`[[${p}||${q}]]`, ""]] }; },
+    (v, k, side) => { if (!v.yk) return E.f2bar(v.b, v.d, side); const [p, q, k0] = v.yk, { S, R, Tb, O, LO } = FH; let s = ""; [[q * k0, p * k0, 30], [q, p, 100]].forEach(([n, kk, y], i) => { const u = 240 / n; for (let j = 0; j < n; j++) s += R(r2(60 + j * u), y, r2(u), 34, j < kk ? LO : "#fff", O, 1.4); s += Tb(34, y + 22, i === 1 && side !== "x" ? "?" : `${kk}/${n}`, O, 13); }); return S(340, 150, s); });
+
+  /* e40 四角形の 角 */
+  add("e40", () => { let a, b, c; do { a = 5 * ri(12, 24); b = 5 * ri(12, 24); c = 5 * ri(12, 24); } while (360 - a - b - c < 50 || 360 - a - b - c > 150); return { v: { a, b, c }, q: `四角形の 3つの 角が ${a}°・${b}°・${c}°。のこりの 角は？`, a: String(360 - a - b - c), u: "°", ex: [[`図：対角線で 〔三角形 2つ〕 → 360°`, ""], [`360 − (${a} ＋ ${b} ＋ ${c}) ＝ ${360 - a - b - c}`, ""]] }; },
+    () => { const n = pick([5, 6, 8]); return { v: { a: 90, b: 90, c: 90, n }, q: `${n}角形の 角の 和は？`, a: String(180 * (n - 2)), u: "°", ex: [[`図：1つの 頂点から 対角線を ひくと 三角形 ${n - 2}こ`, ""], [`180 × ${n - 2} ＝ ${180 * (n - 2)}`, ""]] }; },
+    (v, k, side) => v.n ? E.ptri(v.n, side) : E.quad(v.a, v.b, v.c, side));
+
+  /* e41 合同 */
+  add("e41", () => { const ab = ri(6, 9), ac = ri(4, 6), ang = pick([50, 60, 70]), w = pick(["de", "df"]); return { v: { ab, ac, ang, ask: w }, q: `三角形 ABC と DEF は 合同（A↔D、B↔E、C↔F）。AB ＝ ${ab}cm、AC ＝ ${ac}cm の とき ${w === "de" ? "DE" : "DF"} は？`, a: String(w === "de" ? ab : ac), u: "cm", ex: [[`図：うら返して 重ねると ぴったり`, ""], [w === "de" ? `DE は AB と 対応 → ${ab}cm` : `DF は AC と 対応 → ${ac}cm`, "対応する 辺は 等しい"]] }; },
+    () => { const ab = ri(6, 9), ac = ri(4, 6), ang = pick([40, 50, 60, 70]); return { v: { ab, ac, ang, ask: "d" }, q: `三角形 ABC と DEF は 合同（A↔D）。角A ＝ ${ang}° の とき 角D は？`, a: String(ang), u: "°", ex: [[`図：重なる 角どうしが 対応`, ""], [`角D ＝ 角A ＝ ${ang}°`, "対応する 角は 等しい"]] }; },
+    (v, k, side) => E.cong(v.ab, v.ac, v.ang, v.ask, side));
+
+  /* e42 正多角形 */
+  add("e42", () => { const n = pick([3, 4, 5, 6, 8, 9, 10, 12]); return { v: { n, m: "c" }, q: `正${n}角形の 中心の 角（中心から となりの 2つの 頂点を 見る 角）は？`, a: String(360 / n), u: "°", ex: [[`図：〔360° を ${n}こに 分ける〕`, ""], [`360 ÷ ${n} ＝ ${360 / n}`, ""]] }; },
+    () => { const n = pick([3, 4, 5, 6, 8, 9, 10, 12]); return { v: { n, m: "i" }, q: `正${n}角形の 1つの 角は？`, a: String(180 - 360 / n), u: "°", ex: [[`図：中心の 角 «${360 / n}°»、中心の 三角形は 二等辺三角形`, ""], [`180 − ${360 / n} ＝ ${180 - 360 / n}`, ""]] }; },
+    (v, k, side) => E.rpoly(v.n, side, v.m));
+
+  /* e43 帯グラフ・円グラフ */
+  const PS = [[40, 25, 20, 15], [35, 30, 20, 15], [50, 20, 20, 10], [45, 25, 15, 15], [30, 30, 25, 15]];
+  add("e43", () => { const p = pick(PS), tot = pick([20, 40, 60, 80, 200]), i = ri(0, 3); return { v: { p, tot, i }, q: `全体 ${tot}人の 帯グラフ。${LB4[i]} は ${p[i]}%。何人？`, a: String(tot * p[i] / 100), u: "人", ex: [[`図：全体を 100% と した 長さ`, ""], [`${p[i]}% ＝ ${p[i] / 100}`, "100で わる"], [`${tot} × ${p[i] / 100} ＝ ${tot * p[i] / 100}`, ""]] }; },
+    () => { const p = pick(PS), i = ri(0, 3); return { v: { p, i, pie: 1 }, q: `円グラフで ${LB4[i]}（${p[i]}%）の 部分の 角は 何度？`, a: String(r2(3.6 * p[i])), u: "°", ex: [[`図：円の まわり ＝ 360°`, ""], [`360 × ${p[i] / 100} ＝ ${r2(3.6 * p[i])}`, ""]] }; },
+    (v, k, side) => v.pie ? E.pie(v.p, LB4, v.i, side) : E.band(v.p, LB4, v.tot, v.i, side));
+
+  /* e44 文字と式 */
+  add("e44", () => { const x = 10 * ri(6, 25), n = ri(2, 5); return { v: { x, n, c: 0 }, q: `1冊 x円の ノート ${n}冊で y円。x ＝ ${x} の とき y は？`, a: String(x * n), ex: [[`図：x × ${n} ＝ y`, ""], [`${x} × ${n} ＝ ${x * n}`, "x に 入れる"]] }; },
+    () => { const x = ri(2, 12), n = ri(2, 6), c = ri(1, 9); return { v: { x, n, c, sol: 1 }, q: `x × ${n} ＋ ${c} ＝ ${x * n + c} の x は？`, a: String(x), ex: [[`図：x の 箱 ${n}こ と ‹${c}›`, ""], [`x × ${n} ＝ ${x * n + c} − ${c} ＝ ${x * n}`, "＋ の ぎゃく"], [`x ＝ ${x * n} ÷ ${n} ＝ ${x}`, "× の ぎゃく"]] }; },
+    (v, k, side) => E.moji(v.x, v.n, v.c, side, v.sol));
+
+  /* e45 線対称・点対称 */
+  add("e45", () => { const a = ri(2, 5), w = pick(["l", "p"]); return { v: { a, kind: w }, q: w === "l" ? `線対称な 図形。点A から 対称の 軸まで ${a}cm。A と A' の きょりは？` : `点対称な 図形。中心 O から 点A まで ${a}cm。A と A' の きょりは？`, a: String(2 * a), u: "cm", ex: [[w === "l" ? `図：AA' は 〔軸で 2等分〕` : `図：AA' は 〔O を 通り O で 2等分〕`, ""], [`${a} × 2 ＝ ${2 * a}`, ""]] }; },
+    () => { const n = pick([3, 4, 5, 6, 8]); return { v: { n, pol: 1 }, q: `正${n}角形の 対称の 軸は 何本？`, a: String(n), u: "本", ex: [[`図：正${n}角形の 軸`, ""], [`正n角形の 軸は n本 → ${n}本`, n % 2 ? "頂点と 向かいの 辺の まん中を 通る" : "頂点どうし・辺の まん中どうし"]] }; },
+    (v, k, side) => { if (!v.pol) return E.sym(v.a, v.kind, side); const n = v.n, { S, Pg, Ln, L, P, G, A } = FH, cx = 170, cy = 100, r = 80, p = t => [r2(cx + r * Math.cos(t)), r2(cy - r * Math.sin(t))], pts = [...Array(n)].map((_, i) => p(Math.PI / 2 + 2 * Math.PI * i / n)); let s = Pg(pts.map(q => q.join(",")).join(" "), L, P, 2.5);
+      if (side === "x") for (let i = 0; i < n; i++) { const t = Math.PI / 2 + Math.PI * i / n, a1 = p(t), a2 = p(t + Math.PI); s += A(i * 0.15, Ln(r2(cx + 95 * Math.cos(t)), r2(cy - 95 * Math.sin(t)), r2(cx - 95 * Math.cos(t)), r2(cy + 95 * Math.sin(t)), G, 1.5, 'stroke-dasharray="5 4"')); } return S(340, 200, s); });
+
+  /* e46 拡大図・縮図 */
+  add("e46", () => { const a = ri(2, 4), b = ri(3, 5), k = pick([2, 3]), w = Math.random() < 0.5; return { v: { a, b, k }, q: `たて ${a}cm・よこ ${b}cm の 直角三角形の ${k}倍の 拡大図。たての 辺は？`, a: String(a * k), u: "cm", ex: [[`図：〔全部の 辺が ${k}倍〕`, "角は 同じ"], [`${a} × ${k} ＝ ${a * k}`, ""]] }; },
+    () => { const den = pick([10000, 25000, 50000]), cm = ri(2, 8); return { v: { cm, den, mp: 1 }, q: `縮尺 1：${den} の 地図で ${cm}cm は 実さい 何m？`, a: String(cm * den / 100), u: "m", ex: [[`図：地図の 1cm が 実さいの ${den}cm`, ""], [`${cm} × ${den} ＝ ${cm * den}cm`, ""], [`÷100 して ${cm * den / 100}m`, "100cm ＝ 1m"]] }; },
+    (v, k, side) => v.mp ? E.map(v.cm, v.den, side) : E.enl(v.a, v.b, v.k, side));
+
+  /* e47 並べ方・組み合わせ */
+  add("e47", () => { const n = pick([3, 4]); return { v: { n }, q: `${n}人の リレーの 走る 順番は 何通り？`, a: String(n === 3 ? 6 : 24), u: "通り", ex: [[`図：1番目を 決めると 枝分かれ（樹形図）`, ""], [`${n === 3 ? "3 × 2 × 1" : "4 × 3 × 2 × 1"} ＝ ${n === 3 ? 6 : 24}`, "1番 → 2番 → …"]] }; },
+    () => { const n = ri(3, 7); return { v: { n, lg: 1 }, q: `${n}チームの 総当たり戦。試合は 全部で 何試合？`, a: String(n * (n - 1) / 2), u: "試合", ex: [[`図：表の 〔ななめより 上〕 だけ 数える`, "A対B と B対A は 同じ"], [`${n} × ${n - 1} ÷ 2 ＝ ${n * (n - 1) / 2}`, ""]] }; },
+    (v, k, side) => v.lg ? E.league(v.n, side) : E.tree(v.n, side));
+
+  /* e48 度数分布・柱状グラフ */
+  add("e48", () => { const cnts = [ri(1, 3), ri(3, 6), ri(5, 9), ri(2, 6), ri(1, 3)], j = ri(2, 4); return { v: { cnts, j }, q: `柱状グラフ（20点から 5点ずつ）。${20 + j * 5}点 以上の 人は 何人？`, a: String(cnts.slice(j).reduce((p, q) => p + q, 0)), u: "人", ex: [[`図：${20 + j * 5} 以上の 柱を たす`, ""], [`${cnts.slice(j).join(" ＋ ")} ＝ ${cnts.slice(j).reduce((p, q) => p + q, 0)}`, ""]] }; },
+    () => { const cnts = [ri(1, 3), ri(3, 6), ri(5, 9), ri(2, 6), ri(1, 3)]; return { v: { cnts, j: 0 }, q: `柱状グラフの 人数を 全部 たすと 何人？`, a: String(cnts.reduce((p, q) => p + q, 0)), u: "人", ex: [[`図：すべての 柱の 高さを たす`, ""], [`${cnts.join(" ＋ ")} ＝ ${cnts.reduce((p, q) => p + q, 0)}`, ""]] }; },
+    (v, k, side) => E.hist(v.cnts, 20, 5, v.j, side));
+})();
+
 /* 第6版：新しい図を説明の段に入れる（[公式, 段, 入れる場所(1=図 / 2=2つ目の図), 図]） */
 [["e11", 1, 1, "rhom0"], ["e22", 3, 2, "fracdiv2"], ["e23", 3, 2, "quad360"], ["m01", 5, 1, "negneg"], ["m03", 1, 1, "piarea"],
  ["m22", 3, 1, "mmm2"], 
@@ -6010,7 +6493,7 @@ const DF = (() => {
  ["h107", 1, 1, "abcnames"], ["h107", 2, 1, "circR"], ["h607", 1, 1, "chain2"]
 ].forEach(([id, n, k, fig]) => { const st = HOW[id] && HOW[id][n - 1]; if (!st || !FIG[fig]) throw new Error("図の差しこみ先がない: " + id + " " + n + " " + fig); if (k === 1 && Array.isArray(st[1])) throw new Error("計算の段: " + id + " " + n); st[k] = fig; });
 
-const RUBY = {"小": "しょう", "算": "さん", "反対": "はんたい", "来た": "き", "来": "き", "数": "かず", "計算": "けいさん", "同じ": "おな", "同": "おな", "分": "ぶん", "入り": "い", "入": "い", "何回": "なんかい", "書く": "か", "書": "か", "見る": "み", "見": "み", "順番": "じゅんばん", "入れ": "い", "答え": "こた", "答": "こた", "近道": "ちかみち", "何こ": "なん", "何": "なに", "交換": "こうかん", "分け": "わ", "人": "にん", "九九": "くく", "見つ": "み", "商": "しょう", "小さく": "ちい", "以上": "いじょう", "配れ": "くば", "配": "くば", "配っ": "くば", "分配": "ぶんぱい", "円": "えん", "買う": "か", "買": "か", "中の": "なか", "中": "なか", "使う": "つか", "使": "つか", "暗算": "あんざん", "楽": "らく", "倍数": "ばいすう", "約数": "やくすう", "最小公倍数": "さいしょうこうばいすう", "最大公約数": "さいだいこうやくすう", "公倍数": "こうばいすう", "公約数": "こうやくすう", "何倍": "なんばい", "切れ": "き", "切": "き", "両方": "りょうほう", "小さい": "ちい", "共通": "きょうつう", "大きい": "おお", "大": "おお", "最初": "さいしょ", "面積": "めんせき", "長方形": "ちょうほうけい", "辺": "へん", "正方形": "せいほうけい", "入る": "はい", "数え": "かぞ", "高さ": "たか", "高": "たか", "長さ": "なが", "長": "なが", "平行四辺形": "へいこうしへんけい", "底辺": "ていへん", "直角": "ちょっかく", "左": "ひだり", "三角形": "さんかくけい", "切っ": "き", "右": "みぎ", "動か": "うご", "動": "うご", "使わ": "つか", "中に": "なか", "線": "せん", "半分": "はんぶん", "形": "かたち", "合わ": "あ", "合": "あ", "四角": "しかく", "台形": "だいけい", "上底": "じょうてい", "下底": "かてい", "上と": "うえ", "上": "うえ", "下の": "した", "下": "した", "平行": "へいこう", "四角形": "しかくけい", "上の": "うえ", "最後": "さいご", "対角線": "たいかくせん", "向かい": "む", "向": "む", "合う": "あ", "頂点": "ちょうてん", "結ん": "むす", "結": "むす", "本": "ほん", "交わ": "まじ", "交": "まじ", "何分": "なんぶん", "円周": "えんしゅう", "直径": "ちょっけい", "円周率": "えんしゅうりつ", "大きさ": "おお", "約": "やく", "倍": "ばい", "続く": "つづ", "続": "つづ", "半径": "はんけい", "少し": "すこ", "少": "すこ", "細かく": "こま", "細": "こま", "上下": "じょうげ", "切る": "き", "近づ": "ちか", "近": "ちか", "半周": "はんしゅう", "並べ": "なら", "並": "なら", "体積": "たいせき", "直方体": "ちょくほうたい", "立方体": "りっぽうたい", "目": "め", "重な": "かさ", "重": "おも", "角柱": "かくちゅう", "円柱": "えんちゅう", "底面": "ていめん", "積": "せき", "柱": "はしら", "重なっ": "かさ", "言い": "い", "言": "い", "底": "てい", "板": "いた", "分つ": "ぶん", "三角柱": "さんかくちゅう", "速さ": "はや", "速": "はや", "時間": "じかん", "道のり": "みち", "道": "みち", "時速": "じそく", "進む": "すす", "進": "すす", "意味": "いみ", "図": "ず", "覚え": "おぼ", "覚": "おぼ", "所": "ところ", "横線": "よこせん", "時間分": "じかんぶん", "何時間": "なんじかん", "走っ": "はし", "走": "はし", "分速": "ふんそく", "歩く": "ある", "歩": "ほ", "割合": "わりあい", "量": "りょう", "割": "わり", "百分率": "ひゃくぶんりつ", "歩合": "ぶあい", "平均": "へいきん", "合計": "ごうけい", "個数": "こすう", "全体": "ぜんたい", "予想": "よそう", "集め": "あつ", "集": "しゅう", "点": "てん", "回": "かい", "単位量": "たんいりょう", "人数": "にんずう", "人口密度": "じんこうみつど", "考え": "かんが", "考": "かんが", "安い": "やす", "安": "やす", "比": "ひ", "性質": "せいしつ", "比は": "ひ", "赤": "あか", "青": "あお", "数倍": "すうばい", "変わ": "か", "変": "か", "値": "あたい", "等しい": "ひと", "等": "ひと", "簡単": "かんたん", "分数": "ぶんすう", "分母": "ぶんぼ", "分子": "ぶんし", "上ど": "うえ", "約分": "やくぶん", "返し": "かえ", "返": "かえ", "説明": "せつめい", "図形": "ずけい", "角": "かく", "和": "わ", "紙": "かみ", "作っ": "つく", "作": "つく", "一直線": "いっちょくせん", "比例": "ひれい", "反比例": "はんぴれい", "通る": "とお", "通": "とお", "一定": "いってい", "代金": "だいきん", "関係": "かんけい", "値段": "ねだん", "正の": "せい", "正": "せい", "負": "ふ", "数直線": "すうちょくせん", "向き": "む", "一度": "いちど", "奇数": "きすう", "文字": "もじ", "式": "しき", "一次": "いちじ", "方程式": "ほうていしき", "解き": "と", "解": "かい", "方": "ほう", "移項": "いこう", "天": "てん", "合っ": "あ", "重さ": "おも", "反対側": "はんたいがわ", "両側": "りょうがわ", "平面図形": "へいめんずけい", "弧": "こ", "中学": "ちゅうがく", "記号": "きごう", "一切": "いっさい", "中心角": "ちゅうしんかく", "書け": "か", "空間": "くうかん", "体": "たい", "角す": "かく", "水": "みず", "球": "きゅう", "表面積": "ひょうめんせき", "皮": "かわ", "実験": "じっけん", "確か": "たし", "確": "たし", "表面": "ひょうめん", "小さ": "ちい", "三角": "さんかく", "心配": "しんぱい", "参上": "さんじょう", "事情": "じじょう", "多角形": "たかくけい", "角形": "かくけい", "内角": "ないかく", "内": "うち", "引く": "ひ", "引": "ひ", "分か": "わ", "全部": "ぜんぶ", "外角": "がいかく", "回転": "かいてん", "六角形": "ろっかくけい", "十角": "じっかく", "和も": "わ", "外": "そと", "平行線": "へいこうせん", "同位": "どうい", "錯角": "さっかく", "位置": "いち", "対頂": "たいちょう", "一方": "いっぽう", "連立方程式": "れんりつほうていしき", "消す": "け", "消": "き", "加減法": "かげんほう", "方法": "ほうほう", "代入": "だいにゅう", "法": "ほう", "一次関数": "いちじかんすう", "変化": "へんか", "切片": "せっぺん", "地点": "ちてん", "前": "まえ", "直線": "ちょくせん", "確率": "かくりつ", "場合": "ばあい", "起こ": "お", "起": "お", "偶数": "ぐうすう", "出る": "で", "出": "で", "通り": "とお", "枚": "まい", "少なく": "すく", "表": "おもて", "裏": "うら", "展開": "てんかい", "部分": "ぶぶん", "和の": "わ", "乗": "じょう", "差": "さ", "帯": "おび", "取り": "と", "取": "と", "返す": "かえ", "切り": "き", "消え": "き", "足し": "た", "足": "た", "引い": "ひ", "工夫": "くふう", "因数分解": "いんすうぶんかい", "先に": "さき", "先": "さき", "出す": "だ", "平方根": "へいほうこん", "乗す": "じょう", "乗し": "じょう", "中身": "なかみ", "二次方程式": "にじほうていしき", "公式": "こうしき", "入っ": "はい", "作る": "つく", "平方": "へいほう", "完成": "かんせい", "両辺": "りょうへん", "係数": "けいすう", "使って": "つか", "負か": "ふ", "決ま": "き", "決": "き", "関数": "かんすう", "一番下": "いちばんした", "左右対称": "さゆうたいしょう", "放物線": "ほうぶつせん", "三平方": "さんへいほう", "定理": "ていり", "直角三角形": "ちょっかくさんかくけい", "一番": "いちばん", "長い": "なが", "大き": "おお", "短い": "みじか", "短": "みじか", "相似": "そうじ", "相似比": "そうじひ", "横": "よこ", "立体": "りったい", "方が": "ほう", "方は": "ほう", "円周上": "えんしゅうじょう", "点か": "てん", "両": "りょう", "中心": "ちゅうしん", "二等辺三角形": "にとうへんさんかくけい", "対する": "たい", "対": "たい", "活用": "かつよう", "平均値": "へいきんち", "中央値": "ちゅうおうち", "最頻値": "さいひんち", "小学校": "しょうがっこう", "順に": "じゅん", "順": "じゅん", "多く": "おお", "多": "おお", "出て": "で", "中央": "ちゅうおう", "最頻": "さいひん", "多い": "おお", "番目": "ばんめ", "箱": "はこ", "絶対値": "ぜったいち", "左右": "さゆう", "二次関数": "にじかんすう", "書き": "か", "符号": "ふごう", "判別式": "はんべつしき", "重解": "じゅうかい", "実数": "じっすう", "軸": "じく", "接す": "せっ", "接": "せつ", "対応": "たいおう", "実数解": "じっすうかい", "三角比": "さんかくひ", "注目": "ちゅうもく", "名前": "なまえ", "筆記体": "ひっきたい", "読む": "よ", "読": "よ", "単位円": "たんいえん", "正弦": "せいげん", "囲む": "かこ", "囲": "かこ", "外接": "がいせつ", "余弦": "よげん", "使え": "つか", "広げ": "ひろ", "広": "ひろ", "垂線": "すいせん", "下ろ": "お", "辺と": "へん", "間の": "あいだ", "間": "あいだ", "成分": "せいぶん", "分析": "ぶんせき", "分散": "ぶんさん", "標準偏差": "ひょうじゅんへんさ", "偏差": "へんさ", "単位": "たんい", "相関係数": "そうかんけいすう", "共分散": "きょうぶんさん", "大きく": "おお", "必ず": "かなら", "必": "かなら", "以下に": "いか", "以下": "いか", "近い": "ちか", "右上": "みぎうえ", "強い": "つよ", "強": "つよ", "相関": "そうかん", "範囲": "はんい", "散布図": "さんぷず", "右下": "みぎした", "水平": "すいへい", "階乗": "かいじょう", "順列": "じゅんれつ", "選べ": "えら", "選": "えら", "選ん": "えら", "選ぶ": "えら", "委員長": "いいんちょう", "副委員長": "ふくいいんちょう", "組合せ": "くみあわ", "組合": "くみあわ", "組": "くみ", "決め": "き", "選ば": "えら", "余事": "よじ", "象": "しょう", "反復": "はんぷく", "試行": "しこう", "何回目": "なんかいめ", "投げ": "な", "投": "な", "条件付き": "じょうけんつ", "条件付": "じょうけんつ", "起き": "お", "乗法": "じょうほう", "期待値": "きたいち", "目の": "め", "二等分線": "にとうぶんせん", "重心": "じゅうしん", "中線": "ちゅうせん", "結ぶ": "むす", "指": "ゆび", "座標": "ざひょう", "整数": "せいすう", "素数": "そすう", "自分自身": "じぶんじしん", "素因数分解": "そいんすうぶんかい", "作れ": "つく", "指数": "しすう", "互除": "ごじょ", "代わり": "か", "交代": "こうたい", "次に": "つぎ", "次": "つぎ", "証明": "しょうめい", "二項": "にこう", "取る": "と", "複素数": "ふくそすう", "虚数単位": "きょすうたんい", "新しい": "あたら", "新": "あたら", "出た": "で", "解け": "と", "解と": "かい", "剰余": "じょうよ", "因数": "いんすう", "高い": "たか", "次数": "じすう", "点間": "てんかん", "距離": "きょり", "求め": "もと", "求": "もと", "原点": "げんてん", "内分": "ないぶん", "進ん": "すす", "整理": "せいり", "遠い": "とお", "遠": "とお", "重み": "おも", "中点": "ちゅうてん", "表す": "あらわ", "集まり": "あつ", "三角関数": "さんかくかんすう", "加法定理": "かほうていり", "例": "れい", "倍角": "ばいかく", "合成": "ごうせい", "逆に": "ぎゃく", "逆": "ぎゃく", "最大値": "さいだいち", "指数関数": "しすうかんすう", "対数": "たいすう", "指数法則": "しすうほうそく", "累乗": "るいじょう", "変え": "か", "道具": "どうぐ", "変換": "へんかん", "微分": "びぶん", "導関数": "どうかんすう", "瞬間": "しゅんかん", "一般に": "いっぱん", "一般": "いっぱん", "項": "こう", "接線": "せっせん", "積分": "せきぶん", "増減": "ぞうげん", "極値": "きょくち", "増え": "ふ", "増": "ふ", "減る": "へ", "減": "へ", "山": "やま", "谷": "たに", "候補": "こうほ", "極大": "きょくだい", "下り": "くだ", "上り": "のぼ", "極小": "きょくしょう", "解い": "と", "前後": "ぜんご", "極小値": "きょくしょうち", "変曲点": "へんきょくてん", "不定積分": "ふていせきぶん", "定数": "ていすう", "定積分": "ていせきぶん", "細い": "ほそ", "注意": "ちゅうい", "囲ま": "かこ", "相加": "そうか", "相乗": "そうじょう", "等号": "とうごう", "和や": "わ", "最大": "さいだい", "最小": "さいしょう", "最小値": "さいしょうち", "数列": "すうれつ", "等差数列": "とうさすうれつ", "公差": "こうさ", "回た": "かい", "列": "れつ", "重ねる": "かさ", "等比": "とうひ", "公比": "こうひ", "階段": "かいだん", "階差": "かいさ", "別に": "べつ", "別": "べつ", "差が": "さ", "数学的帰納法": "すうがくてききのうほう", "示せ": "しめ", "示": "しめ", "自然数": "しぜんすう", "示す": "しめ", "仮定": "かてい", "統計的": "とうけいてき", "推測": "すいそく", "全員": "ぜんいん", "点数": "てんすう", "効か": "き", "効": "き", "二項分布": "にこうぶんぷ", "成功": "せいこう", "回数": "かいすう", "分布": "ぶんぷ", "回分": "かいぶん", "正規分布": "せいきぶんぷ", "標準化": "ひょうじゅんか", "読め": "よ", "間に": "あいだ", "母平均": "ぼへいきん", "推定": "すいてい", "信頼区間": "しんらいくかん", "母集団": "ぼしゅうだん", "一部": "いちぶ", "標本": "ひょうほん", "見当": "けんとう", "解く": "と", "区間": "くかん", "幅": "はば", "矢印": "やじるし", "置い": "お", "置": "お", "本目": "ほんめ", "内積": "ないせき", "落と": "お", "落": "お", "影": "かげ", "角度": "かくど", "場所": "ばしょ", "平面": "へいめん", "極": "きょく", "形式": "けいしき", "回っ": "まわ", "動く": "うご", "回る": "まわ", "平面上": "へいめんじょう", "曲線": "きょくせん", "楕円": "だえん", "双曲線": "そうきょくせん", "焦点": "しょうてん", "縦": "たて", "極限": "きょくげん", "無限等比級数": "むげんとうひきゅうすう", "半円": "はんえん", "自然対数": "しぜんたいすう", "年利": "ねんり", "預金": "よきん", "年": "ねん", "利息": "りそく", "半年": "はんとし", "特別": "とくべつ", "複利": "ふくり", "上限": "じょうげん", "積と": "せき", "積の": "せき", "片方": "かたほう", "歯車": "はぐるま", "自分": "じぶん", "逆な": "ぎゃく", "置換": "ちかん", "回転体": "かいてんたい", "回す": "まわ", "円板": "えんばん", "回し": "まわ", "配る": "くば", "紫": "むらさき", "橙": "だいだい", "用意し": "ようい", "用意": "ようい", "通って": "とお", "目に": "め", "部屋": "へや", "広さ": "ひろ", "用意す": "ようい", "色": "いろ", "続け": "つづ", "皿": "さら", "使った": "つか", "周す": "しゅう", "周": "しゅう", "出や": "で", "棒": "ぼう", "欠け": "か", "欠": "か", "足す": "た", "行う": "おこな", "行": "ぎょう", "引き": "ひ", "見て": "み", "身長": "しんちょう", "体重": "たいじゅう", "調べ": "しら", "調": "しら", "区切る": "くぎ", "区切": "くぎ", "左下": "ひだりした", "左上": "ひだりうえ", "列に": "れつ", "出方": "でかた", "出な": "で", "表裏": "おもてうら", "教え": "おし", "教": "おし", "残り": "のこ", "残": "のこ", "直す": "なお", "直": "なお", "新しく": "あたら", "何で": "なん", "上な": "うえ", "作り": "つく", "置く": "お", "乗か": "じょう", "別の": "べつ", "後ろ": "うし", "後": "あと", "一致": "いっち", "移し": "うつ", "移": "うつ", "等しく": "ひと", "重ね": "かさ", "言え": "い", "正確": "せいかく", "本当": "ほんとう", "自信": "じしん", "向か": "む", "張っ": "は", "張": "は", "貯金": "ちょきん", "下に": "した", "倍率": "ばいりつ", "急に": "きゅう", "急": "きゅう", "上る": "のぼ", "移す": "うつ", "出し": "だ", "書い": "か", "上半分": "うえはんぶん", "下半分": "したはんぶん", "上向き": "うえむ", "上向": "うえむ", "下向き": "したむ", "下向": "したむ", "交互": "こうご", "丸い": "まる", "丸": "まる", "何も": "なに", "結局": "けっきょく", "半球": "はんきゅう", "以外": "いがい", "証明す": "しょうめい", "細長い": "ほそなが", "細長": "ほそなが", "習っ": "なら", "習": "なら", "何か": "なに", "上で": "うえ", "証明し": "しょうめい", "毎分": "まいふん", "今": "いま", "分後": "ふんご", "少ない": "すく", "分前": "ふんまえ", "行く": "い", "練習": "れんしゅう", "行を": "ぎょう", "仲間": "なかま", "方を": "ほう", "段": "だん", "回目": "かいめ", "着く": "つ", "着": "つ", "半回転": "はんかいてん", "左半分": "ひだりはんぶん", "右半分": "みぎはんぶん", "正三角形": "せいさんかくけい", "集ま": "あつ", "例の": "れい", "通ら": "とお", "面": "めん", "代表値": "だいひょうち", "交わり": "まじ", "一般の": "いっぱん", "真下": "ました", "組も": "く", "近く": "ちか", "広が": "ひろ", "表せ": "あらわ", "手順": "てじゅん", "人中": "にんちゅう", "小数": "しょうすう", "面倒": "めんどう", "便利": "べんり", "枝": "えだ", "番": "ばん", "何人": "なんにん", "時": "とき", "組の": "くみ", "行に": "ぎょう", "表し": "あらわ", "並び": "なら", "額": "がく", "賞": "しょう", "印": "しるし", "中点連結定理": "ちゅうてんれんけつていり", "外側": "そとがわ", "内側": "うちがわ", "区切れ": "くぎ", "正しい": "ただ", "段目": "だんめ", "変わり": "か", "上に": "うえ", "乗と": "じょう", "赤い": "あか", "字": "じ", "消し": "け", "集まる": "あつ", "以内": "いない", "来る": "く", "万円": "まんえん", "通分": "つうぶん", "下る": "くだ", "垂直": "すいちょく", "線分": "せんぶん", "交点": "こうてん", "合同": "ごうどう", "開く": "ひら", "開": "ひら", "側面": "そくめん", "母線": "ぼせん", "緑": "みどり", "巻き": "ま", "巻": "ま", "階級": "かいきゅう", "度数": "どすう", "相対": "そうたい", "累積": "るいせき", "未満": "みまん", "条件": "じょうけん", "上が": "あ", "問題": "もんだい", "底角": "ていかく", "等分": "とうぶん", "前半": "ぜんはん", "後半": "こうはん", "区切り": "くぎ", "四分": "よんぶん", "位数": "いすう", "第": "だい", "位": "くらい", "動き": "うご", "目安": "めやす", "本数": "ほんすう", "本分": "ほんぶん", "有理": "ゆうり", "化": "か", "大変": "たいへん", "拡大": "かくだい", "縮小": "しゅくしょう", "等しけ": "ひと", "自由": "じゆう", "全数調査": "ぜんすうちょうさ", "好み": "この", "好": "す", "入ら": "い", "無作為": "むさくい", "池": "いけ", "魚": "さかな", "匹": "ひき", "作図": "さくず", "材料": "ざいりょう", "化す": "か", "調査": "ちょうさ", "大切": "たいせつ", "物": "もの", "好き": "す", "集合": "しゅうごう", "命題": "めいだい", "必要条件": "ひつようじょうけん", "十分条件": "じゅうぶんじょうけん", "必要十分条件": "ひつようじゅうぶんじょうけん", "不等式": "ふとうしき", "正な": "まさ", "低い": "ひく", "低": "ひく", "二次": "にじ", "仮説": "かせつ", "検定": "けんてい", "小さけ": "ちー", "有意": "ゆうい", "水準": "すいじゅん", "出に": "で", "不良品": "ふりょうひん", "外心": "がいしん", "内心": "ないしん", "斜辺": "しゃへん", "内接円": "ないせつえん", "周し": "まわ", "順は": "したが", "延長": "えんちょう", "補助線": "ほじょせん", "内接": "ないせつ", "対角": "たいかく", "弦": "げん", "事実": "じじつ", "不定": "ふてい", "整数解": "せいすうかい", "互いに": "たが", "互": "たが", "素": "もと", "何組": "なんくみ", "進法": "しんほう", "恒等式": "こうとうしき", "軌跡": "きせき", "領域": "りょういき", "上側": "うえがわ", "下側": "したがわ", "側": "がわ", "弧度": "こど", "周期": "しゅうき", "波": "なみ", "倍速": "ばいそく", "漸化式": "ぜんかしき", "媒介変数表示": "ばいかいへんすうひょうじ", "極座標": "きょくざひょう", "逆関数": "ぎゃくかんすう", "逆の": "ぎゃく", "区分": "くぶん", "求積": "きゅうせき", "無限": "むげん", "正しく": "ただ", "文": "ぶん", "真": "ま", "偽": "にせ", "反例": "はんれい", "十分": "じゅうぶん", "必要": "ひつよう", "真偽": "しんぎ", "対偶": "たいぐう", "示し": "しめ", "大小": "だいしょう", "帰無": "きむ", "棄却": "ききゃく", "大事": "だいじ", "鏡": "かがみ", "出せ": "だ", "例えば": "たと", "見た": "み", "数字": "すうじ", "下か": "した", "一": "いち", "次が": "つ", "読んで": "よ", "何を": "なに", "左辺": "さへん", "右辺": "うへん", "比較": "ひかく", "数値": "すうち", "打つ": "う", "打": "う", "点線": "てんせん", "重なり": "かさ", "元に": "もと", "元": "もと", "次の": "つぎ", "初項": "しょこう", "床": "とこ", "立て": "た", "立": "た", "一行": "いちぎょう", "行き": "い", "帰り": "かえ", "帰": "かえ", "止ま": "と", "止": "と", "厚さ": "あつ", "厚": "あつ", "何点": "なんてん", "走る": "はし", "車": "くるま", "右向き": "みぎむ", "右向": "みぎむ", "左向き": "ひだりむ", "左向": "ひだりむ", "前か": "ぜん", "正多角形": "せいたかくけい", "曲がっ": "ま", "曲": "ま", "曲がる": "ま", "折れ": "お", "折": "お", "傾き": "かたむ", "傾": "かたむ", "出かた": "で", "円玉": "えんだま", "何通り": "なんとお", "何通": "なんとお", "枝分か": "えだわ", "枝分": "えだわ", "対称": "たいしょう", "何匹": "なんびき", "製品": "せいひん", "足り": "た", "個": "こ", "対辺": "たいへん", "隣辺": "りんぺん", "鋭角": "えいかく", "直線上": "ちょくせんじょう", "区画": "くかく", "十字": "じゅうじ", "席": "せき", "役": "やく", "雨": "あめ", "当た": "あ", "当": "あ", "当たり": "あ", "男子": "だんし", "女子": "じょし", "金額": "きんがく", "理由": "りゆう", "何周": "なんしゅう", "実部": "じつぶ", "完成し": "かんせい", "届く": "とど", "届": "とど", "極大値": "きょくだいち", "平ら": "たい", "平": "たい", "端": "はじ", "帰納法": "きのうほう", "枚目": "まいめ", "失敗": "しっぱい", "母": "はは", "実": "じつ", "虚": "きょ", "度": "ど", "何度": "なんど", "準線": "じゅんせん", "利子": "りし", "話": "はなし", "小さす": "ちー", "微分係数": "びぶんけいすう", "犬": "いぬ", "定数項": "ていすうこう", "中学校": "ちゅうがっこう", "高校": "こうこう", "試算": "しさん", "数秒": "すうびょう", "日": "にち", "期間": "きかん", "目標": "もくひょう", "回つ": "まわ", "黄": "き", "日前": "にちまえ", "終わ": "お", "終": "お", "押す": "お", "押": "お", "完了": "かんりょう", "周目": "しゅうめ", "週間前": "しゅうかんまえ", "見込み": "みこ", "見込": "みこ", "月": "がつ", "問題集": "もんだいしゅう", "学び": "まな", "学": "まな", "今日": "きょう", "学習": "がくしゅう", "算数": "さんすう", "数学": "すうがく", "学ん": "まな", "忘れ": "わす", "忘": "わす", "使い": "つか", "問": "もん", "翌日": "よくじつ", "日後": "にちご", "週間後": "しゅうかんご", "月後": "げつご", "休ん": "やす", "休": "やす", "出ま": "で", "頭": "あたま", "一回": "いっかい", "手ご": "て", "手": "て", "開き": "ひら", "予定": "よてい", "明日": "あした", "週間": "しゅうかん", "記録": "きろく", "保存": "ほぞん", "家族": "かぞく", "友": "とも", "送る": "おく", "送": "おく", "版": "はん", "状態": "じょうたい", "置き": "お", "秒": "びょう", "準備中": "じゅんびちゅう", "合格": "ごうかく", "公文式": "くもんしき", "何枚": "なんまい", "問は": "と", "一発": "いっぱつ", "正解": "せいかい", "解説": "かいせつ", "一覧": "いちらん", "裏表": "うらおもて", "番は": "ばん", "方向": "ほうこう", "虚部": "きょぶ", "見え": "み", "玉": "たま", "組に": "くみ", "上だ": "うえ", "行か": "い", "時間目": "じかんめ", "引っ": "ひ", "広い": "ひろ", "行へ": "ぎょう", "赤の": "あか", "灰色": "はいいろ", "百": "ひゃく", "十": "じゅう", "柱体": "ちゅうたい", "下が": "さ", "奥": "おく", "水面": "すいめん", "余事象": "よじしょう", "等し": "ひと", "何乗": "なんじょう", "外が": "そと", "内が": "うち", "全": "ぜん", "行い": "おこな", "十角形": "じっかくけい", "正十角形": "せいじっかくけい", "五角形": "ごかくけい", "何角形": "なんかくけい", "円周角": "えんしゅうかく", "選び": "えら", "1人": "ひとり", "時間後": "じかんご", "数I": "すう", "数II": "すう", "数III": "すう", "数A": "すう", "数B": "すう", "数C": "すう", "上げ": "あ", "下げ": "さ", "細く": "ほそ", "細か": "こま", "手前": "てまえ", "正し": "ただ", "少な": "すく", "新し": "あたら", "開い": "ひら", "頂上": "ちょうじょう", "谷底": "たにぞこ", "前に": "まえ", "分ける": "わ", "深": "ふか", "明": "あき", "思い": "おも", "口": "くち", "坂": "ざか", "小さな": "ちい", "底面積": "ていめんせき", "通っ": "とお", "通す": "とお", "対頂角": "たいちょうかく", "同位角": "どういかく", "下へ": "した", "問中": "もんちゅう", "1枚": "いちまい", "打ち消": "う", "打ち消し": "う", "使用": "しよう", "増減表": "ぞうげんひょう", "正規分布表": "せいきぶんぷひょう", "灰": "はい", "時計": "とけい", "反時計": "はんとけい", "日が": "ひ", "学年": "がくねん", "公式集": "こうしきしゅう", "一切れ": "ひとき", "下ろし": "お", "下ろす": "お", "込": "こ", "身": "み", "立つ": "た", "立た": "た", "成り": "な", "折り": "お"};
+const RUBY = {"小": "しょう", "算": "さん", "反対": "はんたい", "来た": "き", "来": "き", "数": "かず", "計算": "けいさん", "同じ": "おな", "同": "おな", "分": "ぶん", "入り": "い", "入": "い", "何回": "なんかい", "書く": "か", "書": "か", "見る": "み", "見": "み", "順番": "じゅんばん", "入れ": "い", "答え": "こた", "答": "こた", "近道": "ちかみち", "何こ": "なん", "何": "なに", "交換": "こうかん", "分け": "わ", "人": "にん", "九九": "くく", "見つ": "み", "商": "しょう", "小さく": "ちい", "以上": "いじょう", "配れ": "くば", "配": "くば", "配っ": "くば", "分配": "ぶんぱい", "円": "えん", "買う": "か", "買": "か", "中の": "なか", "中": "なか", "使う": "つか", "使": "つか", "暗算": "あんざん", "楽": "らく", "倍数": "ばいすう", "約数": "やくすう", "最小公倍数": "さいしょうこうばいすう", "最大公約数": "さいだいこうやくすう", "公倍数": "こうばいすう", "公約数": "こうやくすう", "何倍": "なんばい", "切れ": "き", "切": "き", "両方": "りょうほう", "小さい": "ちい", "共通": "きょうつう", "大きい": "おお", "大": "おお", "最初": "さいしょ", "面積": "めんせき", "長方形": "ちょうほうけい", "辺": "へん", "正方形": "せいほうけい", "入る": "はい", "数え": "かぞ", "高さ": "たか", "高": "たか", "長さ": "なが", "長": "なが", "平行四辺形": "へいこうしへんけい", "底辺": "ていへん", "直角": "ちょっかく", "左": "ひだり", "三角形": "さんかくけい", "切っ": "き", "右": "みぎ", "動か": "うご", "動": "うご", "使わ": "つか", "中に": "なか", "線": "せん", "半分": "はんぶん", "形": "かたち", "合わ": "あ", "合": "あ", "四角": "しかく", "台形": "だいけい", "上底": "じょうてい", "下底": "かてい", "上と": "うえ", "上": "うえ", "下の": "した", "下": "した", "平行": "へいこう", "四角形": "しかくけい", "上の": "うえ", "最後": "さいご", "対角線": "たいかくせん", "向かい": "む", "向": "む", "合う": "あ", "頂点": "ちょうてん", "結ん": "むす", "結": "むす", "本": "ほん", "交わ": "まじ", "交": "まじ", "何分": "なんぶん", "円周": "えんしゅう", "直径": "ちょっけい", "円周率": "えんしゅうりつ", "大きさ": "おお", "約": "やく", "倍": "ばい", "続く": "つづ", "続": "つづ", "半径": "はんけい", "少し": "すこ", "少": "すこ", "細かく": "こま", "細": "こま", "上下": "じょうげ", "切る": "き", "近づ": "ちか", "近": "ちか", "半周": "はんしゅう", "並べ": "なら", "並": "なら", "体積": "たいせき", "直方体": "ちょくほうたい", "立方体": "りっぽうたい", "目": "め", "重な": "かさ", "重": "おも", "角柱": "かくちゅう", "円柱": "えんちゅう", "底面": "ていめん", "積": "せき", "柱": "はしら", "重なっ": "かさ", "言い": "い", "言": "い", "底": "てい", "板": "いた", "分つ": "ぶん", "三角柱": "さんかくちゅう", "速さ": "はや", "速": "はや", "時間": "じかん", "道のり": "みち", "道": "みち", "時速": "じそく", "進む": "すす", "進": "すす", "意味": "いみ", "図": "ず", "覚え": "おぼ", "覚": "おぼ", "所": "ところ", "横線": "よこせん", "時間分": "じかんぶん", "何時間": "なんじかん", "走っ": "はし", "走": "はし", "分速": "ふんそく", "歩く": "ある", "歩": "ほ", "割合": "わりあい", "量": "りょう", "割": "わり", "百分率": "ひゃくぶんりつ", "歩合": "ぶあい", "平均": "へいきん", "合計": "ごうけい", "個数": "こすう", "全体": "ぜんたい", "予想": "よそう", "集め": "あつ", "集": "しゅう", "点": "てん", "回": "かい", "単位量": "たんいりょう", "人数": "にんずう", "人口密度": "じんこうみつど", "考え": "かんが", "考": "かんが", "安い": "やす", "安": "やす", "比": "ひ", "性質": "せいしつ", "比は": "ひ", "赤": "あか", "青": "あお", "数倍": "すうばい", "変わ": "か", "変": "か", "値": "あたい", "等しい": "ひと", "等": "ひと", "簡単": "かんたん", "分数": "ぶんすう", "分母": "ぶんぼ", "分子": "ぶんし", "上ど": "うえ", "約分": "やくぶん", "返し": "かえ", "返": "かえ", "説明": "せつめい", "図形": "ずけい", "角": "かく", "和": "わ", "紙": "かみ", "作っ": "つく", "作": "つく", "一直線": "いっちょくせん", "比例": "ひれい", "反比例": "はんぴれい", "通る": "とお", "通": "とお", "一定": "いってい", "代金": "だいきん", "関係": "かんけい", "値段": "ねだん", "正の": "せい", "正": "せい", "負": "ふ", "数直線": "すうちょくせん", "向き": "む", "一度": "いちど", "奇数": "きすう", "文字": "もじ", "式": "しき", "一次": "いちじ", "方程式": "ほうていしき", "解き": "と", "解": "かい", "方": "ほう", "移項": "いこう", "天": "てん", "合っ": "あ", "重さ": "おも", "反対側": "はんたいがわ", "両側": "りょうがわ", "平面図形": "へいめんずけい", "弧": "こ", "中学": "ちゅうがく", "記号": "きごう", "一切": "いっさい", "中心角": "ちゅうしんかく", "書け": "か", "空間": "くうかん", "体": "たい", "角す": "かく", "水": "みず", "球": "きゅう", "表面積": "ひょうめんせき", "皮": "かわ", "実験": "じっけん", "確か": "たし", "確": "たし", "表面": "ひょうめん", "小さ": "ちい", "三角": "さんかく", "心配": "しんぱい", "参上": "さんじょう", "事情": "じじょう", "多角形": "たかくけい", "角形": "かくけい", "内角": "ないかく", "内": "うち", "引く": "ひ", "引": "ひ", "分か": "わ", "全部": "ぜんぶ", "外角": "がいかく", "回転": "かいてん", "六角形": "ろっかくけい", "十角": "じっかく", "和も": "わ", "外": "そと", "平行線": "へいこうせん", "同位": "どうい", "錯角": "さっかく", "位置": "いち", "対頂": "たいちょう", "一方": "いっぽう", "連立方程式": "れんりつほうていしき", "消す": "け", "消": "き", "加減法": "かげんほう", "方法": "ほうほう", "代入": "だいにゅう", "法": "ほう", "一次関数": "いちじかんすう", "変化": "へんか", "切片": "せっぺん", "地点": "ちてん", "前": "まえ", "直線": "ちょくせん", "確率": "かくりつ", "場合": "ばあい", "起こ": "お", "起": "お", "偶数": "ぐうすう", "出る": "で", "出": "で", "通り": "とお", "枚": "まい", "少なく": "すく", "表": "おもて", "裏": "うら", "展開": "てんかい", "部分": "ぶぶん", "和の": "わ", "乗": "じょう", "差": "さ", "帯": "おび", "取り": "と", "取": "と", "返す": "かえ", "切り": "き", "消え": "き", "足し": "た", "足": "た", "引い": "ひ", "工夫": "くふう", "因数分解": "いんすうぶんかい", "先に": "さき", "先": "さき", "出す": "だ", "平方根": "へいほうこん", "乗す": "じょう", "乗し": "じょう", "中身": "なかみ", "二次方程式": "にじほうていしき", "公式": "こうしき", "入っ": "はい", "作る": "つく", "平方": "へいほう", "完成": "かんせい", "両辺": "りょうへん", "係数": "けいすう", "使って": "つか", "負か": "ふ", "決ま": "き", "決": "き", "関数": "かんすう", "一番下": "いちばんした", "左右対称": "さゆうたいしょう", "放物線": "ほうぶつせん", "三平方": "さんへいほう", "定理": "ていり", "直角三角形": "ちょっかくさんかくけい", "一番": "いちばん", "長い": "なが", "大き": "おお", "短い": "みじか", "短": "みじか", "相似": "そうじ", "相似比": "そうじひ", "横": "よこ", "立体": "りったい", "方が": "ほう", "方は": "ほう", "円周上": "えんしゅうじょう", "点か": "てん", "両": "りょう", "中心": "ちゅうしん", "二等辺三角形": "にとうへんさんかくけい", "対する": "たい", "対": "つい", "活用": "かつよう", "平均値": "へいきんち", "中央値": "ちゅうおうち", "最頻値": "さいひんち", "小学校": "しょうがっこう", "順に": "じゅん", "順": "じゅん", "多く": "おお", "多": "おお", "出て": "で", "中央": "ちゅうおう", "最頻": "さいひん", "多い": "おお", "番目": "ばんめ", "箱": "はこ", "絶対値": "ぜったいち", "左右": "さゆう", "二次関数": "にじかんすう", "書き": "か", "符号": "ふごう", "判別式": "はんべつしき", "重解": "じゅうかい", "実数": "じっすう", "軸": "じく", "接す": "せっ", "接": "せつ", "対応": "たいおう", "実数解": "じっすうかい", "三角比": "さんかくひ", "注目": "ちゅうもく", "名前": "なまえ", "筆記体": "ひっきたい", "読む": "よ", "読": "よ", "単位円": "たんいえん", "正弦": "せいげん", "囲む": "かこ", "囲": "かこ", "外接": "がいせつ", "余弦": "よげん", "使え": "つか", "広げ": "ひろ", "広": "ひろ", "垂線": "すいせん", "下ろ": "お", "辺と": "へん", "間の": "あいだ", "間": "あいだ", "成分": "せいぶん", "分析": "ぶんせき", "分散": "ぶんさん", "標準偏差": "ひょうじゅんへんさ", "偏差": "へんさ", "単位": "たんい", "相関係数": "そうかんけいすう", "共分散": "きょうぶんさん", "大きく": "おお", "必ず": "かなら", "必": "かなら", "以下に": "いか", "以下": "いか", "近い": "ちか", "右上": "みぎうえ", "強い": "つよ", "強": "つよ", "相関": "そうかん", "範囲": "はんい", "散布図": "さんぷず", "右下": "みぎした", "水平": "すいへい", "階乗": "かいじょう", "順列": "じゅんれつ", "選べ": "えら", "選": "えら", "選ん": "えら", "選ぶ": "えら", "委員長": "いいんちょう", "副委員長": "ふくいいんちょう", "組合せ": "くみあわ", "組合": "くみあわ", "組": "くみ", "決め": "き", "選ば": "えら", "余事": "よじ", "象": "しょう", "反復": "はんぷく", "試行": "しこう", "何回目": "なんかいめ", "投げ": "な", "投": "な", "条件付き": "じょうけんつ", "条件付": "じょうけんつ", "起き": "お", "乗法": "じょうほう", "期待値": "きたいち", "目の": "め", "二等分線": "にとうぶんせん", "重心": "じゅうしん", "中線": "ちゅうせん", "結ぶ": "むす", "指": "ゆび", "座標": "ざひょう", "整数": "せいすう", "素数": "そすう", "自分自身": "じぶんじしん", "素因数分解": "そいんすうぶんかい", "作れ": "つく", "指数": "しすう", "互除": "ごじょ", "代わり": "か", "交代": "こうたい", "次に": "つぎ", "次": "つぎ", "証明": "しょうめい", "二項": "にこう", "取る": "と", "複素数": "ふくそすう", "虚数単位": "きょすうたんい", "新しい": "あたら", "新": "あたら", "出た": "で", "解け": "と", "解と": "かい", "剰余": "じょうよ", "因数": "いんすう", "高い": "たか", "次数": "じすう", "点間": "てんかん", "距離": "きょり", "求め": "もと", "求": "もと", "原点": "げんてん", "内分": "ないぶん", "進ん": "すす", "整理": "せいり", "遠い": "とお", "遠": "とお", "重み": "おも", "中点": "ちゅうてん", "表す": "あらわ", "集まり": "あつ", "三角関数": "さんかくかんすう", "加法定理": "かほうていり", "例": "れい", "倍角": "ばいかく", "合成": "ごうせい", "逆に": "ぎゃく", "逆": "ぎゃく", "最大値": "さいだいち", "指数関数": "しすうかんすう", "対数": "たいすう", "指数法則": "しすうほうそく", "累乗": "るいじょう", "変え": "か", "道具": "どうぐ", "変換": "へんかん", "微分": "びぶん", "導関数": "どうかんすう", "瞬間": "しゅんかん", "一般に": "いっぱん", "一般": "いっぱん", "項": "こう", "接線": "せっせん", "積分": "せきぶん", "増減": "ぞうげん", "極値": "きょくち", "増え": "ふ", "増": "ふ", "減る": "へ", "減": "へ", "山": "やま", "谷": "たに", "候補": "こうほ", "極大": "きょくだい", "下り": "くだ", "上り": "のぼ", "極小": "きょくしょう", "解い": "と", "前後": "ぜんご", "極小値": "きょくしょうち", "変曲点": "へんきょくてん", "不定積分": "ふていせきぶん", "定数": "ていすう", "定積分": "ていせきぶん", "細い": "ほそ", "注意": "ちゅうい", "囲ま": "かこ", "相加": "そうか", "相乗": "そうじょう", "等号": "とうごう", "和や": "わ", "最大": "さいだい", "最小": "さいしょう", "最小値": "さいしょうち", "数列": "すうれつ", "等差数列": "とうさすうれつ", "公差": "こうさ", "回た": "かい", "列": "れつ", "重ねる": "かさ", "等比": "とうひ", "公比": "こうひ", "階段": "かいだん", "階差": "かいさ", "別に": "べつ", "別": "べつ", "差が": "さ", "数学的帰納法": "すうがくてききのうほう", "示せ": "しめ", "示": "しめ", "自然数": "しぜんすう", "示す": "しめ", "仮定": "かてい", "統計的": "とうけいてき", "推測": "すいそく", "全員": "ぜんいん", "点数": "てんすう", "効か": "き", "効": "き", "二項分布": "にこうぶんぷ", "成功": "せいこう", "回数": "かいすう", "分布": "ぶんぷ", "回分": "かいぶん", "正規分布": "せいきぶんぷ", "標準化": "ひょうじゅんか", "読め": "よ", "間に": "あいだ", "母平均": "ぼへいきん", "推定": "すいてい", "信頼区間": "しんらいくかん", "母集団": "ぼしゅうだん", "一部": "いちぶ", "標本": "ひょうほん", "見当": "けんとう", "解く": "と", "区間": "くかん", "幅": "はば", "矢印": "やじるし", "置い": "お", "置": "お", "本目": "ほんめ", "内積": "ないせき", "落と": "お", "落": "お", "影": "かげ", "角度": "かくど", "場所": "ばしょ", "平面": "へいめん", "極": "きょく", "形式": "けいしき", "回っ": "まわ", "動く": "うご", "回る": "まわ", "平面上": "へいめんじょう", "曲線": "きょくせん", "楕円": "だえん", "双曲線": "そうきょくせん", "焦点": "しょうてん", "縦": "たて", "極限": "きょくげん", "無限等比級数": "むげんとうひきゅうすう", "半円": "はんえん", "自然対数": "しぜんたいすう", "年利": "ねんり", "預金": "よきん", "年": "ねん", "利息": "りそく", "半年": "はんとし", "特別": "とくべつ", "複利": "ふくり", "上限": "じょうげん", "積と": "せき", "積の": "せき", "片方": "かたほう", "歯車": "はぐるま", "自分": "じぶん", "逆な": "ぎゃく", "置換": "ちかん", "回転体": "かいてんたい", "回す": "まわ", "円板": "えんばん", "回し": "まわ", "配る": "くば", "紫": "むらさき", "橙": "だいだい", "用意し": "ようい", "用意": "ようい", "通って": "とお", "目に": "め", "部屋": "へや", "広さ": "ひろ", "用意す": "ようい", "色": "いろ", "続け": "つづ", "皿": "さら", "使った": "つか", "周す": "しゅう", "周": "しゅう", "出や": "で", "棒": "ぼう", "欠け": "か", "欠": "か", "足す": "た", "行う": "おこな", "行": "ぎょう", "引き": "ひ", "見て": "み", "身長": "しんちょう", "体重": "たいじゅう", "調べ": "しら", "調": "しら", "区切る": "くぎ", "区切": "くぎ", "左下": "ひだりした", "左上": "ひだりうえ", "列に": "れつ", "出方": "でかた", "出な": "で", "表裏": "おもてうら", "教え": "おし", "教": "おし", "残り": "のこ", "残": "のこ", "直す": "なお", "直": "なお", "新しく": "あたら", "何で": "なん", "上な": "うえ", "作り": "つく", "置く": "お", "乗か": "じょう", "別の": "べつ", "後ろ": "うし", "後": "あと", "一致": "いっち", "移し": "うつ", "移": "うつ", "等しく": "ひと", "重ね": "かさ", "言え": "い", "正確": "せいかく", "本当": "ほんとう", "自信": "じしん", "向か": "む", "張っ": "は", "張": "は", "貯金": "ちょきん", "下に": "した", "倍率": "ばいりつ", "急に": "きゅう", "急": "きゅう", "上る": "のぼ", "移す": "うつ", "出し": "だ", "書い": "か", "上半分": "うえはんぶん", "下半分": "したはんぶん", "上向き": "うえむ", "上向": "うえむ", "下向き": "したむ", "下向": "したむ", "交互": "こうご", "丸い": "まる", "丸": "まる", "何も": "なに", "結局": "けっきょく", "半球": "はんきゅう", "以外": "いがい", "証明す": "しょうめい", "細長い": "ほそなが", "細長": "ほそなが", "習っ": "なら", "習": "なら", "何か": "なに", "上で": "うえ", "証明し": "しょうめい", "毎分": "まいふん", "今": "いま", "分後": "ふんご", "少ない": "すく", "分前": "ふんまえ", "行く": "い", "練習": "れんしゅう", "行を": "ぎょう", "仲間": "なかま", "方を": "ほう", "段": "だん", "回目": "かいめ", "着く": "つ", "着": "つ", "半回転": "はんかいてん", "左半分": "ひだりはんぶん", "右半分": "みぎはんぶん", "正三角形": "せいさんかくけい", "集ま": "あつ", "例の": "れい", "通ら": "とお", "面": "めん", "代表値": "だいひょうち", "交わり": "まじ", "一般の": "いっぱん", "真下": "ました", "組も": "く", "近く": "ちか", "広が": "ひろ", "表せ": "あらわ", "手順": "てじゅん", "人中": "にんちゅう", "小数": "しょうすう", "面倒": "めんどう", "便利": "べんり", "枝": "えだ", "番": "ばん", "何人": "なんにん", "時": "とき", "組の": "くみ", "行に": "ぎょう", "表し": "あらわ", "並び": "なら", "額": "がく", "賞": "しょう", "印": "しるし", "中点連結定理": "ちゅうてんれんけつていり", "外側": "そとがわ", "内側": "うちがわ", "区切れ": "くぎ", "正しい": "ただ", "段目": "だんめ", "変わり": "か", "上に": "うえ", "乗と": "じょう", "赤い": "あか", "字": "じ", "消し": "け", "集まる": "あつ", "以内": "いない", "来る": "く", "万円": "まんえん", "通分": "つうぶん", "下る": "くだ", "垂直": "すいちょく", "線分": "せんぶん", "交点": "こうてん", "合同": "ごうどう", "開く": "ひら", "開": "ひら", "側面": "そくめん", "母線": "ぼせん", "緑": "みどり", "巻き": "ま", "巻": "ま", "階級": "かいきゅう", "度数": "どすう", "相対": "そうたい", "累積": "るいせき", "未満": "みまん", "条件": "じょうけん", "上が": "あ", "問題": "もんだい", "底角": "ていかく", "等分": "とうぶん", "前半": "ぜんはん", "後半": "こうはん", "区切り": "くぎ", "四分": "よんぶん", "位数": "いすう", "第": "だい", "位": "くらい", "動き": "うご", "目安": "めやす", "本数": "ほんすう", "本分": "ほんぶん", "有理": "ゆうり", "化": "か", "大変": "たいへん", "拡大": "かくだい", "縮小": "しゅくしょう", "等しけ": "ひと", "自由": "じゆう", "全数調査": "ぜんすうちょうさ", "好み": "この", "好": "す", "入ら": "い", "無作為": "むさくい", "池": "いけ", "魚": "さかな", "匹": "ひき", "作図": "さくず", "材料": "ざいりょう", "化す": "か", "調査": "ちょうさ", "大切": "たいせつ", "物": "もの", "好き": "す", "集合": "しゅうごう", "命題": "めいだい", "必要条件": "ひつようじょうけん", "十分条件": "じゅうぶんじょうけん", "必要十分条件": "ひつようじゅうぶんじょうけん", "不等式": "ふとうしき", "正な": "まさ", "低い": "ひく", "低": "ひく", "二次": "にじ", "仮説": "かせつ", "検定": "けんてい", "小さけ": "ちー", "有意": "ゆうい", "水準": "すいじゅん", "出に": "で", "不良品": "ふりょうひん", "外心": "がいしん", "内心": "ないしん", "斜辺": "しゃへん", "内接円": "ないせつえん", "周し": "まわ", "順は": "したが", "延長": "えんちょう", "補助線": "ほじょせん", "内接": "ないせつ", "対角": "たいかく", "弦": "げん", "事実": "じじつ", "不定": "ふてい", "整数解": "せいすうかい", "互いに": "たが", "互": "たが", "素": "もと", "何組": "なんくみ", "進法": "しんほう", "恒等式": "こうとうしき", "軌跡": "きせき", "領域": "りょういき", "上側": "うえがわ", "下側": "したがわ", "側": "がわ", "弧度": "こど", "周期": "しゅうき", "波": "なみ", "倍速": "ばいそく", "漸化式": "ぜんかしき", "媒介変数表示": "ばいかいへんすうひょうじ", "極座標": "きょくざひょう", "逆関数": "ぎゃくかんすう", "逆の": "ぎゃく", "区分": "くぶん", "求積": "きゅうせき", "無限": "むげん", "筆算": "ひっさん", "下が": "さ", "一": "いち", "十": "じゅう", "日": "にち", "区切っ": "くぎ", "小数点": "しょうすうてん", "急な": "きゅう", "半": "はん", "四捨五入": "ししゃごにゅう", "捨て": "す", "捨": "す", "上げ": "あ", "千": "せん", "百": "ひゃく", "分度器": "ぶんどき", "時計": "とけい", "畑": "はたけ", "展開図": "てんかいず", "五角形": "ごかくけい", "正多角形": "せいたかくけい", "正六": "しょうろく", "冊": "さつ", "対称": "たいしょう", "線対称": "せんたいしょう", "点対称": "てんたいしょう", "折る": "お", "折": "お", "折っ": "お", "何本": "なんぼん", "拡大図": "かくだいず", "縮図": "しゅくず", "縮尺": "しゅくしゃく", "地図": "ちず", "実": "じつ", "樹形": "じゅけい", "総当たり": "そうあ", "総当": "そうあ", "戦": "せん", "試合数": "しあいすう", "試合": "しあい", "度数分布": "どすうぶんぷ", "柱状": "ちゅうじょう", "正しく": "ただ", "文": "ぶん", "真": "ま", "偽": "にせ", "反例": "はんれい", "十分": "じゅうぶん", "必要": "ひつよう", "真偽": "しんぎ", "対偶": "たいぐう", "示し": "しめ", "大小": "だいしょう", "帰無": "きむ", "棄却": "ききゃく", "大事": "だいじ", "鏡": "かがみ", "出せ": "だ", "例えば": "たと", "見た": "み", "数字": "すうじ", "下か": "した", "次が": "つ", "読んで": "よ", "何を": "なに", "左辺": "さへん", "右辺": "うへん", "比較": "ひかく", "数値": "すうち", "打つ": "う", "打": "う", "点線": "てんせん", "重なり": "かさ", "元に": "もと", "元": "もと", "次の": "つぎ", "初項": "しょこう", "床": "とこ", "立て": "た", "立": "た", "一行": "いちぎょう", "行き": "い", "帰り": "かえ", "帰": "かえ", "開き": "ひら", "行って": "い", "広い": "ひろ", "土地": "とち", "開い": "ひら", "平ら": "たい", "平": "たい", "合い": "あ", "枝分か": "えだわ", "枝分": "えだわ", "番は": "ばん", "上だ": "うえ", "止ま": "と", "止": "と", "厚さ": "あつ", "厚": "あつ", "何点": "なんてん", "走る": "はし", "車": "くるま", "右向き": "みぎむ", "右向": "みぎむ", "左向き": "ひだりむ", "左向": "ひだりむ", "前か": "ぜん", "曲がっ": "ま", "曲": "ま", "曲がる": "ま", "折れ": "お", "傾き": "かたむ", "傾": "かたむ", "出かた": "で", "円玉": "えんだま", "何通り": "なんとお", "何通": "なんとお", "何匹": "なんびき", "製品": "せいひん", "足り": "た", "個": "こ", "対辺": "たいへん", "隣辺": "りんぺん", "鋭角": "えいかく", "直線上": "ちょくせんじょう", "区画": "くかく", "十字": "じゅうじ", "席": "せき", "役": "やく", "雨": "あめ", "当た": "あ", "当": "あ", "当たり": "あ", "男子": "だんし", "女子": "じょし", "金額": "きんがく", "理由": "りゆう", "何周": "なんしゅう", "実部": "じつぶ", "完成し": "かんせい", "届く": "とど", "届": "とど", "極大値": "きょくだいち", "端": "はじ", "帰納法": "きのうほう", "枚目": "まいめ", "失敗": "しっぱい", "母": "はは", "虚": "きょ", "度": "ど", "何度": "なんど", "準線": "じゅんせん", "利子": "りし", "話": "はなし", "小さす": "ちー", "微分係数": "びぶんけいすう", "犬": "いぬ", "定数項": "ていすうこう", "鳥": "とり", "気温": "きおん", "何時": "なんじ", "何試合": "なんしあい", "中学校": "ちゅうがっこう", "高校": "こうこう", "試算": "しさん", "数秒": "すうびょう", "期間": "きかん", "目標": "もくひょう", "回つ": "まわ", "黄": "き", "日前": "にちまえ", "終わ": "お", "終": "お", "押す": "お", "押": "お", "完了": "かんりょう", "周目": "しゅうめ", "週間前": "しゅうかんまえ", "見込み": "みこ", "見込": "みこ", "月": "がつ", "問題集": "もんだいしゅう", "学び": "まな", "学": "まな", "今日": "きょう", "学習": "がくしゅう", "算数": "さんすう", "数学": "すうがく", "学ん": "まな", "忘れ": "わす", "忘": "わす", "使い": "つか", "問": "もん", "翌日": "よくじつ", "日後": "にちご", "週間後": "しゅうかんご", "月後": "げつご", "休ん": "やす", "休": "やす", "出ま": "で", "頭": "あたま", "一回": "いっかい", "手ご": "て", "手": "て", "予定": "よてい", "明日": "あした", "週間": "しゅうかん", "記録": "きろく", "保存": "ほぞん", "家族": "かぞく", "友": "とも", "送る": "おく", "送": "おく", "版": "はん", "状態": "じょうたい", "置き": "お", "秒": "びょう", "準備中": "じゅんびちゅう", "合格": "ごうかく", "公文式": "くもんしき", "何枚": "なんまい", "問は": "と", "一発": "いっぱつ", "正解": "せいかい", "解説": "かいせつ", "一覧": "いちらん", "裏表": "うらおもて", "方向": "ほうこう", "虚部": "きょぶ", "見え": "み", "玉": "たま", "組に": "くみ", "行か": "い", "時間目": "じかんめ", "引っ": "ひ", "行へ": "ぎょう", "赤の": "あか", "灰色": "はいいろ", "柱体": "ちゅうたい", "奥": "おく", "水面": "すいめん", "余事象": "よじしょう", "等し": "ひと", "何乗": "なんじょう", "外が": "そと", "内が": "うち", "全": "ぜん", "行い": "おこな", "十角形": "じっかくけい", "正十角形": "せいじっかくけい", "何角形": "なんかくけい", "円周角": "えんしゅうかく", "選び": "えら", "1人": "ひとり", "時間後": "じかんご", "数I": "すう", "数II": "すう", "数III": "すう", "数A": "すう", "数B": "すう", "数C": "すう", "下げ": "さ", "細く": "ほそ", "細か": "こま", "手前": "てまえ", "正し": "ただ", "少な": "すく", "新し": "あたら", "頂上": "ちょうじょう", "谷底": "たにぞこ", "前に": "まえ", "分ける": "わ", "深": "ふか", "明": "あき", "思い": "おも", "口": "くち", "坂": "ざか", "小さな": "ちい", "底面積": "ていめんせき", "通っ": "とお", "通す": "とお", "対頂角": "たいちょうかく", "同位角": "どういかく", "下へ": "した", "問中": "もんちゅう", "1枚": "いちまい", "打ち消": "う", "打ち消し": "う", "使用": "しよう", "増減表": "ぞうげんひょう", "正規分布表": "せいきぶんぷひょう", "灰": "はい", "反時計": "はんとけい", "日が": "ひ", "学年": "がくねん", "公式集": "こうしきしゅう", "一切れ": "ひとき", "下ろし": "お", "下ろす": "お", "込": "こ", "身": "み", "立つ": "た", "立た": "た", "成り": "な", "折り": "お"};
 
 /* 数字の後の「分」：3分の1 は ぶん、1・3・4・6・8・0 の後は ぷん（さんぷん）、ほかは ふん（にふん） */
 function FUN(prev, next, yomi) { if (yomi === "ぶん" && next === "の") return "ぶん"; const d = String.fromCharCode(prev.charCodeAt(0) >= 0xff10 ? prev.charCodeAt(0) - 0xfee0 : prev.charCodeAt(0)); const p = /[134680]/.test(d) ? "ぷん" : "ふん"; return p + yomi.replace(/^(ふん|ぶん|ぷん)/, ""); }
@@ -6082,7 +6565,7 @@ function furiSvg(root) {
 /* しくみでわかる 算数・数学の公式 */
 const GRADES = ["小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3", "数I", "数A", "数II", "数B", "数III", "数C"];
 const STAGE = g => g[0] === "小" ? "小学校" : g[0] === "中" ? "中学校" : "高校";
-const ALL = (() => { const a = [].concat(D1, D2, D3, D4, D5, typeof D6 === "undefined" ? [] : D6, typeof D7 === "undefined" ? [] : D7).map((x, i) => (x.o = i, x)), m = {}; a.forEach(x => m[x.id] = x); const ko = x => x.af && m[x.af] ? ko(m[x.af]) + 0.01 + x.o * 1e-6 : x.o; a.forEach(x => x.k2 = ko(x)); return a.sort((p, q) => GRADES.indexOf(p.g) - GRADES.indexOf(q.g) || p.k2 - q.k2); })();
+const ALL = (() => { const a = [].concat(D1, D2, D3, D4, D5, typeof D6 === "undefined" ? [] : D6, typeof D7 === "undefined" ? [] : D7, typeof D8 === "undefined" ? [] : D8).map((x, i) => (x.o = i, x)), m = {}; a.forEach(x => m[x.id] = x); const ko = x => x.af && m[x.af] ? ko(m[x.af]) + 0.01 + x.o * 1e-6 : x.o; a.forEach(x => x.k2 = ko(x)); return a.sort((p, q) => GRADES.indexOf(p.g) - GRADES.indexOf(q.g) || p.k2 - q.k2); })();
 if (typeof HOW !== "undefined") ALL.forEach(x => { if (HOW[x.id]) x.s = HOW[x.id]; });
 const BY = {}; ALL.forEach((x, i) => { x.n = i + 1; BY[x.id] = x; });
 const KEY = "sugaku-v1";
